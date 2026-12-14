@@ -580,40 +580,6 @@
     } catch (storageErr) {
       console.warn('Could not cache recently viewed product locally:', storageErr);
     }
-
-    const djangoPayload = {
-      visitor_id: getDeviceFingerprint(),
-      product_id: String(productId || ''),
-      title: productTitle,
-      price: productPrice.toFixed(2),
-      currency:
-        document.querySelector('.recently-viewed-page')?.dataset?.currencyCode ||
-        window.Shopify?.currency?.active ||
-        'INR',
-      handle: productHandle,
-      image: productImage ? new URL(productImage, window.location.origin).href : '',
-      product_url: window.location.href.split('?')[0],
-      description: productSubtitle || productTitle,
-    };
-
-    fetch('https://django-api-rest-shopify.onrender.com/api/recently-viewed/', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(djangoPayload),
-    })
-      .then(async (response) => {
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          console.warn('[Recently Viewed] Django POST API error:', response.status, result);
-          return;
-        }
-        console.log('[Recently Viewed] Product saved to Django:', result);
-      })
-      .catch((error) => {
-        console.warn('[Recently Viewed] Django POST API error:', error);
-      });
   }
 
   // Prevent duplicate execution of POST API request (executes strictly once per page load)
