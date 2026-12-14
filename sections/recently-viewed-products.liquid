@@ -591,7 +591,7 @@
         window.Shopify?.currency?.active ||
         'INR',
       handle: productHandle,
-      image: productImage,
+      image: productImage ? new URL(productImage, window.location.origin).href : '',
       product_url: window.location.href.split('?')[0],
       description: productSubtitle || productTitle,
     };
