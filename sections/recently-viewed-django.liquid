@@ -142,60 +142,6 @@
     color: rgba(var(--color-foreground), .68);
   }
   #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__product { display:block; flex:0 0 320px; max-width:320px; padding:14px; border:1px solid #e8e5e1; border-radius:8px; background:#fff; }
-  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .recently-viewed-django__categories { display:none; }
-  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .recently-viewed-django__details { display:block; margin-top:0; padding-top:0; border-top:0; }
-  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .recently-viewed-django__details-heading { display:none; }
-
-  /* Dedicated page uses full-width category sections, not the homepage carousel. */
-  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .recently-viewed-django__products {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    overflow: visible;
-    padding: 0;
-    margin: 0;
-  }
-  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .rv-category-group {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    margin: 0 0 42px;
-  }
-  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .rv-category-group__grid {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: start;
-    gap: 20px;
-  }
-  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .rv-history-card {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-  }
-  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .rv-history-card__image {
-    max-width: 100%;
-    height: auto;
-  }
-  #RecentlyViewedDjango-{{ section.id }} .rv-category-group { margin:0 0 38px; }
-  #RecentlyViewedDjango-{{ section.id }} .rv-category-group__title { margin:0 0 18px; font-size:20px; font-weight:700; text-transform:uppercase; }
-  #RecentlyViewedDjango-{{ section.id }} .rv-category-group__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
-  #RecentlyViewedDjango-{{ section.id }} .rv-history-card { display:block; min-width:0; padding:12px; color:inherit; text-decoration:none; border:1px solid #e8e5e1; border-radius:8px; background:#fff; transition:transform .2s ease,box-shadow .2s ease; }
-  #RecentlyViewedDjango-{{ section.id }} .rv-history-card:hover { transform:translateY(-3px); box-shadow:0 7px 20px rgba(0,0,0,.08); }
-  #RecentlyViewedDjango-{{ section.id }} .rv-history-card__image { display:block; width:100%; aspect-ratio:3/4; object-fit:contain; background:#fafafa; border-radius:5px; }
-  #RecentlyViewedDjango-{{ section.id }} .rv-history-card__title { margin:12px 0 6px; font-size:14px; line-height:1.4; font-weight:600; }
-  #RecentlyViewedDjango-{{ section.id }} .rv-history-card__price { margin:0 0 6px; font-size:14px; font-weight:700; }
-  #RecentlyViewedDjango-{{ section.id }} .rv-history-card__description { margin:0; font-size:12px; line-height:1.5; color:rgba(var(--color-foreground),.68); }
-  @media screen and (max-width: 989px) {
-    #RecentlyViewedDjango-{{ section.id }} .rv-category-group__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media screen and (max-width: 749px) {
-    #RecentlyViewedDjango-{{ section.id }} .rv-category-group__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    #RecentlyViewedDjango-{{ section.id }} .rv-history-card { padding: 8px; }
-    #RecentlyViewedDjango-{{ section.id }} .rv-category-group__title { font-size: 17px; }
-  }
   #RecentlyViewedDjango-{{ section.id }} .rv-product__main-image { display:block; width:100%; aspect-ratio:4/3; object-fit:contain; background:#fafafa; border-radius:5px; }
   #RecentlyViewedDjango-{{ section.id }} .rv-product__gallery { display:flex; gap:7px; overflow-x:auto; margin:9px 0 14px; }
   #RecentlyViewedDjango-{{ section.id }} .rv-product__thumb { width:54px; height:54px; flex:0 0 54px; object-fit:contain; border:1px solid #ddd; border-radius:4px; cursor:pointer; }
@@ -412,54 +358,6 @@
       return card;
     }
 
-    function makeHistoryCard(product) {
-      const handle = String(product.handle || '').trim();
-      const link = makeElement('a', 'rv-history-card');
-      link.href = handle ? '/products/' + encodeURIComponent(handle) : (product.product_url || '#');
-
-      const image = makeElement('img', 'rv-history-card__image');
-      let imageUrl = product.image || '';
-      if (imageUrl) {
-        try {
-          const parsedImageUrl = new URL(imageUrl, window.location.origin);
-          if (parsedImageUrl.hostname === '127.0.0.1' || parsedImageUrl.hostname === 'localhost') {
-            parsedImageUrl.protocol = 'https:';
-            parsedImageUrl.hostname = 'watch-ifuoltut.myshopify.com';
-            parsedImageUrl.port = '';
-          }
-          imageUrl = parsedImageUrl.href;
-        } catch (error) {
-          imageUrl = '';
-        }
-      }
-      image.src = imageUrl;
-      image.alt = product.title || 'Recently viewed product';
-      image.loading = 'lazy';
-      link.appendChild(image);
-
-      link.appendChild(makeElement('h3', 'rv-history-card__title', product.title || 'Product'));
-      link.appendChild(makeElement('p', 'rv-history-card__price', money(product.price, product.currency || currency)));
-      const description = String(product.description || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
-      if (description) link.appendChild(makeElement('p', 'rv-history-card__description', description));
-      return link;
-    }
-
-    function renderDedicatedPage() {
-      categoriesEl.replaceChildren();
-      categoriesEl.hidden = true;
-      detailsEl.hidden = false;
-      productsEl.replaceChildren();
-
-      categoryGroups.forEach(group => {
-        const groupEl = makeElement('section', 'rv-category-group');
-        groupEl.appendChild(makeElement('h2', 'rv-category-group__title', group.title));
-        const grid = makeElement('div', 'rv-category-group__grid');
-        group.products.forEach(product => grid.appendChild(makeHistoryCard(product)));
-        groupEl.appendChild(grid);
-        productsEl.appendChild(groupEl);
-      });
-    }
-
     function selectCategory(group, selectedCard) {
       categoriesEl.querySelectorAll('.recently-viewed-django__category').forEach(card => {
         card.classList.toggle('is-selected', card === selectedCard);
@@ -499,14 +397,19 @@
           return;
         }
 
+        categoryGroups.forEach((group, index) => {
+          categoriesEl.appendChild(makeCategoryCard(group, index));
+        });
         status.hidden = true;
 
         if (isDedicated) {
-          renderDedicatedPage();
-        } else {
-          categoryGroups.forEach((group, index) => {
-            categoriesEl.appendChild(makeCategoryCard(group, index));
-          });
+          const params = new URLSearchParams(window.location.search);
+          const requested = normalize(params.get('category'));
+          const selected = categoryGroups.find(group => normalize(group.title) === requested) || categoryGroups[0];
+          const selectedCard = Array.from(categoriesEl.children).find(card =>
+            normalize(card.querySelector('h3')?.textContent) === normalize(selected.title)
+          );
+          selectCategory(selected, selectedCard);
         }
       } catch (error) {
         console.error('[Recently Viewed Django] Load failed:', error);
