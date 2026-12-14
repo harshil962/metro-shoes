@@ -325,7 +325,7 @@
             variantInfo.textContent = 'Variant ID: ' + variant.id +
               (variant.sku ? ' · SKU: ' + variant.sku : '') +
               ' · ' + (variant.available ? 'Available' : 'Sold out');
-            price.textContent = money(variant.price, currency);
+            price.textContent = money(variant.price / 100, currency);
             if (variant.featured_image && variant.featured_image.src) mainImage.src = variant.featured_image.src;
           }
           selector.addEventListener('change', updateVariant);
