@@ -1,0 +1,87 @@
+{% comment %}
+  Invisible Django recently viewed tracker.
+  Add this section to the product template. It does not alter the existing Supabase tracker.
+{% endcomment %}
+
+{% if request.page_type == 'product' and product != blank %}
+  {% assign rv_django_category = product.type | default: product.collections.first.title | default: 'Products' %}
+  {% assign rv_django_image = product.featured_image | image_url: width: 1000 %}
+  <div
+    id="RecentlyViewedDjangoTracker-{{ section.id }}"
+    data-product-id="{{ product.id }}"
+    data-title="{{ product.title | escape }}"
+    data-category="{{ rv_django_category | escape }}"
+    data-price="{{ product.price | divided_by: 100.0 }}"
+    data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
+    data-handle="{{ product.handle }}"
+    data-image="{{ rv_django_image }}"
+    data-url="{{ shop.url }}{{ product.url }}"
+    data-description="{{ product.description | strip_html | truncate: 450 | escape }}"
+    hidden
+  ></div>
+
+  <script>
+    (() => {
+      const tracker = document.getElementById('RecentlyViewedDjangoTracker-{{ section.id }}');
+      if (!tracker || tracker.dataset.sent === 'true') return;
+      tracker.dataset.sent = 'true';
+
+      const storageKey = 'recently_viewed_device_id';
+      function getVisitorId() {
+        try {
+          let id = localStorage.getItem(storageKey);
+          if (!id) {
+            const uuid = (typeof crypto !== 'undefined' && crypto.randomUUID)
+              ? crypto.randomUUID()
+              : Math.random().toString(36).slice(2) + Date.now().toString(36);
+            id = 'id-' + uuid + '-desktop';
+            localStorage.setItem(storageKey, id);
+          }
+          return id;
+        } catch (error) {
+          return '';
+        }
+      }
+
+      const visitorId = getVisitorId();
+      if (!visitorId) return;
+
+      const payload = {
+        visitor_id: visitorId,
+        product_id: String(tracker.dataset.productId || ''),
+        title: tracker.dataset.title || '',
+        category: tracker.dataset.category || 'Products',
+        price: tracker.dataset.price || '0.00',
+        currency: tracker.dataset.currency || 'INR',
+        handle: tracker.dataset.handle || '',
+        image: tracker.dataset.image ? new URL(tracker.dataset.image, window.location.origin).href : '',
+        product_url: tracker.dataset.url || window.location.href.split('?')[0],
+        description: tracker.dataset.description || tracker.dataset.title || ''
+      };
+
+      fetch('https://django-api-rest-shopify.onrender.com/api/recently-viewed/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(async response => {
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(JSON.stringify(result));
+          console.log('[Recently Viewed Django] Product saved:', result);
+        })
+        .catch(error => console.warn('[Recently Viewed Django] Save failed:', error));
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Django viewed tracker",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Django viewed tracker"
+    }
+  ]
+}
+{% endschema %}
