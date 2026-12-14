@@ -295,10 +295,10 @@
         if (product.vendor) card.appendChild(makeElement('p', 'rv-product__meta', 'Brand: ' + product.vendor));
         if (product.type) card.appendChild(makeElement('p', 'rv-product__meta', 'Product type: ' + product.type));
 
-        const price = makeElement('p', 'recently-viewed-django__product-price', money(product.price, currency));
+        const price = makeElement('p', 'recently-viewed-django__product-price', money(product.price / 100, currency));
         card.appendChild(price);
         if (product.compare_at_price && product.compare_at_price > product.price) {
-          card.appendChild(makeElement('p', 'rv-product__meta', 'Compare at: ' + money(product.compare_at_price, currency)));
+          card.appendChild(makeElement('p', 'rv-product__meta', 'Compare at: ' + money(product.compare_at_price / 100, currency)));
         }
 
         const options = Array.isArray(product.options) ? product.options : [];
@@ -314,7 +314,7 @@
           variants.forEach((variant, index) => {
             const option = document.createElement('option');
             option.value = String(index);
-            option.textContent = variant.title + ' — ' + money(variant.price, currency) +
+            option.textContent = variant.title + ' — ' + money(variant.price / 100, currency) +
               (variant.available ? ' · In stock' : ' · Sold out');
             selector.appendChild(option);
           });
