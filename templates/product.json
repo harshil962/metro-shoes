@@ -128,6 +128,10 @@
     "recently_viewed_products": {
       "type": "recently-viewed-products",
       "settings": {}
+    },
+    "recently_viewed_django_tracker": {
+      "type": "recently-viewed-django-tracker",
+      "settings": {}
     }
   },
   "order": [
@@ -136,7 +140,8 @@
     "frequently_bought_together_pBY8tP",
     "custom_product_video",
     "related-products",
-    "recently_viewed_products"
+    "recently_viewed_products",
+    "recently_viewed_django_tracker"
   ]
 }
 
