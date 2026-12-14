@@ -15,7 +15,7 @@
     data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
     data-handle="{{ product.handle }}"
     data-image="{{ rv_django_image }}"
-    data-url="{{ shop.url }}{{ product.url }}"
+    data-url="https://watch-ifuoltut.myshopify.com{{ product.url }}"
     data-description="{{ product.description | strip_html | truncate: 450 | escape }}"
     hidden
   ></div>
@@ -54,7 +54,16 @@
         price: tracker.dataset.price || '0.00',
         currency: tracker.dataset.currency || 'INR',
         handle: tracker.dataset.handle || '',
-        image: tracker.dataset.image ? new URL(tracker.dataset.image, window.location.origin).href : '',
+        image: (() => {
+          const imageUrl = tracker.dataset.image || '';
+          if (!imageUrl) return '';
+          const storefrontOrigin = 'https://watch-ifuoltut.myshopify.com';
+          const resolvedUrl = new URL(imageUrl, storefrontOrigin);
+          if (resolvedUrl.hostname === '127.0.0.1' || resolvedUrl.hostname === 'localhost') {
+            return storefrontOrigin + resolvedUrl.pathname + resolvedUrl.search;
+          }
+          return resolvedUrl.href;
+        })(),
         product_url: tracker.dataset.url || window.location.href.split('?')[0],
         description: tracker.dataset.description || tracker.dataset.title || ''
       };
