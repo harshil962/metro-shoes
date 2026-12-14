@@ -378,7 +378,21 @@
       link.href = handle ? '/products/' + encodeURIComponent(handle) : (product.product_url || '#');
 
       const image = makeElement('img', 'rv-history-card__image');
-      image.src = product.image || '';
+      let imageUrl = product.image || '';
+      if (imageUrl) {
+        try {
+          const parsedImageUrl = new URL(imageUrl, window.location.origin);
+          if (parsedImageUrl.hostname === '127.0.0.1' || parsedImageUrl.hostname === 'localhost') {
+            parsedImageUrl.protocol = 'https:';
+            parsedImageUrl.hostname = 'watch-ifuoltut.myshopify.com';
+            parsedImageUrl.port = '';
+          }
+          imageUrl = parsedImageUrl.href;
+        } catch (error) {
+          imageUrl = '';
+        }
+      }
+      image.src = imageUrl;
       image.alt = product.title || 'Recently viewed product';
       image.loading = 'lazy';
       link.appendChild(image);
