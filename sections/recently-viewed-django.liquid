@@ -8,12 +8,12 @@
 <section
   id="RecentlyViewedDjango-{{ section.id }}"
   class="recently-viewed-django page-width"
-  data-is-dedicated="{% if template.name == 'page' and template.suffix == 'recently-viewed' %}true{% else %}false{% endif %}"
+  data-is-dedicated="{% if template.name == 'page' and template.suffix == 'recently-viewed-django' %}true{% else %}false{% endif %}"
   data-currency="{{ cart.currency.iso_code | default: shop.currency | escape }}"
-  data-page-url="{{ pages['recently-viewed'].url | default: '/pages/recently-viewed' }}"
+  data-page-url="{{ pages['recently-viewed-django'].url | default: '/pages/recently-viewed' }}"
 >
   <h2 class="recently-viewed-django__heading" data-rv-heading>
-    {% if template.name == 'page' and template.suffix == 'recently-viewed' %}
+    {% if template.name == 'page' and template.suffix == 'recently-viewed-django' %}
       Recently Viewed Products
     {% else %}
       Continue Browsing For
