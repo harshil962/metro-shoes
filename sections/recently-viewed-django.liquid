@@ -1,0 +1,248 @@
+{% comment %}
+  Django-powered Recently Viewed Products.
+  This section is independent of the existing Supabase "Continue Browsing For" section.
+{% endcomment %}
+
+<section
+  id="RecentlyViewedDjango-{{ section.id }}"
+  class="recently-viewed-django page-width"
+  data-limit="{{ section.settings.products_to_show }}"
+  data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
+>
+  <div class="recently-viewed-django__header">
+    <h2 class="recently-viewed-django__title">{{ section.settings.heading | escape }}</h2>
+  </div>
+
+  <p class="recently-viewed-django__status" data-rv-status aria-live="polite">
+    Loading recently viewed products...
+  </p>
+
+  <div class="recently-viewed-django__grid" data-rv-grid></div>
+</section>
+
+<style>
+  #RecentlyViewedDjango-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__title {
+    margin: 0 0 24px;
+    font-size: clamp(22px, 2.5vw, 32px);
+    line-height: 1.2;
+  }
+
+  #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__status {
+    margin: 0;
+    color: rgba(var(--color-foreground), 0.7);
+    font-size: 14px;
+  }
+
+  #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__card {
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__image-wrap {
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: rgba(var(--color-foreground), 0.04);
+    border-radius: 4px;
+  }
+
+  #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__card:hover .recently-viewed-django__image {
+    transform: scale(1.04);
+  }
+
+  #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__name {
+    margin: 12px 0 6px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__price {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  @media screen and (max-width: 749px) {
+    #RecentlyViewedDjango-{{ section.id }} .recently-viewed-django__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 12px;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const section = document.getElementById('RecentlyViewedDjango-{{ section.id }}');
+    if (!section || section.dataset.initialized === 'true') return;
+    section.dataset.initialized = 'true';
+
+    const status = section.querySelector('[data-rv-status]');
+    const grid = section.querySelector('[data-rv-grid]');
+    const apiBase = 'https://django-api-rest-shopify.onrender.com/api/recently-viewed/';
+    const limit = Math.max(1, Number(section.dataset.limit) || 4);
+    const currency = section.dataset.currency || 'INR';
+
+    function showMessage(message) {
+      status.textContent = message;
+      status.hidden = false;
+    }
+
+    function formatPrice(price, productCurrency) {
+      const amount = Number(price);
+      if (!Number.isFinite(amount)) return '';
+      try {
+        return new Intl.NumberFormat(undefined, {
+          style: 'currency',
+          currency: productCurrency || currency
+        }).format(amount);
+      } catch (error) {
+        return (productCurrency || currency) + ' ' + amount.toFixed(2);
+      }
+    }
+
+    function createProductCard(product) {
+      const card = document.createElement('a');
+      card.className = 'recently-viewed-django__card';
+      card.href = product.product_url || (product.handle ? '/products/' + encodeURIComponent(product.handle) : '#');
+
+      if (product.image) {
+        const imageWrap = document.createElement('div');
+        imageWrap.className = 'recently-viewed-django__image-wrap';
+
+        const image = document.createElement('img');
+        image.className = 'recently-viewed-django__image';
+        image.src = product.image;
+        image.alt = product.title || '';
+        image.loading = 'lazy';
+        imageWrap.appendChild(image);
+        card.appendChild(imageWrap);
+      }
+
+      const name = document.createElement('h3');
+      name.className = 'recently-viewed-django__name';
+      name.textContent = product.title || 'Product';
+      card.appendChild(name);
+
+      const priceText = formatPrice(product.price, product.currency);
+      if (priceText) {
+        const price = document.createElement('p');
+        price.className = 'recently-viewed-django__price';
+        price.textContent = priceText;
+        card.appendChild(price);
+      }
+
+      return card;
+    }
+
+    async function loadRecentlyViewed() {
+      let visitorId = '';
+      try {
+        visitorId = window.localStorage.getItem('recently_viewed_device_id') || '';
+      } catch (error) {
+        showMessage('Recently viewed products are unavailable in this browser.');
+        return;
+      }
+
+      if (!visitorId) {
+        showMessage('Products you view will appear here.');
+        return;
+      }
+
+      try {
+        const response = await fetch(apiBase + encodeURIComponent(visitorId) + '/', {
+          method: 'GET',
+          headers: { Accept: 'application/json' }
+        });
+
+        if (!response.ok) throw new Error('API request failed: ' + response.status);
+
+        const result = await response.json();
+        const products = Array.isArray(result.products) ? result.products.slice(0, limit) : [];
+
+        grid.replaceChildren();
+
+        if (!result.success || products.length === 0) {
+          showMessage('Products you view will appear here.');
+          return;
+        }
+
+        products.forEach((product) => grid.appendChild(createProductCard(product)));
+        status.hidden = true;
+      } catch (error) {
+        console.error('[Recently Viewed Django] Could not load products:', error);
+        showMessage('Recently viewed products could not be loaded. Please try again later.');
+      }
+    }
+
+    loadRecentlyViewed();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Recently viewed (Django)",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Recently viewed"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "Maximum products to show"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Top padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36,
+      "label": "Bottom padding"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recently viewed (Django)"
+    }
+  ]
+}
+{% endschema %}
