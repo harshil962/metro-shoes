@@ -227,6 +227,7 @@
 
       if (!isDedicated) {
         const url = new URL(pageUrl, window.location.origin);
+        url.searchParams.set('view', 'recently-viewed-django');
         url.searchParams.set('category', group.title);
         card.href = url.pathname + url.search;
       } else {
