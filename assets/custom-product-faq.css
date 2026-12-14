@@ -1,0 +1,200 @@
+/* Custom Product FAQ Section */
+.custom-product-faq {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.custom-product-faq .faq-heading {
+  margin: 0 0 2.8rem;
+  font-family: var(--font-heading-family, inherit);
+  font-size: clamp(2.4rem, 3.2vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: rgb(var(--color-foreground, 18, 18, 18));
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.custom-product-faq .faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.custom-product-faq .faq-item {
+  border: 1px solid rgba(var(--color-foreground, 18, 18, 18), 0.12);
+  border-radius: 12px;
+  background-color: rgb(var(--color-background, 255, 255, 255));
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.custom-product-faq .faq-item:hover {
+  border-color: rgba(var(--color-foreground, 18, 18, 18), 0.28);
+}
+
+.custom-product-faq .faq-item[open] {
+  border-color: rgba(var(--color-foreground, 18, 18, 18), 0.24);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.custom-product-faq .faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 1.8rem 2.2rem;
+  font-family: var(--font-heading-family, inherit);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: rgb(var(--color-foreground, 18, 18, 18));
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.custom-product-faq .faq-item summary::-webkit-details-marker,
+.custom-product-faq .faq-item summary::marker {
+  display: none;
+  content: "";
+}
+
+.custom-product-faq .faq-item summary:hover {
+  background-color: rgba(var(--color-foreground, 18, 18, 18), 0.02);
+}
+
+.custom-product-faq .faq-item summary:focus-visible {
+  outline: 2px solid rgba(var(--color-foreground, 18, 18, 18), 0.6);
+  outline-offset: -2px;
+}
+
+.custom-product-faq .faq-item .faq-question-text {
+  flex: 1;
+}
+
+/* Caret / Accordion Icon */
+.custom-product-faq .faq-item .faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(var(--color-foreground, 18, 18, 18), 0.05);
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+}
+
+.custom-product-faq .faq-item .faq-icon svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  stroke: rgb(var(--color-foreground, 18, 18, 18));
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.custom-product-faq .faq-item[open] .faq-icon {
+  background-color: rgba(var(--color-foreground, 18, 18, 18), 0.1);
+}
+
+.custom-product-faq .faq-item[open] .faq-icon svg {
+  transform: rotate(180deg);
+}
+
+/* Fallback chevron via CSS ::after if no .faq-icon is rendered */
+.custom-product-faq .faq-item summary:not(:has(.faq-icon))::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: -3px;
+  flex-shrink: 0;
+}
+
+.custom-product-faq .faq-item[open] summary:not(:has(.faq-icon))::after {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+
+.custom-product-faq .faq-answer {
+  padding: 0 2.2rem 2rem 2.2rem;
+  border-top: 1px solid rgba(var(--color-foreground, 18, 18, 18), 0.08);
+  margin-top: 0;
+  padding-top: 1.6rem;
+  font-family: var(--font-body-family, inherit);
+  font-size: 1.5rem;
+  line-height: 1.65;
+  color: rgba(var(--color-foreground, 18, 18, 18), 0.85);
+  animation: faqContentFade 0.25s ease-out;
+}
+
+.custom-product-faq .faq-answer p {
+  margin: 0 0 1rem;
+}
+
+.custom-product-faq .faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.custom-product-faq .faq-empty-state {
+  text-align: center;
+  padding: 2.5rem;
+  border: 1px dashed rgba(var(--color-foreground, 18, 18, 18), 0.25);
+  border-radius: 8px;
+  color: rgba(var(--color-foreground, 18, 18, 18), 0.7);
+  font-size: 1.4rem;
+}
+
+@keyframes faqContentFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 749px) {
+  .custom-product-faq .faq-heading {
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+  }
+
+  .custom-product-faq .faq-list {
+    gap: 1rem;
+  }
+
+  .custom-product-faq .faq-item summary {
+    padding: 1.4rem 1.6rem;
+    font-size: 1.5rem;
+    gap: 1.2rem;
+  }
+
+  .custom-product-faq .faq-item .faq-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .custom-product-faq .faq-item .faq-icon svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .custom-product-faq .faq-answer {
+    padding: 0 1.6rem 1.6rem 1.6rem;
+    padding-top: 1.2rem;
+    font-size: 1.4rem;
+    line-height: 1.6;
+  }
+}

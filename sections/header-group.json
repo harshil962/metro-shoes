@@ -1,0 +1,599 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "disabled": true,
+      "settings": {}
+    },
+    "custom_announcement_bar_KBfUDF": {
+      "type": "custom-announcement-bar",
+      "name": "Custom Announcement Bar",
+      "settings": {
+        "bg_ann_color": "#000000",
+        "text_ann_color": "#fff",
+        "ann_left_text": "sale ends in",
+        "countdown_end_date": "2026-11-20",
+        "countdown_end_time": "23:59:59",
+        "countdown_timezone": "+05:30",
+        "ann_right_text": "shope now",
+        "ann_right_link": "",
+        "store_locater_text": "Store Locater",
+        "store_locater_link": "",
+        "help_text": "Help",
+        "help_link": ""
+      }
+    },
+    "custom_header_w7QN6W": {
+      "type": "custom-header",
+      "name": "Custom Header",
+      "settings": {
+        "header_logo_link": "",
+        "show_delivery_location": true,
+        "delivery_label": "Deliver to -",
+        "default_pincode": "400078",
+        "search_placeholder": "Search Sneakers",
+        "trending_search_heading": "Trending Search",
+        "trending_search_terms": "Sneakers, Formal Shoes, Shoes, Lace Up, Bags, Clogs, Slippers, Jutis, Casual Shoes, Ethnic, Sandals",
+        "new_launched_heading": "New Launched",
+        "new_launched_terms": "New Launched, Boots, Sports shoes, Women Shoes",
+        "browse_product_heading": "Browse by Product",
+        "browse_products": [],
+        "browse_collection": "",
+        "browse_category_heading": "Browse by Category",
+        "browse_categories": [],
+        "cat_1_title": "Shoes",
+        "cat_1_url": "",
+        "cat_2_title": "Brogue",
+        "cat_2_url": "",
+        "cat_3_title": "Monk",
+        "cat_3_url": "",
+        "enable_login_modal": true,
+        "auto_open_login_modal": true
+      }
+    },
+    "custom_navigation_AbHBM4": {
+      "type": "custom-navigation",
+      "blocks": {
+        "menu_column_women_trending": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Women",
+            "title": "Women's Trending",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Casual | /collections/all\nEthnic | /collections/all\nFormal | /collections/all\nParty | /collections/all\nSports | /collections/all\nWedding | /collections/all"
+          }
+        },
+        "menu_column_women_shoe_type": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Women",
+            "title": "Women Shoe Type",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Shoes | /collections/all\nBallerinas | /collections/all\nBoots | /collections/all\nComfort | /collections/all\nGladiators | /collections/all\nKolhapuris | /collections/all\nPeep Toes | /collections/all\nPumps | /collections/all\nSandals | /collections/all\nSlides | /collections/all\nSlippers | /collections/all"
+          }
+        },
+        "menu_column_women_heel_type": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Women",
+            "title": "Heel Type",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Block Heels | /collections/all\nFlats | /collections/all\nKitten Heels | /collections/all\nPlatform Heels | /collections/all\nStilettos | /collections/all\nWedges | /collections/all"
+          }
+        },
+        "menu_column_women_brands": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Women",
+            "title": "Brands",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Cheemo | /collections/all\nClarks | /collections/all\nCrocs | /collections/all\nDavinchi | /collections/all\nDoubleU | /collections/all\nFitFlop | /collections/all\nSkechers | /collections/all\nVon Wellx | /collections/all\nFila | /collections/all\nHeydude | /collections/all\nMetro | /collections/all"
+          }
+        },
+        "menu_column_kids_occasion_boys": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Kids",
+            "title": "Occasion – Boys",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Casual | /collections/all\nFormal | /collections/all\nSports | /collections/all"
+          }
+        },
+        "menu_column_kids_shoe_type_boys": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Kids",
+            "title": "Shoe Type Boys",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Boots | /collections/all\nLace Up | /collections/all\nLoafers | /collections/all\nMoccasin | /collections/all\nRunning | /collections/all"
+          }
+        },
+        "menu_column_kids_occasion_girls": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Kids",
+            "title": "Occasion Girls",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Casual | /collections/all\nFormal | /collections/all\nSports | /collections/all"
+          }
+        },
+        "menu_column_kids_shoe_type_girls": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Kids",
+            "title": "Shoe Type Girls",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Ballerinas | /collections/all\nRunning | /collections/all\nSandals | /collections/all\nSlippers | /collections/all\nSneakers | /collections/all"
+          }
+        },
+        "menu_column_bags_types": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Bags",
+            "title": "BAGS TYPES",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Backpacks | /collections/all\nClutches | /collections/all\nEvening bags | /collections/all\nHand Bags | /collections/all\nHobo Bag | /collections/all\nPotlis | /collections/all\nSatchel Bags | /collections/all\nShoulder Bag | /collections/all\nSling Bags | /collections/all\nTotes | /collections/all"
+          }
+        },
+        "menu_column_accessories_men": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Accessories",
+            "title": "Men",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Belts | /collections/all\nWallets | /collections/all\nSocks | /collections/all\nCaps for Men | /collections/all"
+          }
+        },
+        "menu_column_accessories_women": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Accessories",
+            "title": "Women",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Belts | /collections/all\nSocks | /collections/all\nWallets | /collections/all\nWomen Caps | /collections/all"
+          }
+        },
+        "menu_column_accessories_shoe_care": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Accessories",
+            "title": "Shoe Care",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Clean | /collections/all\nColor | /collections/all\nShine | /collections/all"
+          }
+        },
+        "menu_column_accessories_foot_care": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Accessories",
+            "title": "Foot Care",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Foot Spray | /collections/all\nInsole | /collections/all"
+          }
+        },
+        "menu_column_brands_col1": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Brands",
+            "title": "",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Metro | /collections/all\nFitflop | /collections/all\nBiofoot | /collections/all"
+          }
+        },
+        "menu_column_brands_col2": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Brands",
+            "title": "",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Skechers | /collections/all\nLanguage | /collections/all\nPuma | /collections/all"
+          }
+        },
+        "menu_column_brands_col3": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Brands",
+            "title": "",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Von Wellx | /collections/all\nFila | /collections/all\nNewera | /collections/all"
+          }
+        },
+        "menu_column_brands_col4": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Brands",
+            "title": "",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "ID | /collections/all\nClarks | /collections/all"
+          }
+        },
+        "menu_column_brands_col5": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Brands",
+            "title": "",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Princess | /collections/all\nMardi Gras | /collections/all"
+          }
+        },
+        "menu_column_brands_col6": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Brands",
+            "title": "",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Aetrex | /collections/all\nCheemo | /collections/all"
+          }
+        },
+        "menu_column_brands_col7": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Brands",
+            "title": "",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Buckaroo | /collections/all\nHeydude | /collections/all"
+          }
+        },
+        "menu_column_brands_col8": {
+          "type": "menu_column",
+          "settings": {
+            "menu_item": "Brands",
+            "title": "",
+            "url": "/collections/all",
+            "column_menu": "",
+            "links": "Florsheim | /collections/all\nZeolite | /collections/all"
+          }
+        },
+        "link_badge_most_loved": {
+          "type": "link_badge",
+          "settings": {
+            "menu_item": "Men",
+            "group_title": "Men's Trending",
+            "link_title": "Most Loved",
+            "badge_text": "New",
+            "badge_color": "#c77b48",
+            "badge_bg": "#fff8f3",
+            "badge_border": "#f0d7c3"
+          }
+        },
+        "link_badge_premium": {
+          "type": "link_badge",
+          "settings": {
+            "menu_item": "Men",
+            "group_title": "Men's Trending",
+            "link_title": "Premium Collection",
+            "badge_text": "Trending",
+            "badge_color": "#c77b48",
+            "badge_bg": "#fff8f3",
+            "badge_border": "#f0d7c3"
+          }
+        },
+        "link_badge_women_ethnic": {
+          "type": "link_badge",
+          "settings": {
+            "menu_item": "Women",
+            "group_title": "Women's Trending",
+            "link_title": "Ethnic",
+            "badge_text": "New",
+            "badge_color": "#c77b48",
+            "badge_bg": "#fff8f3",
+            "badge_border": "#f0d7c3"
+          }
+        },
+        "column_view_all_shoe_type": {
+          "type": "column_view_all",
+          "settings": {
+            "menu_item": "Men",
+            "group_title": "Men Shoe Type",
+            "label": "View all",
+            "url": "/collections/all",
+            "show_chevron": true
+          }
+        },
+        "column_view_all_brands": {
+          "type": "column_view_all",
+          "settings": {
+            "menu_item": "Men",
+            "group_title": "Brands",
+            "label": "View all",
+            "url": "/collections/all",
+            "show_chevron": true
+          }
+        },
+        "column_view_all_women_shoe_type": {
+          "type": "column_view_all",
+          "settings": {
+            "menu_item": "Women",
+            "group_title": "Women Shoe Type",
+            "label": "View all",
+            "url": "/collections/all",
+            "show_chevron": false
+          }
+        },
+        "column_view_all_women_brands": {
+          "type": "column_view_all",
+          "settings": {
+            "menu_item": "Women",
+            "group_title": "Brands",
+            "label": "View all",
+            "url": "/collections/all",
+            "show_chevron": false
+          }
+        },
+        "column_view_all_kids_shoe_type_boys": {
+          "type": "column_view_all",
+          "settings": {
+            "menu_item": "Kids",
+            "group_title": "Shoe Type Boys",
+            "label": "View all",
+            "url": "/collections/all",
+            "show_chevron": false
+          }
+        },
+        "price_link_under_999": {
+          "type": "price_link",
+          "settings": {
+            "menu_item": "Men, Women",
+            "heading": "",
+            "label": "Under ₹ 999",
+            "url": "/collections/all"
+          }
+        },
+        "price_link_999_1999": {
+          "type": "price_link",
+          "settings": {
+            "menu_item": "Men, Women",
+            "heading": "",
+            "label": "₹ 999 - ₹ 1,999",
+            "url": "/collections/all"
+          }
+        },
+        "price_link_1999_2999": {
+          "type": "price_link",
+          "settings": {
+            "menu_item": "Men, Women",
+            "heading": "",
+            "label": "₹ 1,999 - ₹ 2,999",
+            "url": "/collections/all"
+          }
+        },
+        "price_link_2999_4999": {
+          "type": "price_link",
+          "settings": {
+            "menu_item": "Men, Women",
+            "heading": "",
+            "label": "₹ 2,999 - ₹ 4,999",
+            "url": "/collections/all"
+          }
+        },
+        "price_link_above_4999": {
+          "type": "price_link",
+          "settings": {
+            "menu_item": "Men, Women",
+            "heading": "",
+            "label": "Above ₹ 4,999",
+            "url": "/collections/all"
+          }
+        },
+        "price_link_kids_0_12m": {
+          "type": "price_link",
+          "settings": {
+            "menu_item": "Kids",
+            "heading": "SHOP BY AGE",
+            "label": "0 - 12 Months",
+            "url": "/collections/all"
+          }
+        },
+        "price_link_kids_1_3y": {
+          "type": "price_link",
+          "settings": {
+            "menu_item": "Kids",
+            "heading": "",
+            "label": "1 - 3 Years",
+            "url": "/collections/all"
+          }
+        },
+        "price_link_kids_4_7y": {
+          "type": "price_link",
+          "settings": {
+            "menu_item": "Kids",
+            "heading": "",
+            "label": "4 - 7 Years",
+            "url": "/collections/all"
+          }
+        },
+        "price_link_kids_8_12y": {
+          "type": "price_link",
+          "settings": {
+            "menu_item": "Kids",
+            "heading": "",
+            "label": "8 - 12 Years",
+            "url": "/collections/all"
+          }
+        },
+        "color_swatch_black": {
+          "type": "color_swatch",
+          "settings": {
+            "menu_item": "Men, Women",
+            "label": "BLACK",
+            "color": "#000000",
+            "url": "/collections/all"
+          }
+        },
+        "color_swatch_brown": {
+          "type": "color_swatch",
+          "settings": {
+            "menu_item": "Men, Women",
+            "label": "BROWN",
+            "color": "#4e1d1d",
+            "url": "/collections/all"
+          }
+        },
+        "color_swatch_tan": {
+          "type": "color_swatch",
+          "settings": {
+            "menu_item": "Men, Women",
+            "label": "TAN",
+            "color": "#cfa55b",
+            "url": "/collections/all"
+          }
+        },
+        "color_swatch_white": {
+          "type": "color_swatch",
+          "settings": {
+            "menu_item": "Men, Women",
+            "label": "WHITE",
+            "color": "#ffffff",
+            "url": "/collections/all"
+          }
+        },
+        "color_swatch_blue": {
+          "type": "color_swatch",
+          "settings": {
+            "menu_item": "Men, Women",
+            "label": "BLUE",
+            "color": "#3732c8",
+            "url": "/collections/all"
+          }
+        },
+        "color_swatch_grey": {
+          "type": "color_swatch",
+          "settings": {
+            "menu_item": "Men, Women",
+            "label": "GREY",
+            "color": "#a6a6a6",
+            "url": "/collections/all"
+          }
+        },
+        "promo_banner_1": {
+          "type": "promo_banner",
+          "settings": {
+            "menu_item": "Men, Women",
+            "image": "shopify://shop_images/Rectangle_10145.png",
+            "collection": "summer-collection",
+            "label": "Premium Collection",
+            "text_color": "#4a433f",
+            "url": "/collections/summer-collection"
+          }
+        },
+        "promo_banner_2": {
+          "type": "promo_banner",
+          "settings": {
+            "menu_item": "Men, Women",
+            "image": "shopify://shop_images/img_6.png",
+            "collection": "customer-favorites",
+            "label": "Premium Collection",
+            "text_color": "#4a433f",
+            "url": "/collections/customer-favorites"
+          }
+        },
+        "promo_banner_3": {
+          "type": "promo_banner",
+          "settings": {
+            "menu_item": "Men, Women",
+            "image": "shopify://shop_images/image_185.png",
+            "collection": "summer-collection",
+            "label": "Premium Collection",
+            "text_color": "#4a433f",
+            "url": "/collections/summer-collection"
+          }
+        }
+      },
+      "block_order": [
+        "menu_column_women_trending",
+        "menu_column_women_shoe_type",
+        "menu_column_women_heel_type",
+        "menu_column_women_brands",
+        "menu_column_kids_occasion_boys",
+        "menu_column_kids_shoe_type_boys",
+        "menu_column_kids_occasion_girls",
+        "menu_column_kids_shoe_type_girls",
+        "menu_column_bags_types",
+        "menu_column_accessories_men",
+        "menu_column_accessories_women",
+        "menu_column_accessories_shoe_care",
+        "menu_column_accessories_foot_care",
+        "menu_column_brands_col1",
+        "menu_column_brands_col2",
+        "menu_column_brands_col3",
+        "menu_column_brands_col4",
+        "menu_column_brands_col5",
+        "menu_column_brands_col6",
+        "menu_column_brands_col7",
+        "menu_column_brands_col8",
+        "link_badge_most_loved",
+        "link_badge_premium",
+        "link_badge_women_ethnic",
+        "column_view_all_shoe_type",
+        "column_view_all_brands",
+        "column_view_all_women_shoe_type",
+        "column_view_all_women_brands",
+        "column_view_all_kids_shoe_type_boys",
+        "price_link_under_999",
+        "price_link_999_1999",
+        "price_link_1999_2999",
+        "price_link_2999_4999",
+        "price_link_above_4999",
+        "price_link_kids_0_12m",
+        "price_link_kids_1_3y",
+        "price_link_kids_4_7y",
+        "price_link_kids_8_12y",
+        "color_swatch_black",
+        "color_swatch_brown",
+        "color_swatch_tan",
+        "color_swatch_white",
+        "color_swatch_blue",
+        "color_swatch_grey",
+        "promo_banner_1",
+        "promo_banner_2",
+        "promo_banner_3"
+      ],
+      "name": "Custom Navigation",
+      "settings": {
+        "menu": "custom-menu",
+        "price_heading": "SHOP BY PRICE",
+        "color_heading": "SHOP BY COLOR",
+        "highlight_items": "",
+        "highlight_color": "#b0282f",
+        "accent_color": "#b0282f"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "custom_announcement_bar_KBfUDF",
+    "custom_header_w7QN6W",
+    "custom_navigation_AbHBM4"
+  ]
+}

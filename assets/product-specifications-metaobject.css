@@ -1,0 +1,236 @@
+.page_content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 638px));
+  grid-template-rows: auto auto auto;
+  column-gap: 80px;
+  row-gap: 32px;
+  align-items: start;
+  justify-content: space-between;
+  background-color: #f5f5f5;
+  padding: 32px;
+}
+
+.product_sepc_heading {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.product-specifications,
+.two_spec {
+  display: contents;
+}
+
+.movement_specifications,
+.other_details_specifications,
+.two_spec > .case_band_specifications {
+  width: 100%;
+  max-width: 638px;
+}
+
+.movement_specifications,
+.other_details_specifications,
+.case_band_specifications {
+  border: 0;
+}
+
+.movement_specifications > summary,
+.other_details_specifications > summary,
+.case_band_specifications > summary {
+  list-style: none;
+}
+
+.movement_specifications > summary::-webkit-details-marker,
+.other_details_specifications > summary::-webkit-details-marker,
+.case_band_specifications > summary::-webkit-details-marker {
+  display: none;
+}
+
+.movement_specifications {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.other_details_specifications {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.two_spec > .case_band_specifications {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+}
+
+.specifications__container h2 {
+  margin: 0;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #000;
+}
+
+.specifications__container h3 {
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.movement_specifications h3,
+.case_band_specifications h3,
+.other_details_specifications h3 {
+  margin: 0;
+}
+
+.movement_specifications > summary,
+.case_band_specifications > summary,
+.other_details_specifications > summary {
+  margin-bottom: 16px;
+}
+
+.movement_items,
+.case_band_items {
+  display: flex;
+  flex-direction: column;
+}
+
+.movement_item,
+.case_band_item {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.data,
+.details {
+  min-width: 0;
+  color: #000;
+}
+
+.movement_item p,
+.case_band_item p {
+  margin: 0;
+  letter-spacing: 0;
+  font-family: Montserrat;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.data p {
+  font-weight: 600;
+}
+
+.details p {
+  font-weight: 400;
+}
+
+@media screen and (max-width: 749px) {
+  .specifications__container .page-width {
+    padding: 0;
+  }
+
+  .page_content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    padding: 32px 0;
+    gap: 0;
+  }
+
+  .specifications__container h2 {
+    font-size: 24px;
+    padding: 0 16px;
+    margin-bottom: 32px;
+    font-weight: 600;
+  }
+
+  .product_sepc_heading,
+  .movement_specifications,
+  .other_details_specifications,
+  .two_spec > .case_band_specifications {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .movement_specifications,
+  .case_band_specifications,
+  .other_details_specifications {
+    border-bottom: 1px solid #dcdcdc;
+  }
+
+  .movement_specifications > summary,
+  .case_band_specifications > summary,
+  .other_details_specifications > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 16px;
+    cursor: pointer;
+  }
+
+  .movement_specifications > summary h3,
+  .case_band_specifications > summary h3,
+  .other_details_specifications > summary h3 {
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .movement_specifications > summary::after,
+  .case_band_specifications > summary::after,
+  .other_details_specifications > summary::after {
+    width: 8px;
+    height: 8px;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+    content: "";
+    transform: rotate(45deg);
+    transition: transform 150ms ease;
+  }
+
+  .movement_specifications[open] > summary::after,
+  .case_band_specifications[open] > summary::after,
+  .other_details_specifications[open] > summary::after {
+    transform: rotate(225deg);
+  }
+
+  .movement_specifications > summary {
+    border-bottom: 1px solid #dcdcdc;
+  }
+
+  .movement_specifications[open] > summary {
+    margin-bottom: 4px;
+  }
+
+  .movement_item,
+  .case_band_item {
+    position: relative;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 16px 16px;
+    border-bottom: 0;
+  }
+
+  .movement_item::after,
+  .case_band_item::after {
+    position: absolute;
+    right: 16px;
+    bottom: 0;
+    left: 16px;
+    max-width: 358px;
+    border-bottom: 1px solid #dcdcdc;
+    content: "";
+  }
+
+  .movement_item p,
+  .case_band_item p {
+    font-size: 12px;
+    line-height: 100%;
+  }
+}

@@ -1,0 +1,165 @@
+{{ 'collection-lookbook.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'collection-lookbook.js' | asset_url }}" defer></script>
+
+{%- comment -%}
+  sections/collection-lookbook.liquid
+  LEFT  : lookbook slider (blocks) – active look big, previous looks blurred
+  RIGHT : vertical scrolling product list from a collection
+  LOGIC : prev/next arrows change the look; if a look has a linked product,
+          the right list scrolls to it and highlights it.
+{%- endcomment -%}
+
+<section
+  class="clb custom-container"
+  id="clb-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  style="--clb-bg: {{ section.settings.bg }}; --clb-h: {{ section.settings.height }}px;"
+>
+  {%- if section.settings.title != blank -%}
+    <h2 class="clb__title">{{ section.settings.title }}</h2>
+  {%- endif -%}
+
+  <div class="clb__wrap">
+    {%- comment -%} ========== LEFT PANEL ========== {%- endcomment -%}
+    <div class="clb__left">
+      <div class="clb__intro">
+        <p class="clb__kicker">{{ section.settings.kicker }}</p>
+        <p class="clb__script">{{ section.settings.script_text }}</p>
+        {%- assign dynamic_desc = section.settings.description | default: section.settings.collection.description -%}
+        {%- if dynamic_desc != blank -%}
+          <p class="clb__desc">{{ dynamic_desc }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="clb__stage" data-stage>
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign look_image = block.settings.image | default: block.settings.product.featured_image -%}
+            {%- assign look_alt = look_image.alt | default: block.settings.product.title | default: section.settings.title | escape -%}
+            <figure
+              class="clb__slide"
+              data-slide
+              data-product-handle="{{ block.settings.product.handle }}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if look_image != blank -%}
+                {{
+                  look_image
+                  | image_url: width: 900
+                  | image_tag: loading: 'eager', widths: '300, 500, 700, 900', alt: look_alt
+                }}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'clb__placeholder' }}
+              {%- endif -%}
+            </figure>
+          {%- endfor -%}
+        {%- elsif section.settings.collection != blank -%}
+          {%- for p in section.settings.collection.products limit: 5 -%}
+            <figure
+              class="clb__slide"
+              data-slide
+              data-product-handle="{{ p.handle }}"
+            >
+              {%- if p.featured_image != blank -%}
+                {{
+                  p.featured_image
+                  | image_url: width: 900
+                  | image_tag: loading: 'eager', widths: '300, 500, 700, 900', alt: p.title
+                }}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'clb__placeholder' }}
+              {%- endif -%}
+            </figure>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <div class="clb__footer">
+        <div>
+          <p class="clb__label">{{ section.settings.footer_label }}</p>
+          <p class="clb__sub">{{ section.settings.footer_sub }}</p>
+        </div>
+        <div class="clb__arrows">
+          <button type="button" class="clb__btn" data-prev aria-label="Previous look">&larr;</button>
+          <button type="button" class="clb__btn" data-next aria-label="Next look">&rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} ========== RIGHT PANEL ========== {%- endcomment -%}
+    <aside class="clb__right" data-list aria-label="Collection products">
+      {%- assign col = section.settings.collection -%}
+      {%- if col != blank -%}
+        {%- for product in col.products limit: section.settings.limit -%}
+          <a class="clb__card" href="{{ product.url }}" data-handle="{{ product.handle }}">
+            <div class="clb__card-img">
+              {%- if product.featured_image -%}
+                {{
+                  product.featured_image
+                  | image_url: width: 400
+                  | image_tag: loading: 'lazy', widths: '200, 300, 400', alt: product.title
+                }}
+              {%- endif -%}
+            </div>
+            <p class="clb__card-title">{{ product.title }}</p>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        <p class="clb__empty">Select a collection in the section settings.</p>
+      {%- endif -%}
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection lookbook",
+  "tag": "section",
+  "class": "section-collection-lookbook",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Section title", "default": "Explore Our Collection" },
+    { "type": "header", "content": "Left panel text" },
+    { "type": "text", "id": "kicker", "label": "Heading", "default": "CARRY YOUR" },
+    { "type": "text", "id": "script_text", "label": "Script heading", "default": "Signature Style" },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover handbags designed for work, weekends, and every occasion."
+    },
+    { "type": "text", "id": "footer_label", "label": "Footer label", "default": "NEW LOOKS 2026" },
+    { "type": "text", "id": "footer_sub", "label": "Footer sub-text", "default": "Curated designs" },
+    { "type": "header", "content": "Right panel (products)" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 3, "max": 24, "step": 1, "default": 12 },
+    { "type": "header", "content": "Style" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#eef1f8" },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Section height (px)",
+      "min": 360,
+      "max": 800,
+      "step": 10,
+      "default": 700
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Model image (PNG with transparent bg looks best)" },
+        { "type": "product", "id": "product", "label": "Linked product (highlights in right list)" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Collection lookbook",
+      "blocks": [{ "type": "look" }, { "type": "look" }, { "type": "look" }, { "type": "look" }]
+    }
+  ]
+}
+{% endschema %}

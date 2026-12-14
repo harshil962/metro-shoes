@@ -1,0 +1,46 @@
+{%- unless request.design_mode -%}
+  <div
+    class="page-loader"
+    data-page-loader
+    role="status"
+    aria-live="polite"
+    aria-hidden="false"
+    aria-labelledby="page-loader-title"
+  >
+    <div class="page-loader__content">
+      <div class="page-loader__icon" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#111"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <path d="M5 16v-3.5c0-.8.6-1.5 1.4-1.6l3.1-.4 2 2.2c.3.3.7.5 1.2.5H19c1.7 0 3 1.2 3 2.8V16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z"/>
+          <path d="M1 9h4M2 12h2"/>
+        </svg>
+      </div>
+      <p id="page-loader-title" class="page-loader__title">
+        {{ title | default: 'Just a moment...' }}
+      </p>
+      <p class="page-loader__text">
+        {{ text | default: 'We are loading your shoes experience.<br>Please wait.' }}
+      </p>
+      <div class="page-loader__bar" aria-hidden="true">
+        <span data-page-loader-fill></span>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <style>
+      .page-loader {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+  <script src="{{ 'page-loader.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}

@@ -1,0 +1,96 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_footer_p8mK3r": {
+      "type": "custom-footer",
+      "blocks": {
+        "col_shop": {
+          "type": "link_list",
+          "settings": {
+            "heading": "SHOP",
+            "fallback_links": "Mens Shoes\nWomen Shoes\nKids Shoes\nBrands\nShoes Sale\nAccessories\nBags"
+          }
+        },
+        "col_about": {
+          "type": "link_list",
+          "settings": {
+            "heading": "ABOUT METRO",
+            "fallback_links": "About Metro Shoes\nCareers\nFAQs\nStore locator\nLoyalty Program\nContact us"
+          }
+        },
+        "col_more_info": {
+          "type": "link_list",
+          "settings": {
+            "heading": "MORE INFO",
+            "fallback_links": "Secure shopping\nShipping and Return Policy\nProduct Claim Policy\nTerms & conditions\nPrivacy Policy\nSitemap\nBlogs"
+          }
+        },
+        "col_partners": {
+          "type": "link_list",
+          "settings": {
+            "heading": "PARTNERS",
+            "fallback_links": "Mochi shoes\nWalkway Shoes\nFitFlop\nFila India\nClarks India\nMetro Activ\nNew Era Cap India"
+          }
+        }
+      },
+      "block_order": [
+        "col_shop",
+        "col_about",
+        "col_more_info",
+        "col_partners"
+      ],
+      "name": "Custom footer",
+      "settings": {
+        "brand_description": "In the year of liberation, 1947, a lone shoe store opened its doors to the public in Colaba, Mumbai. Metro Shoes, the brand, is now a household name in India. Over the past seven decades, the company and the brand have become synonymous with unmatched quality, skilled craftsmanship and high-fashion products in the footwear industry.",
+        "read_more_label": "Read more",
+        "show_social": true,
+        "show_social_placeholders": true,
+        "show_payments": true,
+        "payment_label": "PAYMENT PARTNER",
+        "use_shopify_payment_icons": false,
+        "show_payment_amex": true,
+        "show_payment_mastercard": true,
+        "show_payment_visa": true,
+        "show_payment_cirrus": true,
+        "show_payment_paytm": true,
+        "copyright_text": "Metro Shoes. All rights reserved.",
+        "show_policy": false,
+        "phone_label": "Phone:",
+        "phone_number": "+91-797 7311 089",
+        "gstin_label": "GSTIN:",
+        "gstin_number": "27AAACM4754E1ZL",
+        "background_color": "#fffbf8",
+        "border_color": "#f5ece5",
+        "heading_color": "#111111",
+        "text_color": "#2b2b2b",
+        "accent_color": "#b0282f",
+        "social_background_color": "#ffffff",
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "footer",
+    "custom_footer_p8mK3r"
+  ]
+}

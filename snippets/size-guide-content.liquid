@@ -1,0 +1,404 @@
+{%- comment -%}
+  snippets/size-guide-content.liquid
+
+  Required asset:
+  assets/size-guide.css
+
+  Required parent variables:
+  block_id, heading, intro, footer_text
+
+  Product metafields (namespace: custom):
+  size_guide_image
+  garment_measurements_titles
+  eu_france, germany, italy, uk_ireland, us
+  garment_measurements_values_cm
+  garment_measurements_values_inch
+  how_to_take_measurements_titles
+  how_to_take_measurements_descriptions
+{%- endcomment -%}
+
+{%- comment -%} 1. Product and metafields {%- endcomment -%}
+
+{%- assign p = product -%}
+{%- assign mf = p.metafields.custom -%}
+{%- assign uid = block_id | default: p.id -%}
+
+{%- assign titles = mf.garment_measurements_titles.value -%}
+{%- assign cm_rows = mf.garment_measurements_values_cm.value -%}
+{%- assign in_rows = mf.garment_measurements_values_inch.value -%}
+
+{%- assign how_titles = mf.how_to_take_measurements_titles.value -%}
+{%- assign how_texts = mf.how_to_take_measurements_descriptions.value -%}
+
+{%- assign guide_image = mf.size_guide_image.value -%}
+{%- assign sizes = mf.eu_france.value -%}
+
+{%- comment -%} 2. Fixed conversion lists {%- endcomment -%}
+
+{%- assign conv_keys = 'eu_france,germany,italy,uk_ireland,us' | split: ',' -%}
+{%- assign conv_labels = 'EU/France,Germany,Italy,UK/Ireland,US' | split: ',' -%}
+
+{%- assign letters = 'A,B,C,D,E,F,G,H' | split: ',' -%}
+{%- assign tag_classes = 'tag_length,tag_chest,tag_sleeve' | split: ',' -%}
+
+{%- comment -%} 3. Find the product Size option position {%- endcomment -%}
+
+{%- assign size_index = -1 -%}
+
+{%- for option in p.options_with_values -%}
+  {%- assign option_name = option.name | downcase | strip -%}
+
+  {%- if option_name == 'size' or option_name == 'taille' or option_name == 'المقاس' -%}
+    {%- assign size_index = forloop.index0 -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} 4. Extract model fitting sentence {%- endcomment -%}
+
+{%- assign fit_text = '' -%}
+
+{%- assign fit_parts = p.description | split: 'sizing-fitting-advices">' -%}
+
+{%- if fit_parts.size > 1 -%}
+  {%- assign fit_content = fit_parts[1] | split: '</div>' | first -%}
+
+  {%- assign fit_content = fit_content | replace: '<br />', '<br>' | replace: '<br/>', '<br>' -%}
+
+  {%- assign fit_text = fit_content | split: '<br>' | last | strip_html | strip -%}
+{%- endif -%}
+
+{%- comment -%} 5. Current selected variant {%- endcomment -%}
+
+{%- assign current_variant = p.selected_or_first_available_variant -%}
+
+{%- comment -%} 6. Main size guide {%- endcomment -%}
+
+<div class="size_guide_main" data-size-guide>
+  <div class="page_container">
+    <!-- LEFT COLUMN -->
+
+    <div class="size_guide_container">
+      <div class="size_guide_mesur">
+        <div class="size_title">
+          <p>{{ heading }}</p>
+        </div>
+
+        <div class="size_text">
+          <p>{{ intro }}</p>
+        </div>
+      </div>
+
+      <!-- SIZE GUIDE IMAGE -->
+
+      <div class="size_guide_image">
+        {%- if guide_image != blank -%}
+          <img
+            src="{{ guide_image | image_url: width: 600 }}"
+            alt="{{ p.title | escape }}"
+            width="254"
+            height="380"
+            loading="lazy"
+          >
+        {%- endif -%}
+
+        <span class="line line_length"></span>
+        <span class="line line_chest"></span>
+
+        {%- if titles.size > 2 -%}
+          <span class="line line_sleeve"></span>
+        {%- endif -%}
+
+        <!-- MEASUREMENT TAGS -->
+
+        {%- for title in titles limit: 3 -%}
+          {%- assign row_index = forloop.index0 -%}
+
+          {%- assign vals = cm_rows[row_index] | split: ',' -%}
+
+          <div class="tag {{ tag_classes[row_index] }}">
+            <span class="tag_name">
+              <i class="dot">{{ letters[row_index] }}</i>
+              {{ title }}
+            </span>
+
+            <span class="tag_value">
+              {%- if vals.first != blank -%}
+                {{ vals.first | strip }}cm
+              {%- endif -%}
+            </span>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- FOOTER TEXT -->
+
+      {%- if footer_text != blank -%}
+        <div class="size_guide_desc">
+          <p>{{ footer_text }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- RIGHT COLUMN -->
+
+    <div class="size_guide_measurement_column">
+      <!-- PRODUCT DETAILS -->
+
+      <h2 class="product_name">
+        {{ p.title }}
+      </h2>
+
+      <p class="product_price" data-price>
+        {{ current_variant.price | money }}
+      </p>
+
+      <!-- MODEL FIT -->
+
+      {%- if fit_text != blank -%}
+        <p class="model_fit">
+          {{ fit_text }}
+        </p>
+      {%- endif -%}
+
+      <!-- SIZE SELECTOR -->
+
+      {%- if sizes.size > 0 -%}
+        <select class="size_select" aria-label="Size">
+          {%- for size in sizes -%}
+            {%- assign matching_price = '' -%}
+            {%- assign matching_variant = false -%}
+
+            {%- if size_index >= 0 -%}
+              {%- for variant in p.variants -%}
+                {%- if variant.options[size_index] == size -%}
+                  {%- if variant.available -%}
+                    {%- assign matching_price = variant.price | money -%}
+                    {%- assign matching_variant = true -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+
+            <option
+              value="{{ size | escape }}"
+              {% if current_variant.options[size_index] == size and size_index >= 0 %}
+                selected
+              {% endif %}
+              {% if matching_price != blank %}
+                data-price="{{ matching_price | escape }}"
+              {% endif %}
+            >
+              {{ size }}
+
+              {%- unless matching_variant -%}
+                {%- if size_index >= 0 -%}
+                  {%- if matching_price == blank -%}
+                    <!-- Availability should be verified against product variants -->
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endunless -%}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- endif -%}
+
+      <!-- HIDDEN RADIO INPUTS -->
+
+      <input
+        type="radio"
+        name="unit-{{ uid }}"
+        id="unit-cm-{{ uid }}"
+        class="hidden_radio js-unit-cm"
+        checked
+      >
+
+      <input
+        type="radio"
+        name="unit-{{ uid }}"
+        id="unit-in-{{ uid }}"
+        class="hidden_radio js-unit-in"
+      >
+
+      <input
+        type="radio"
+        name="tab-{{ uid }}"
+        id="tab-guide-{{ uid }}"
+        class="hidden_radio js-tab-guide"
+        checked
+      >
+
+      <input
+        type="radio"
+        name="tab-{{ uid }}"
+        id="tab-how-{{ uid }}"
+        class="hidden_radio js-tab-how"
+      >
+
+      <!-- UNIT SWITCH -->
+
+      <div class="unit_switch">
+        <label for="unit-cm-{{ uid }}"> Centimetres (cm) </label>
+
+        <label for="unit-in-{{ uid }}"> Inches (in) </label>
+      </div>
+
+      <!-- TABS -->
+
+      <div class="tabs">
+        <label for="tab-guide-{{ uid }}"> Measuring guide </label>
+
+        {%- if how_titles.size > 0 -%}
+          <label for="tab-how-{{ uid }}"> How to measure </label>
+        {%- endif -%}
+      </div>
+
+      <!-- TAB 1: MEASURING GUIDE -->
+
+      <div class="panel panel_guide">
+        <h3 class="table_title">International conversion</h3>
+
+        <table class="size_table">
+          <tbody>
+            {%- for key in conv_keys -%}
+              {%- assign row = mf[key].value -%}
+              {%- assign conversion_index = forloop.index0 -%}
+
+              {%- if row.size > 0 -%}
+                <tr>
+                  <th>
+                    {{ conv_labels[conversion_index] }}
+                  </th>
+
+                  {%- for size in row -%}
+                    <td
+                      data-col="{{ forloop.index0 }}"
+                      {% if forloop.first %}
+                        class="is-active"
+                      {% endif %}
+                    >
+                      {{ size }}
+                    </td>
+                  {%- endfor -%}
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        <!-- GARMENT MEASUREMENTS -->
+
+        <h3 class="table_title second">Garment measurements</h3>
+
+        <table class="size_table">
+          <tbody>
+            {%- for title in titles limit: 3 -%}
+              {%- assign r = forloop.index0 -%}
+
+              {%- assign cm_vals = cm_rows[r] | split: ',' -%}
+              {%- assign in_vals = in_rows[r] | split: ',' -%}
+
+              <tr>
+                <th>
+                  <i class="dot">
+                    {{ letters[r] }}
+                  </i>
+
+                  {{ title }}
+                </th>
+
+                {%- for size in sizes -%}
+                  {%- assign c = forloop.index0 -%}
+
+                  <td
+                    data-col="{{ c }}"
+                    {% if forloop.first %}
+                      class="is-active"
+                    {% endif %}
+                  >
+                    <span class="cm">
+                      {%- if cm_vals[c] != blank -%}
+                        {{ cm_vals[c] | strip }} cm
+                      {%- endif -%}
+                    </span>
+
+                    <span class="in">
+                      {%- if in_vals[c] != blank -%}
+                        {{ in_vals[c] | strip }} in
+                      {%- endif -%}
+                    </span>
+                  </td>
+                {%- endfor -%}
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TAB 2: HOW TO MEASURE -->
+
+      {%- if how_titles.size > 0 -%}
+        <div class="panel panel_how">
+          <h3 class="table_title">How to take measurements</h3>
+
+          <dl class="measure_list">
+            {%- for t in how_titles -%}
+              <dt>
+                <i class="dot">
+                  {{ letters[forloop.index0] }}
+                </i>
+
+                {{ t }}
+              </dt>
+
+              <dd>
+                {{ how_texts[forloop.index0] }}
+              </dd>
+            {%- endfor -%}
+          </dl>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<!-- SIZE GUIDE JAVASCRIPT -->
+
+<script>
+  (function () {
+    var script = document.currentScript;
+    var root = script.previousElementSibling;
+
+    if (!root || !root.matches('[data-size-guide]')) return;
+
+    var select = root.querySelector('.size_select');
+    var price = root.querySelector('[data-price]');
+
+    if (!select) return;
+
+    function update() {
+      var selectedIndex = select.selectedIndex;
+
+      if (selectedIndex < 0) return;
+
+      // Highlight selected size column
+
+      root.querySelectorAll('[data-col]').forEach(function (cell) {
+        cell.classList.toggle('is-active', Number(cell.dataset.col) === selectedIndex);
+      });
+
+      // Update displayed price
+
+      var selectedOption = select.options[selectedIndex];
+      var selectedPrice = selectedOption.dataset.price;
+
+      if (price && selectedPrice) {
+        price.textContent = selectedPrice;
+      }
+    }
+
+    select.addEventListener('change', update);
+
+    update();
+  })();
+</script>

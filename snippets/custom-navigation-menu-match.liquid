@@ -1,0 +1,22 @@
+{% comment %}
+  Checks whether a comma-separated block `menu_item` string matches `current_menu_item`.
+  Outputs `true` or `false` (use with `| strip` after `capture`).
+{% endcomment %}
+{%- liquid
+  assign matched = false
+  assign raw_list = menu_item_list | default: '' | strip
+  if raw_list != blank
+    assign tokens = raw_list | downcase | split: ','
+    for token in tokens
+      assign clean_token = token | strip
+      if clean_token == 'all' or clean_token == current_menu_item
+        assign matched = true
+        break
+      endif
+    endfor
+  elsif allow_blank
+    assign matched = true
+  endif
+  echo matched
+-%}
+

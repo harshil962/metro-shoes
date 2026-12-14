@@ -1,0 +1,328 @@
+{{ 'popular-searches.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'popular-searches.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign default_open = true
+  if section.settings.default_open == false
+    assign default_open = false
+  endif
+-%}
+
+{% capture cloud_html %}
+  {% render 'popular-searches-links',
+    menu: section.settings.popular_menu,
+    links_text: section.settings.popular_links_text,
+    variant: 'cloud'
+  %}
+{% endcapture %}
+{% assign cloud_clean = cloud_html | strip %}
+
+{% assign tabs_nav_html = '' %}
+{% assign tabs_panels_html = '' %}
+{% assign tab_number = 0 %}
+{% for block in section.blocks %}
+  {% if block.settings.title != blank %}
+    {% assign tab_number = tab_number | plus: 1 %}
+    {% assign is_active = false %}
+    {% if tab_number == 1 %}
+      {% assign is_active = true %}
+    {% endif %}
+
+    {% capture tab_btn %}
+      <button
+        id="PopularSearchesTab-{{ section.id }}-{{ tab_number }}"
+        class="popular-searches__tab{% if is_active %} is-active{% endif %}"
+        type="button"
+        role="tab"
+        aria-selected="{% if is_active %}true{% else %}false{% endif %}"
+        aria-controls="PopularSearchesPanel-{{ section.id }}-{{ tab_number }}"
+        tabindex="{% if is_active %}0{% else %}-1{% endif %}"
+        data-popular-searches-tab="{{ tab_number }}"
+      >
+        {{ block.settings.title | escape }}
+      </button>
+    {% endcapture %}
+    {% assign tabs_nav_html = tabs_nav_html | append: tab_btn %}
+
+    {% capture panel_links %}
+      {% render 'popular-searches-links',
+        menu: block.settings.menu,
+        links_text: block.settings.links_text,
+        variant: 'grid',
+        columns: section.settings.columns
+      %}
+    {% endcapture %}
+
+    {% capture tab_panel %}
+      <div
+        id="PopularSearchesPanel-{{ section.id }}-{{ tab_number }}"
+        class="popular-searches__panel"
+        role="tabpanel"
+        aria-labelledby="PopularSearchesTab-{{ section.id }}-{{ tab_number }}"
+        data-popular-searches-panel="{{ tab_number }}"
+        {% unless is_active %}hidden{% endunless %}
+        {{ block.shopify_attributes }}
+      >
+        {{ panel_links }}
+      </div>
+    {% endcapture %}
+    {% assign tabs_panels_html = tabs_panels_html | append: tab_panel %}
+  {% endif %}
+{% endfor %}
+
+<section
+  id="PopularSearches-{{ section.id }}"
+  class="popular-searches"
+  data-popular-searches
+  style="
+    --ps-bg: {{ section.settings.background_color }};
+    --ps-text: {{ section.settings.text_color }};
+    --ps-accent: {{ section.settings.accent_color }};
+    --ps-tab-bg: {{ section.settings.tab_background_color }};
+    --ps-tab-border: {{ section.settings.tab_border_color }};
+    --ps-hairline: {{ section.settings.hairline_color }};
+    --ps-padding-top: {{ section.settings.padding_top }}px;
+    --ps-padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="popular-searches__header">
+    <div class="popular-searches__header-inner custom-container">
+      <button
+        type="button"
+        class="popular-searches__toggle"
+        aria-expanded="{% if default_open %}true{% else %}false{% endif %}"
+        aria-controls="PopularSearchesBody-{{ section.id }}"
+        data-popular-searches-toggle
+      >
+        <span>{{ section.settings.toggle_label | default: 'Popular Searches' | escape }}</span>
+        <svg class="popular-searches__chevron" width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden="true">
+          <path d="M1 6L6 1L11 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  {% if cloud_clean != blank or tabs_nav_html != blank %}
+    <div
+      id="PopularSearchesBody-{{ section.id }}"
+      class="popular-searches__body"
+      data-popular-searches-body
+      {% unless default_open %}hidden{% endunless %}
+    >
+      {% if cloud_clean != blank %}
+        <div class="popular-searches__cloud-wrap custom-container">
+          {{ cloud_clean }}
+        </div>
+      {% endif %}
+
+      {% if tabs_nav_html != blank %}
+        <div class="popular-searches__tabs-bar">
+          <div class="popular-searches__tabs-inner custom-container">
+            <div
+              class="popular-searches__tabs"
+              role="tablist"
+              aria-label="{{ section.settings.toggle_label | default: 'Popular Searches' | escape }}"
+            >
+              {{ tabs_nav_html }}
+            </div>
+          </div>
+        </div>
+
+        <div class="popular-searches__panels custom-container">
+          {{ tabs_panels_html }}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Popular searches",
+  "tag": "section",
+  "class": "section-popular-searches",
+  "settings": [
+    {
+      "type": "text",
+      "id": "toggle_label",
+      "label": "Toggle button label",
+      "default": "Popular Searches"
+    },
+    {
+      "type": "checkbox",
+      "id": "default_open",
+      "label": "Expanded by default",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "popular_menu",
+      "label": "Popular searches menu",
+      "info": "Optional. Select a Shopify navigation menu for the top link row."
+    },
+    {
+      "type": "textarea",
+      "id": "popular_links_text",
+      "label": "Popular search links (fallback)",
+      "info": "One item per line as Label | URL. Used when no navigation menu is selected. If URL is omitted, links to storefront search.",
+      "default": "Women Casual Shoes\nWomen Ethnic Shoes\nFormal Shoes\nWomen Party Shoes\nWomen Sports Shoes\nWedding Shoes\nMen Casual Shoes\nMen Ethnic Shoes\nMen Formal Shoes\nMen Party Shoes\nMen Sports Shoes\nMen Shoes\nWomen Shoes\nKids Shoes\nBoys Shoes\nGirls Shoes\nShoes Sale"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop link columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#2b2b2b"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Active & hover accent color",
+      "default": "#b6373e"
+    },
+    {
+      "type": "color",
+      "id": "tab_background_color",
+      "label": "Tab bar background",
+      "default": "#fffbf8"
+    },
+    {
+      "type": "color",
+      "id": "tab_border_color",
+      "label": "Tab bar border",
+      "default": "#f6d7d7"
+    },
+    {
+      "type": "color",
+      "id": "hairline_color",
+      "label": "Top divider & button border",
+      "default": "#f1eae6"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab_group",
+      "name": "Category tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tab title",
+          "default": "Popular Brands"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Navigation menu",
+          "info": "Optional. Select a Shopify navigation menu to populate links automatically."
+        },
+        {
+          "type": "textarea",
+          "id": "links_text",
+          "label": "Custom links (fallback)",
+          "info": "One item per line as Label | URL. If URL is omitted, links to storefront search.",
+          "default": "Crocs\nCrocs for Men\nCrocs for Women\nSkechers Shoes\nSkechers Shoes for Men\nSkechers Shoes for Women\nSkechers Walking Shoes\nPuma Shoes\nPuma Shoes for Men\nPuma Shoes for Women\nDavinchi Shoes\nDavinchi Shoes for Men\nDavinchi Shoes for Women\nFitflop\nID\nLanguage Shoes\nCheemo Shoes"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Popular searches",
+      "blocks": [
+        {
+          "type": "tab_group",
+          "settings": {
+            "title": "Popular Brands",
+            "links_text": "Crocs\nCrocs for Men\nCrocs for Women\nSkechers Shoes\nSkechers Shoes for Men\nSkechers Shoes for Women\nSkechers Walking Shoes\nPuma Shoes\nPuma Shoes for Men\nPuma Shoes for Women\nDavinchi Shoes\nDavinchi Shoes for Men\nDavinchi Shoes for Women\nFitflop\nID\nLanguage Shoes\nCheemo Shoes"
+          }
+        },
+        {
+          "type": "tab_group",
+          "settings": {
+            "title": "Footwear By Season",
+            "links_text": "Summer Sandals\nSummer Floaters\nMonsoon Footwear\nWaterproof Clogs\nWinter Boots\nAll-Season Sneakers\nRain Shoes\nFestive Ethnic Footwear"
+          }
+        },
+        {
+          "type": "tab_group",
+          "settings": {
+            "title": "Footwear By Colour",
+            "links_text": "Black Shoes\nBrown Shoes\nTan Shoes\nWhite Sneakers\nBlue Shoes\nGrey Shoes\nBeige Sandals\nGold Ethnic Shoes"
+          }
+        },
+        {
+          "type": "tab_group",
+          "settings": {
+            "title": "Men Footwear",
+            "links_text": "Men Casual Shoes\nMen Formal Shoes\nMen Sneakers\nMen Loafers\nMen Boots\nMen Ethnic Mojaris\nMen Sandals & Floaters\nMen Sports Shoes"
+          }
+        },
+        {
+          "type": "tab_group",
+          "settings": {
+            "title": "Women Footwear",
+            "links_text": "Women Heels\nWomen Wedges\nWomen Flats\nWomen Ballerinas\nWomen Ethnic Jutis\nWomen Sneakers\nWomen Loafers\nWomen Party Sandals"
+          }
+        },
+        {
+          "type": "tab_group",
+          "settings": {
+            "title": "Kids Footwear",
+            "links_text": "Boys Casual Shoes\nBoys Sports Shoes\nBoys Sandals\nGirls Ballerinas\nGirls Party Shoes\nGirls Sandals\nKids Clogs\nKids School Shoes"
+          }
+        },
+        {
+          "type": "tab_group",
+          "settings": {
+            "title": "Bags",
+            "links_text": "Handbags\nTote Bags\nSling Bags\nClutches\nBackpacks\nLaptop Bags\nWallets\nPotlis"
+          }
+        },
+        {
+          "type": "tab_group",
+          "settings": {
+            "title": "Accessories",
+            "links_text": "Belts\nSocks\nShoe Care\nInsoles\nShoe Polish\nFootwear Brushes\nGift Cards\nTravel Pouches"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

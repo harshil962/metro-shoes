@@ -1,0 +1,47 @@
+{%- comment -%}
+  Renders a single footer navigation column from a Shopify menu or fallback lines.
+  Accepts:
+  - menu: {Linklist} Optional Shopify navigation menu object
+  - fallback_links: {String} Newline-separated "Label | URL" or "Label" entries
+{%- endcomment -%}
+
+{%- if menu != blank and menu.links.size > 0 -%}
+  <ul class="custom-footer__link-list" role="list">
+    {%- for link in menu.links -%}
+      <li>
+        <a
+          class="custom-footer__link"
+          href="{{ link.url }}"
+          {% if link.current %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{ link.title | escape }}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- elsif fallback_links != blank -%}
+  {%- assign rows = fallback_links | newline_to_br | split: '<br />' -%}
+  <ul class="custom-footer__link-list" role="list">
+    {%- for row in rows -%}
+      {%- assign clean_row = row | strip -%}
+      {%- if clean_row != blank -%}
+        {%- assign parts = clean_row | split: '|' -%}
+        {%- assign label = parts[0] | strip -%}
+        {%- assign link_url = '#' -%}
+        {%- if parts.size > 1 -%}
+          {%- assign raw_url = parts[1] | strip -%}
+          {%- if raw_url != blank -%}
+            {%- assign link_url = raw_url -%}
+          {%- endif -%}
+        {%- endif -%}
+        <li>
+          <a class="custom-footer__link" href="{{ link_url | escape }}">
+            {{ label | escape }}
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

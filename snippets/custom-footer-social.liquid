@@ -1,0 +1,64 @@
+{%- comment -%}
+  Renders the Metro social icon buttons using Dawn's built-in SVG assets.
+  Accepts URL overrides or falls back to global theme social settings.
+{%- endcomment -%}
+
+{%- assign platforms = 'pinterest,facebook,twitter,instagram,youtube' | split: ',' -%}
+
+<ul class="custom-footer__social-list" role="list">
+  {%- for platform in platforms -%}
+    {%- liquid
+      assign url_value = ''
+      assign icon_file = ''
+      assign aria_text = ''
+
+      case platform
+        when 'pinterest'
+          assign url_value = pinterest_url | default: settings.social_pinterest_link
+          assign icon_file = 'icon-pinterest.svg'
+          assign aria_text = 'general.social.links.pinterest' | t
+        when 'facebook'
+          assign url_value = facebook_url | default: settings.social_facebook_link
+          assign icon_file = 'icon-facebook.svg'
+          assign aria_text = 'general.social.links.facebook' | t
+        when 'twitter'
+          assign url_value = twitter_url | default: settings.social_twitter_link
+          assign icon_file = 'icon-twitter.svg'
+          assign aria_text = 'general.social.links.twitter' | t
+        when 'instagram'
+          assign url_value = instagram_url | default: settings.social_instagram_link
+          assign icon_file = 'icon-instagram.svg'
+          assign aria_text = 'general.social.links.instagram' | t
+        when 'youtube'
+          assign url_value = youtube_url | default: settings.social_youtube_link
+          assign icon_file = 'icon-youtube.svg'
+          assign aria_text = 'general.social.links.youtube' | t
+      endcase
+
+      assign resolved_url = url_value | strip
+      assign has_real_url = false
+      if resolved_url != blank
+        assign has_real_url = true
+      endif
+    -%}
+
+    {%- if has_real_url or show_placeholders -%}
+      <li class="custom-footer__social-item">
+        <a
+          class="custom-footer__social-link"
+          href="{{ resolved_url | default: '#' | escape }}"
+          aria-label="{{ aria_text | escape }}"
+          {% if resolved_url contains 'http' %}
+            target="_blank"
+            rel="noopener noreferrer"
+          {% endif %}
+        >
+          <span class="custom-footer__social-icon" aria-hidden="true">
+            {{- icon_file | inline_asset_content -}}
+          </span>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+

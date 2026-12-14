@@ -1,0 +1,208 @@
+{% comment %}
+  Renders a mega-menu category column from either a Shopify nested link (`childlink`)
+  or a dynamic `menu_column` block (`column_block`), supporting two-subcolumn layout,
+  inline pill badges (`link_badge`), and dynamic `View all` links.
+
+  Accepts:
+  - childlink: {Object} Optional second-level link object
+  - column_block: {Object} Optional `menu_column` section block
+  - current_menu_item: {String} Normalized lowercase top-level link title
+  - fallback_url: {String} Optional fallback URL from the top-level link
+  - blocks: {Array} Section blocks array
+  - disable_split: {Boolean} Optional flag to keep links in a single column
+{% endcomment %}
+
+{%- liquid
+  if column_block != blank
+    assign group_title = column_block.settings.title | strip
+    assign group_url = column_block.settings.url | default: fallback_url | default: '/collections/all'
+    assign group_attrs = column_block.shopify_attributes
+    assign source_links = blank
+    if column_block.settings.column_menu != blank
+      assign source_links = column_block.settings.column_menu.links
+    endif
+  else
+    assign group_title = childlink.title | strip
+    assign group_url = childlink.url | default: fallback_url | default: '/collections/all'
+    assign group_attrs = ''
+    assign source_links = childlink.links
+  endif
+
+  assign group_title_key = group_title | downcase
+-%}
+
+{%- capture entries_buffer -%}
+  {%- if source_links != blank -%}
+    {%- for grandchildlink in source_links -%}
+      {{- grandchildlink.title | strip -}}___NAV_COL___{{- grandchildlink.url -}}___NAV_ROW___
+    {%- endfor -%}
+  {%- elsif column_block != blank and column_block.settings.links != blank -%}
+    {%- assign raw_lines = column_block.settings.links | newline_to_br | split: '<br />' -%}
+    {%- for raw_line in raw_lines -%}
+      {%- assign clean_line = raw_line | strip -%}
+      {%- if clean_line != blank -%}
+        {%- assign line_parts = clean_line | split: '|' -%}
+        {%- assign line_label = line_parts[0] | strip -%}
+        {%- assign line_url = group_url -%}
+        {%- if line_parts.size > 1 -%}
+          {%- assign candidate_url = line_parts[1] | strip -%}
+          {%- if candidate_url != blank -%}
+            {%- assign line_url = candidate_url -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- if line_label != blank -%}
+          {{- line_label -}}___NAV_COL___{{- line_url -}}___NAV_ROW___
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- liquid
+  assign has_view_all = false
+  assign view_all_label = 'View all'
+  assign view_all_url = group_url
+  assign view_all_attrs = ''
+  assign view_all_chevron = true
+
+  for block in blocks
+    if block.type == 'column_view_all'
+      capture menu_match
+        render 'custom-navigation-menu-match', menu_item_list: block.settings.menu_item, current_menu_item: current_menu_item, allow_blank: true
+      endcapture
+      assign menu_match = menu_match | strip
+      assign block_group_title = block.settings.group_title | strip | downcase
+      if menu_match == 'true' and block_group_title != blank and block_group_title == group_title_key
+        assign has_view_all = true
+        if block.settings.label != blank
+          assign view_all_label = block.settings.label | strip
+        endif
+        if block.settings.url != blank
+          assign view_all_url = block.settings.url
+        endif
+        if block.settings.show_chevron == false
+          assign view_all_chevron = false
+        endif
+        assign view_all_attrs = block.shopify_attributes
+        break
+      endif
+    endif
+  endfor
+
+  assign entries = entries_buffer | split: '___NAV_ROW___'
+  assign visible_links_count = 0
+  for entry in entries
+    assign clean_entry = entry | strip
+    if clean_entry != blank
+      assign entry_parts = clean_entry | split: '___NAV_COL___'
+      assign entry_key = entry_parts[0] | strip | downcase
+      if entry_key == 'view all'
+        unless has_view_all
+          assign has_view_all = true
+          assign view_all_label = entry_parts[0] | strip
+          if entry_parts.size > 1 and entry_parts[1] != blank
+            assign view_all_url = entry_parts[1] | strip
+          endif
+        endunless
+      else
+        assign visible_links_count = visible_links_count | plus: 1
+      endif
+    endif
+  endfor
+
+  assign is_split = false
+  assign split_rows = visible_links_count
+  assign inline_view_all = false
+  if visible_links_count > 6 and disable_split != true
+    assign is_split = true
+    assign split_remainder = visible_links_count | modulo: 2
+    assign split_rows = visible_links_count | divided_by: 2 | plus: split_remainder
+    if has_view_all and split_remainder == 1
+      assign inline_view_all = true
+    endif
+  endif
+-%}
+
+{%- capture view_all_link_markup -%}
+  <a
+    class="custom-navigation__view-all{% unless view_all_chevron %} custom-navigation__view-all--plain{% endunless %}"
+    href="{{ view_all_url | default: group_url }}"
+    {{ view_all_attrs }}
+  >
+    <span>{{ view_all_label | escape }}</span>
+    {% if view_all_chevron %}
+      <svg class="custom-navigation__chevron" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true">
+        <path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    {% endif %}
+  </a>
+{%- endcapture -%}
+
+<section class="custom-navigation__group" {{ group_attrs }}>
+  {%- if group_title != blank -%}
+    <h2 class="custom-navigation__group-title">
+      <a href="{{ group_url }}">{{ group_title | escape }}</a>
+    </h2>
+  {%- endif -%}
+
+  {% if visible_links_count > 0 or inline_view_all %}
+    <ul
+      class="custom-navigation__group-links{% if is_split %} custom-navigation__group-links--split{% endif %}"
+      {% if is_split %}style="--split-rows: {{ split_rows }};"{% endif %}
+    >
+      {% for entry in entries %}
+        {% assign clean_entry = entry | strip %}
+        {% if clean_entry != blank %}
+          {% assign entry_parts = clean_entry | split: '___NAV_COL___' %}
+          {% assign gc_label = entry_parts[0] | strip %}
+          {% assign gc_key = gc_label | downcase %}
+          {% assign gc_url = group_url %}
+          {% if entry_parts.size > 1 and entry_parts[1] != blank %}
+            {% assign gc_url = entry_parts[1] | strip %}
+          {% endif %}
+
+          {% if gc_key != 'view all' %}
+            <li class="custom-navigation__group-item">
+              <a href="{{ gc_url }}">{{ gc_label | escape }}</a>
+              {%- for block in blocks -%}
+                {%- if block.type == 'link_badge' and block.settings.badge_text != blank -%}
+                  {%- capture menu_match -%}
+                    {%- render 'custom-navigation-menu-match', menu_item_list: block.settings.menu_item, current_menu_item: current_menu_item, allow_blank: true -%}
+                  {%- endcapture -%}
+                  {%- assign menu_match = menu_match | strip -%}
+                  {%- assign block_group_title = block.settings.group_title | strip | downcase -%}
+                  {%- assign block_link_title = block.settings.link_title | strip | downcase -%}
+                  {%- if menu_match == 'true' -%}
+                    {%- if block_group_title == blank or block_group_title == group_title_key -%}
+                      {%- if block_link_title == gc_key -%}
+                        <span
+                          class="custom-navigation__badge"
+                          style="--nav-badge-color: {{ block.settings.badge_color | default: '#c77b48' }}; --nav-badge-bg: {{ block.settings.badge_bg | default: '#fff8f3' }}; --nav-badge-border: {{ block.settings.badge_border | default: '#f0d7c3' }};"
+                          {{ block.shopify_attributes }}
+                        >
+                          {{- block.settings.badge_text | escape -}}
+                        </span>
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </li>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      {% if inline_view_all %}
+        <li class="custom-navigation__group-item custom-navigation__group-item--view-all">
+          {{ view_all_link_markup }}
+        </li>
+      {% endif %}
+    </ul>
+  {% endif %}
+
+  {% if has_view_all and inline_view_all == false %}
+    <div class="custom-navigation__group-footer{% if is_split %} custom-navigation__group-footer--split{% endif %}">
+      {{ view_all_link_markup }}
+    </div>
+  {% endif %}
+</section>

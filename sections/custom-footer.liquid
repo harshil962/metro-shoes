@@ -1,0 +1,460 @@
+{{ 'custom-footer.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign clean_phone_href = section.settings.phone_number | default: '' | strip | remove: ' ' | remove: '-'
+-%}
+
+<footer
+  id="CustomFooter-{{ section.id }}"
+  class="custom-footer"
+  style="
+    --cf-bg: {{ section.settings.background_color }};
+    --cf-border: {{ section.settings.border_color }};
+    --cf-heading: {{ section.settings.heading_color }};
+    --cf-text: {{ section.settings.text_color }};
+    --cf-accent: {{ section.settings.accent_color }};
+    --cf-social-bg: {{ section.settings.social_background_color }};
+    --cf-padding-top: {{ section.settings.padding_top }}px;
+    --cf-padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="custom-footer__top">
+    <div class="custom-container">
+      <div class="custom-footer__grid">
+        <div class="custom-footer__brand">
+          <a
+            class="custom-footer__logo-link"
+            href="{{ section.settings.logo_link | default: routes.root_url }}"
+            aria-label="{{ shop.name | escape }}"
+          >
+            {%- if section.settings.logo != blank -%}
+              {{
+                section.settings.logo
+                | image_url: width: 388
+                | image_tag: width: 194, loading: 'lazy', alt: shop.name
+              }}
+            {%- else -%}
+              <svg width="194" height="23" viewBox="10 14 191 23" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M185.142 14.5264C189.54 13.4517 194.156 14.5374 197.504 17.5264C199.938 19.6982 201.138 22.7104 200.989 25.9346C200.749 31.1737 197.287 35.1811 192.031 36.2559C189.529 36.7708 187.039 36.7604 184.628 36.2119C179.155 34.9469 175.624 30.0536 175.933 24.6016C176.241 19.2729 179.977 15.7802 185.142 14.5264ZM20.0312 22.9229L37.5352 14.0117L37.5469 36.458H33.7188L33.708 20.1572L19.9971 27.4229L13.9189 22.3291V36.4688L10 36.458L10.0117 14L20.0312 22.9229ZM79.124 32.6738L79.1357 36.458L54.9365 36.4688L54.9023 32.6738H79.124ZM120.506 17.8174L109.034 17.8066V36.458L104.807 36.4688V17.8066H92.8789L92.9131 14H120.506V17.8174ZM147.038 14.0225C148.866 14.0225 150.58 14.2128 152.362 14.5039C155.778 15.1645 158.749 16.9782 158.92 20.5605L158.932 20.5498C159.103 24.0872 156.761 26.3822 153.607 27.8711L160.806 36.4238L155.527 36.4688L147.814 26.6064C151.174 25.6884 155.846 24.1202 155.001 20.4258C154.795 19.5416 154.133 18.7243 153.15 18.1982C151.996 17.6609 150.716 17.3359 149.368 17.3359L140.902 17.3145V36.458H136.869V14.0225H147.038ZM191.472 17.0674C189.678 16.2838 187.736 16.1946 185.885 16.8662C182.251 18.1984 179.874 21.6245 179.806 25.3525C179.737 29.1251 182.034 32.6062 185.645 34.0615C187.575 34.8452 189.644 34.7892 191.586 33.8936C195.025 32.315 197.081 28.9683 197.024 25.3525C196.967 21.8149 194.842 18.5452 191.472 17.0672ZM79.1357 27.2891H54.9365L54.9023 23.4717H79.124L79.1357 27.2891ZM79.125 17.8398H54.9258L54.9141 14H79.125V17.8398Z" fill="{{ section.settings.accent_color | default: '#B0282F' }}"/>
+              </svg>
+            {%- endif -%}
+          </a>
+
+          {%- if section.settings.brand_description != blank or section.settings.read_more_label != blank -%}
+            <p class="custom-footer__brand-text">
+              {{ section.settings.brand_description | escape }}
+              {%- if section.settings.read_more_label != blank -%}
+                <a
+                  class="custom-footer__read-more"
+                  href="{{ section.settings.read_more_link | default: '#' }}"
+                >
+                  {{- section.settings.read_more_label | escape -}}
+                </a>
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+
+          {%- if section.settings.show_social -%}
+            {% render 'custom-footer-social',
+              pinterest_url: section.settings.social_pinterest_url,
+              facebook_url: section.settings.social_facebook_url,
+              twitter_url: section.settings.social_twitter_url,
+              instagram_url: section.settings.social_instagram_url,
+              youtube_url: section.settings.social_youtube_url,
+              show_placeholders: section.settings.show_social_placeholders
+            %}
+          {%- endif -%}
+        </div>
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="custom-footer__menus">
+            {%- for block in section.blocks -%}
+              <div class="custom-footer__menu-col" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h2 class="custom-footer__menu-heading">
+                    {{ block.settings.heading | escape }}
+                  </h2>
+                {%- endif -%}
+
+                {% render 'custom-footer-links',
+                  menu: block.settings.menu,
+                  fallback_links: block.settings.fallback_links
+                %}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-footer__bottom">
+    <div class="custom-container">
+      <div class="custom-footer__bottom-inner">
+        {%- if section.settings.show_payments -%}
+          <div class="custom-footer__payments">
+            {%- if section.settings.payment_label != blank -%}
+              <span class="custom-footer__payment-label">
+                {{ section.settings.payment_label | escape }}
+              </span>
+            {%- endif -%}
+
+            {% render 'custom-footer-payments',
+              use_shopify_payments: section.settings.use_shopify_payment_icons,
+              show_amex: section.settings.show_payment_amex,
+              show_mastercard: section.settings.show_payment_mastercard,
+              show_visa: section.settings.show_payment_visa,
+              show_cirrus: section.settings.show_payment_cirrus,
+              show_paytm: section.settings.show_payment_paytm
+            %}
+          </div>
+        {%- endif -%}
+
+        <div class="custom-footer__copyright">
+          <span>
+            &copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_text | default: shop.name | escape }}
+          </span>
+
+          {%- if section.settings.show_policy and shop.policies.size > 0 -%}
+            <ul class="custom-footer__policies" role="list">
+              {%- for policy in shop.policies -%}
+                {%- if policy != blank -%}
+                  <li>
+                    <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.phone_number != blank or section.settings.gstin_number != blank -%}
+          <div class="custom-footer__legal">
+            {%- if section.settings.phone_number != blank -%}
+              <span>
+                {{ section.settings.phone_label | default: 'Phone:' | escape }}
+                <a class="custom-footer__phone-link" href="tel:{{ clean_phone_href | escape }}">
+                  {{ section.settings.phone_number | escape }}
+                </a>
+              </span>
+            {%- endif -%}
+
+            {%- if section.settings.phone_number != blank and section.settings.gstin_number != blank -%}
+              <span class="custom-footer__legal-sep" aria-hidden="true">|</span>
+            {%- endif -%}
+
+            {%- if section.settings.gstin_number != blank -%}
+              <span>
+                {{ section.settings.gstin_label | default: 'GSTIN:' | escape }}
+                {{ section.settings.gstin_number | escape }}
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Custom footer",
+  "tag": "div",
+  "class": "section-custom-footer",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand column"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Custom logo",
+      "info": "Optional. Leave blank to display the default Metro logo."
+    },
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "Logo link"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand description",
+      "default": "In the year of liberation, 1947, a lone shoe store opened its doors to the public in Colaba, Mumbai. Metro Shoes, the brand, is now a household name in India. Over the past seven decades, the company and the brand have become synonymous with unmatched quality, skilled craftsmanship and high-fashion products in the footwear industry."
+    },
+    {
+      "type": "text",
+      "id": "read_more_label",
+      "label": "Read more link label",
+      "default": "Read more"
+    },
+    {
+      "type": "url",
+      "id": "read_more_link",
+      "label": "Read more link"
+    },
+    {
+      "type": "header",
+      "content": "Social links"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_placeholders",
+      "label": "Show icons even when URLs are blank",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "social_pinterest_url",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "social_twitter_url",
+      "label": "X (Twitter) URL"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "header",
+      "content": "Bottom bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show payment partner bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "payment_label",
+      "label": "Payment heading",
+      "default": "PAYMENT PARTNER"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_shopify_payment_icons",
+      "label": "Use Shopify checkout payment icons",
+      "default": false,
+      "info": "Overrides individual badge toggles when store payment gateways are configured."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_amex",
+      "label": "Show American Express",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_mastercard",
+      "label": "Show Mastercard",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_visa",
+      "label": "Show Visa",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_cirrus",
+      "label": "Show Cirrus",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_paytm",
+      "label": "Show Paytm",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "Metro Shoes. All rights reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy",
+      "label": "Show Shopify store policies",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone label",
+      "default": "Phone:"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone number",
+      "default": "+91-797 7311 089"
+    },
+    {
+      "type": "text",
+      "id": "gstin_label",
+      "label": "GSTIN label",
+      "default": "GSTIN:"
+    },
+    {
+      "type": "text",
+      "id": "gstin_number",
+      "label": "GSTIN number",
+      "default": "27AAACM4754E1ZL"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#fffbf8"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Divider lines",
+      "default": "#f5ece5"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings and bottom bar text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body text and links",
+      "default": "#2b2b2b"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Brand accent and hover color",
+      "default": "#b0282f"
+    },
+    {
+      "type": "color",
+      "id": "social_background_color",
+      "label": "Social button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "SHOP"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Shopify menu",
+          "info": "Select a navigation menu to override the manual links below."
+        },
+        {
+          "type": "textarea",
+          "id": "fallback_links",
+          "label": "Manual links (Label | URL)",
+          "default": "Mens Shoes\nWomen Shoes\nKids Shoes\nBrands\nShoes Sale\nAccessories\nBags",
+          "info": "One link per line. Optionally separate label and URL with |."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom footer",
+      "blocks": [
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "SHOP",
+            "fallback_links": "Mens Shoes\nWomen Shoes\nKids Shoes\nBrands\nShoes Sale\nAccessories\nBags"
+          }
+        },
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "ABOUT METRO",
+            "fallback_links": "About Metro Shoes\nCareers\nFAQs\nStore locator\nLoyalty Program\nContact us"
+          }
+        },
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "MORE INFO",
+            "fallback_links": "Secure shopping\nShipping and Return Policy\nProduct Claim Policy\nTerms & conditions\nPrivacy Policy\nSitemap\nBlogs"
+          }
+        },
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "PARTNERS",
+            "fallback_links": "Mochi shoes\nWalkway Shoes\nFitFlop\nFila India\nClarks India\nMetro Activ\nNew Era Cap India"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

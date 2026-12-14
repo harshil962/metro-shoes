@@ -1,0 +1,854 @@
+{{ 'custom-header.css' | asset_url | stylesheet_tag }}
+{{ 'desktop-login-modal.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-header.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'desktop-login-modal.js' | asset_url }}" defer="defer"></script>
+{%- if settings.cart_type == 'notification' -%}
+  {{ 'component-cart-notification.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<header class="custom-header custom-container">
+  <a
+    class="header-logo"
+    href="{{ section.settings.header_logo_link | default: routes.root_url }}"
+    aria-label="{{ shop.name }}"
+  >
+    {% if section.settings.header_logo != blank %}
+      {{ section.settings.header_logo | image_url: width: 420 | image_tag: width: 210, alt: shop.name }}
+    {% else %}
+      <svg
+        width="210"
+        height="50"
+        viewBox="0 0 210 50"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path d="M185.142 14.5264C189.54 13.4517 194.156 14.5374 197.504 17.5264C199.938 19.6982 201.138 22.7104 200.989 25.9346C200.749 31.1737 197.287 35.1811 192.031 36.2559C189.529 36.7708 187.039 36.7604 184.628 36.2119C179.155 34.9469 175.624 30.0536 175.933 24.6016C176.241 19.2729 179.977 15.7802 185.142 14.5264ZM20.0312 22.9229L37.5352 14.0117L37.5469 36.458H33.7188L33.708 20.1572L19.9971 27.4229L13.9189 22.3291V36.4688L10 36.458L10.0117 14L20.0312 22.9229ZM79.124 32.6738L79.1357 36.458L54.9365 36.4688L54.9023 32.6738H79.124ZM120.506 17.8174L109.034 17.8066V36.458L104.807 36.4688V17.8066H92.8789L92.9131 14H120.506V17.8174ZM147.038 14.0225C148.866 14.0225 150.58 14.2128 152.362 14.5039C155.778 15.1645 158.749 16.9782 158.92 20.5605L158.932 20.5498C159.103 24.0872 156.761 26.3822 153.607 27.8711L160.806 36.4238L155.527 36.4688L147.814 26.6064C151.174 25.6884 155.846 24.1202 155.001 20.4258C154.795 19.5416 154.133 18.7243 153.15 18.1982C151.996 17.6609 150.716 17.3359 149.368 17.3359L140.902 17.3145V36.458H136.869V14.0225H147.038ZM191.472 17.0674C189.678 16.2838 187.736 16.1946 185.885 16.8662C182.251 18.1984 179.874 21.6245 179.806 25.3525C179.737 29.1251 182.034 32.6062 185.645 34.0615C187.575 34.8452 189.644 34.7892 191.586 33.8936C195.025 32.315 197.081 28.9683 197.024 25.3525C196.967 21.8149 194.842 18.5452 191.472 17.0672ZM79.1357 27.2891H54.9365L54.9023 23.4717H79.124L79.1357 27.2891ZM79.125 17.8398H54.9258L54.9141 14H79.125V17.8398Z" fill="#B0282F"/>
+      </svg>
+    {% endif %}
+  </a>
+
+  {%- if section.settings.show_delivery_location -%}
+    {%- assign default_pin = section.settings.default_pincode | default: '400078' -%}
+    {%- if customer and customer.default_address and customer.default_address.zip != blank -%}
+      {%- assign initial_pin = customer.default_address.zip -%}
+      {%- assign initial_city = customer.default_address.city -%}
+    {%- else -%}
+      {%- assign initial_pin = default_pin -%}
+      {%- assign initial_city = '' -%}
+    {%- endif -%}
+
+    <button
+      class="header-delivery"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="Select_your_location"
+      data-location-open
+      data-default-pincode="{{ default_pin | escape }}"
+      {% if customer and customer.default_address and customer.default_address.zip != blank %}
+        data-customer-pincode="{{ customer.default_address.zip | escape }}"
+        data-customer-city="{{ customer.default_address.city | escape }}"
+      {% endif %}
+    >
+      <svg width="12" height="15" viewBox="0 0 12 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4.97334 13.2916C3.63139 12.1647 0.599609 9.22555 0.599609 5.67134C0.599609 4.3263 1.1264 3.03659 2.06408 2.0855C3.00177 1.1344 4.27361 0.600006 5.5997 0.600006C6.92579 0.600006 8.19748 1.13432 9.13516 2.08542C10.0729 3.03651 10.5996 4.32662 10.5996 5.67167C10.5996 9.22587 7.56798 12.1648 6.22604 13.2917C6.03326 13.4536 5.93676 13.5344 5.79321 13.5758C5.68164 13.6081 5.51743 13.6081 5.40586 13.5758C5.26257 13.5345 5.16539 13.4529 4.97334 13.2916ZM5.44149 7.10001C4.39296 7.10001 3.54296 6.22828 3.54296 5.15294C3.54296 4.07761 4.39296 3.20588 5.44149 3.20588C6.49002 3.20588 7.34002 4.07761 7.34002 5.15294C7.34002 6.22828 6.49002 7.10001 5.44149 7.10001Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+      </svg>
+
+      <span>
+        {{- section.settings.delivery_label | default: 'Deliver to -' }}
+        <strong data-location-value>
+          {%- if initial_city != blank %}{{ initial_pin }}, {{ initial_city }}{% else %}{{ initial_pin }}{% endif -%}
+        </strong></span
+      >
+      <span class="header-chevron" aria-hidden="true"></span>
+    </button>
+
+    <dialog
+      class="location-dialog"
+      id="Select_your_location"
+      aria-labelledby="location-dialog-title"
+      data-location-dialog
+      data-serviceability-enabled="{{ section.settings.enable_serviceability_check }}"
+      data-serviceable-pincodes="{{ section.settings.serviceable_pincodes | escape }}"
+      data-serviceable-msg="{{ section.settings.serviceable_message | escape }}"
+      data-non-serviceable-msg="{{ section.settings.non_serviceable_message | escape }}"
+      data-google-api-key="{{ section.settings.google_maps_api_key | escape }}"
+      data-market-country="{{ localization.country.iso_code }}"
+      data-market-currency="{{ localization.country.currency.iso_code }}"
+    >
+      <div class="location-dialog__panel">
+        <div class="location-dialog__header">
+          <h2 id="location-dialog-title">
+            {{ section.settings.location_dialog_heading | default: 'Select Your Location' }}
+          </h2>
+          <button class="location-dialog__close" type="button" aria-label="Close location dialog" data-location-close>
+            <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.0332 1.00001L12.0332 12" stroke-width="2" stroke-linecap="round" stroke="black"/>
+              <path d="M12 1.70631L1 11.7063" stroke-width="2" stroke-linecap="round" stroke="black"/>
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="location-dialog__notice"
+          data-location-notice
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="Location_guide_dialog"
+        >
+          <span class="location-dialog__notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20">
+              <path d="M10 17s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" />
+              <circle cx="10" cy="7" r="2" />
+            </svg>
+          </span>
+          <div>
+            <strong>{{ section.settings.location_notice_heading | default: 'Location Permission is Off!' }}</strong>
+            <p>
+              {{
+                section.settings.location_notice_text
+                | default: 'Enable this in your app for a seamless shopping experience.'
+              }}
+            </p>
+          </div>
+          <span class="location-dialog__notice-chevron" aria-hidden="true"></span>
+        </div>
+
+        <form class="location-dialog__form" data-location-form>
+          <label class="visually-hidden" for="location-pincode-{{ section.id }}">
+            {{- section.settings.pincode_placeholder | default: 'Search pincode' -}}
+          </label>
+          <div class="location-dialog__input-wrap">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="6.25" />
+              <path d="m13 13 4.25 4.25" />
+            </svg>
+            <input
+              id="location-pincode-{{ section.id }}"
+              type="text"
+              name="pincode"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              placeholder="{{ section.settings.pincode_placeholder | default: 'Search pincode' }}"
+              value="{{ initial_pin }}"
+              required
+              data-location-input
+            >
+          </div>
+          <button class="location-dialog__apply" type="submit">
+            {{ section.settings.apply_button_text | default: 'Apply' }}
+          </button>
+        </form>
+
+        <p class="location-dialog__message" role="status" aria-live="polite" data-location-message></p>
+        <div class="location-dialog__results" data-location-results style="display: none;"></div>
+
+        <button class="location-dialog__detect" type="button" data-location-detect>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.25" />
+            <circle cx="8" cy="8" r="1.5" />
+            <path d="M8 1v2m0 10v2M1 8h2m10 0h2" />
+          </svg>
+          {{ section.settings.detect_location_button_text | default: 'Detect My Location' }}
+        </button>
+
+        <p class="location-dialog__privacy-note">
+          {{
+            section.settings.privacy_note_text
+            | default: 'We only use your location to check delivery availability and speed. You can also enter your PIN code manually above.'
+          }}
+        </p>
+
+        <div class="location-dialog__footer">
+          <span>Saved Address</span>
+          {% if customer and customer.default_address %}
+            <a href="{{ routes.account_addresses_url }}">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M9 2h5v12H9M2 8h8m-3-3 3 3-3 3" />
+              </svg>
+              {{ customer.default_address.city }} - {{ customer.default_address.zip }}
+            </a>
+          {% else %}
+            <a
+              href="{{ routes.account_login_url }}"
+              {% if section.settings.enable_login_modal != false %}
+                data-login-open
+                aria-haspopup="dialog"
+                aria-controls="Desktop_login_dialog"
+              {% endif %}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M9 2h5v12H9M2 8h8m-3-3 3 3-3 3" />
+              </svg>
+              Login to see saved address
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      class="location-guide-dialog"
+      id="Location_guide_dialog"
+      aria-labelledby="location-guide-title"
+      data-location-guide-dialog
+    >
+      <div class="location-guide-dialog__panel">
+        <div class="location-guide-dialog__header">
+          <div class="location-guide-dialog__heading-group">
+            <div class="location-guide-dialog__icon-box" aria-hidden="true">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="location-guide-dialog__titles">
+              <h3 id="location-guide-title" class="location-guide-dialog__title">Turn on location access</h3>
+              <p class="location-guide-dialog__subtitle">
+                To use current loaction , please allow location access from your browser.
+              </p>
+            </div>
+          </div>
+          <button class="location-guide-dialog__close" type="button" aria-label="Close guide" data-location-guide-close>
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <line x1="1" y1="1" x2="13" y2="13"></line>
+              <line x1="13" y1="1" x2="1" y2="13"></line>
+            </svg>
+          </button>
+        </div>
+
+        <hr class="location-guide-dialog__divider" aria-hidden="true">
+
+        <div class="location-guide-dialog__url-bar" aria-hidden="true">
+          <div class="location-guide-dialog__url-left">
+            <svg class="location-guide-dialog__tune-icon" width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <line x1="2" y1="5" x2="5" y2="5" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="9" y1="5" x2="14" y2="5" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="7" cy="5" r="1.75" stroke="#333333" stroke-width="1.5"/>
+              <line x1="2" y1="11" x2="7" y2="11" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="11" y1="11" x2="14" y2="11" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="9" cy="11" r="1.75" stroke="#333333" stroke-width="1.5"/>
+            </svg>
+            <span class="location-guide-dialog__domain">{{ request.host | default: 'metroshoes.com' }}</span>
+          </div>
+          <div class="location-guide-dialog__url-right">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#444444"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#444444"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="5" r="1.5" fill="#444444"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="#444444"></circle>
+              <circle cx="12" cy="19" r="1.5" fill="#444444"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div class="location-guide-dialog__steps">
+          <div class="location-guide-dialog__step">
+            <span class="location-guide-dialog__step-num">1</span>
+            <span class="location-guide-dialog__step-text"
+              >Click the
+              <svg
+                class="location-guide-dialog__inline-tune"
+                width="13"
+                height="13"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line x1="2" y1="5" x2="5" y2="5" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="9" y1="5" x2="14" y2="5" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="7" cy="5" r="1.75" stroke="#333333" stroke-width="1.5"/>
+                <line x1="2" y1="11" x2="7" y2="11" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="11" y1="11" x2="14" y2="11" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="9" cy="11" r="1.75" stroke="#333333" stroke-width="1.5"/>
+              </svg>
+              icon in the top-left of your browser
+            </span>
+          </div>
+          <div class="location-guide-dialog__step">
+            <span class="location-guide-dialog__step-num">2</span>
+            <span class="location-guide-dialog__step-text">Click on 'site settings' and allow location</span>
+          </div>
+          <div class="location-guide-dialog__step">
+            <span class="location-guide-dialog__step-num">3</span>
+            <span class="location-guide-dialog__step-text">Refresh the page if needed</span>
+          </div>
+        </div>
+
+        <button type="button" class="location-guide-dialog__btn" data-location-guide-confirm>GOT IT</button>
+      </div>
+    </dialog>
+
+    <div
+      class="location-toast"
+      id="Location_denied_toast"
+      popover="manual"
+      role="alert"
+      aria-live="assertive"
+      data-location-toast
+    >
+      <div class="location-toast__inner">
+        <svg class="location-toast__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5C12.44 2.5 12.85 2.74 13.06 3.12L22.68 20.12C22.89 20.5 22.89 20.97 22.67 21.36C22.45 21.75 22.04 22 21.62 22H2.38C1.96 22 1.55 21.75 1.33 21.36C1.11 20.97 1.11 20.5 1.32 20.12L10.94 3.12C11.15 2.74 11.56 2.5 12 2.5Z" fill="#E53935"/>
+          <path d="M12 8.5V13.5M12 16.5V17" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="location-toast__text"
+          >{{ section.settings.permission_denied_toast_text | default: 'Permission Denied. Please Enable Location Access In Your Browser Settings.' }}</span
+        >
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if settings.predictive_search_enabled -%}
+    <predictive-search class="custom-header__search" data-loading-text="{{ 'accessibility.loading' | t | escape }}">
+  {%- else -%}
+    <search-form class="custom-header__search">
+  {%- endif -%}
+  <form class="header-search" action="{{ routes.search_url }}" method="get" role="search">
+    <button class="header-search__submit" type="submit" aria-label="{{ 'general.search.search' | t }}">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7.11816 0.149994C10.9624 0.149994 14.0868 3.25415 14.0869 7.09238C14.0869 8.59327 13.6067 9.98019 12.7949 11.1148C12.8677 11.159 12.9363 11.2127 12.998 11.2769L15.1045 13.4684C15.4871 13.8666 15.4743 14.4998 15.0762 14.8824C14.678 15.2649 14.0457 15.2522 13.6631 14.8541L11.5566 12.6617C11.5162 12.6197 11.4808 12.5746 11.4492 12.5279C10.2591 13.4701 8.75463 14.0348 7.11816 14.0348C3.27407 14.0346 0.150527 10.9305 0.150391 7.09238C0.150461 3.25425 3.27403 0.15014 7.11816 0.149994ZM7.11816 2.14999C4.37051 2.15014 2.15046 4.36689 2.15039 7.09238C2.15053 9.81781 4.37055 12.0346 7.11816 12.0348C9.8659 12.0348 12.0868 9.8179 12.0869 7.09238C12.0868 4.3668 9.86594 2.14999 7.11816 2.14999Z" fill="black" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round" stroke="#FCFCFC"/>
+      </svg>
+    </button>
+    <label class="visually-hidden" for="custom-header-search-{{ section.id }}">
+      {{ 'general.search.search' | t }}
+    </label>
+    <input
+      class="header-search__input"
+      id="custom-header-search-{{ section.id }}"
+      type="search"
+      name="q"
+      value="{{ search.terms | escape }}"
+      placeholder="{{ section.settings.search_placeholder | default: 'Search Sneakers' | escape }}"
+      {%- if settings.predictive_search_enabled -%}
+        role="combobox"
+        aria-expanded="false"
+        aria-owns="predictive-search-results"
+        aria-controls="predictive-search-results"
+        aria-haspopup="listbox"
+        aria-autocomplete="list"
+        autocorrect="off"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+      {%- endif -%}
+    >
+    <input type="hidden" name="options[prefix]" value="last">
+    <button class="header-search__reset hidden" type="reset" aria-label="{{ 'general.search.reset' | t }}">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m3 3 10 10M13 3 3 13" />
+      </svg>
+    </button>
+    {%- if settings.predictive_search_enabled -%}
+      <div
+        class="predictive-search predictive-search--header"
+        tabindex="-1"
+        data-predictive-search
+        style="display: none !important;"
+      >
+        {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+      </div>
+      <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+    {%- endif -%}
+  </form>
+  {%- render 'custom-header-search-popup', section: section -%}
+  {%- if settings.predictive_search_enabled -%}
+    </predictive-search>
+  {%- else -%}
+    </search-form>
+  {%- endif -%}
+
+  <nav class="header-actions" aria-label="Account and shopping">
+    {%- if customer -%}
+      <a href="{{ routes.account_url }}" aria-label="{{ 'customer.account.title' | t }}">
+        <svg width="13" height="15" viewBox="0 0 13 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.8291 0.323242C5.6191 0.00205179 6.48849 -0.082673 7.32715 0.0810547C8.16583 0.244801 8.93636 0.649665 9.54102 1.24316C10.1455 1.83662 10.5578 2.59293 10.7246 3.41602C10.8913 4.23892 10.8055 5.09201 10.4785 5.86719C10.1513 6.64263 9.59674 7.30615 8.88574 7.77246C8.38261 8.10241 7.81635 8.32081 7.22559 8.42188C8.67231 8.56731 10.0294 9.13021 11.0693 10.0322C12.285 11.0867 12.9688 12.5166 12.9707 14.0078C12.9707 14.1734 12.8947 14.3321 12.7598 14.4492C12.6246 14.5664 12.4411 14.6328 12.25 14.6328C12.0589 14.6328 11.8754 14.5664 11.7402 14.4492C11.6053 14.3321 11.5293 14.1734 11.5293 14.0078C11.5293 12.8475 10.9977 11.7345 10.0518 10.9141C9.10583 10.0937 7.82303 9.63283 6.48535 9.63281C5.14768 9.63281 3.86488 10.0937 2.91895 10.9141C1.97299 11.7345 1.44141 12.8475 1.44141 14.0078C1.44137 14.1734 1.36532 14.3321 1.23047 14.4492C1.09536 14.5664 0.911774 14.6328 0.720703 14.6328C0.529591 14.6328 0.346074 14.5664 0.210938 14.4492C0.0760046 14.3321 3.56377e-05 14.1734 0 14.0078C0.00190717 12.5166 0.685692 11.0867 1.90137 10.0322C2.94021 9.13119 4.29528 8.56806 5.74023 8.42188C4.87015 8.27201 4.06081 7.86454 3.42773 7.24316C2.61716 6.44755 2.1613 5.36833 2.16016 4.24316C2.16023 3.40396 2.41367 2.58352 2.88867 1.88574C3.36371 1.18792 4.03916 0.644449 4.8291 0.323242ZM6.4834 1.41406C5.71905 1.41414 4.98579 1.71266 4.44531 2.24316C3.90498 2.77363 3.60167 3.49305 3.60156 4.24316C3.60156 4.80271 3.77021 5.35018 4.08691 5.81543C4.40363 6.28068 4.85418 6.64329 5.38086 6.85742C5.90744 7.07147 6.48689 7.12767 7.0459 7.01855C7.60493 6.90941 8.11841 6.6397 8.52148 6.24414C8.92449 5.84857 9.19928 5.34454 9.31055 4.7959C9.42175 4.24715 9.36458 3.67805 9.14648 3.16113C8.92835 2.64422 8.5589 2.20247 8.08496 1.8916C7.61096 1.58073 7.05347 1.41406 6.4834 1.41406Z" fill="#1E1E1E"/>
+        </svg>
+      </a>
+    {%- else -%}
+      <a
+        href="{{ routes.account_login_url }}"
+        class="header-action-account"
+        aria-label="{{ 'customer.log_in' | t }}"
+        {% if section.settings.enable_login_modal != false %}
+          data-login-open
+          aria-haspopup="dialog"
+          aria-controls="Desktop_login_dialog"
+        {% endif %}
+      >
+        <svg width="13" height="15" viewBox="0 0 13 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.8291 0.323242C5.6191 0.00205179 6.48849 -0.082673 7.32715 0.0810547C8.16583 0.244801 8.93636 0.649665 9.54102 1.24316C10.1455 1.83662 10.5578 2.59293 10.7246 3.41602C10.8913 4.23892 10.8055 5.09201 10.4785 5.86719C10.1513 6.64263 9.59674 7.30615 8.88574 7.77246C8.38261 8.10241 7.81635 8.32081 7.22559 8.42188C8.67231 8.56731 10.0294 9.13021 11.0693 10.0322C12.285 11.0867 12.9688 12.5166 12.9707 14.0078C12.9707 14.1734 12.8947 14.3321 12.7598 14.4492C12.6246 14.5664 12.4411 14.6328 12.25 14.6328C12.0589 14.6328 11.8754 14.5664 11.7402 14.4492C11.6053 14.3321 11.5293 14.1734 11.5293 14.0078C11.5293 12.8475 10.9977 11.7345 10.0518 10.9141C9.10583 10.0937 7.82303 9.63283 6.48535 9.63281C5.14768 9.63281 3.86488 10.0937 2.91895 10.9141C1.97299 11.7345 1.44141 12.8475 1.44141 14.0078C1.44137 14.1734 1.36532 14.3321 1.23047 14.4492C1.09536 14.5664 0.911774 14.6328 0.720703 14.6328C0.529591 14.6328 0.346074 14.5664 0.210938 14.4492C0.0760046 14.3321 3.56377e-05 14.1734 0 14.0078C0.00190717 12.5166 0.685692 11.0867 1.90137 10.0322C2.94021 9.13119 4.29528 8.56806 5.74023 8.42188C4.87015 8.27201 4.06081 7.86454 3.42773 7.24316C2.61716 6.44755 2.1613 5.36833 2.16016 4.24316C2.16023 3.40396 2.41367 2.58352 2.88867 1.88574C3.36371 1.18792 4.03916 0.644449 4.8291 0.323242ZM6.4834 1.41406C5.71905 1.41414 4.98579 1.71266 4.44531 2.24316C3.90498 2.77363 3.60167 3.49305 3.60156 4.24316C3.60156 4.80271 3.77021 5.35018 4.08691 5.81543C4.40363 6.28068 4.85418 6.64329 5.38086 6.85742C5.90744 7.07147 6.48689 7.12767 7.0459 7.01855C7.60493 6.90941 8.11841 6.6397 8.52148 6.24414C8.92449 5.84857 9.19928 5.34454 9.31055 4.7959C9.42175 4.24715 9.36458 3.67805 9.14648 3.16113C8.92835 2.64422 8.5589 2.20247 8.08496 1.8916C7.61096 1.58073 7.05347 1.41406 6.4834 1.41406Z" fill="#1E1E1E"/>
+        </svg>
+      </a>
+    {%- endif -%}
+    <a class="header-wishlist" href="{{ routes.root_url }}pages/wishlist" aria-label="Wishlist">
+      <svg width="17" height="15" viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12.3921 0C11.5949 0.0124131 10.8152 0.235189 10.1315 0.645831C9.44787 1.05647 8.88457 1.64044 8.4985 2.33876C8.11243 1.64044 7.54913 1.05647 6.86549 0.645831C6.18185 0.235189 5.40208 0.0124131 4.60493 0C3.33416 0.0552731 2.1369 0.611801 1.2747 1.548C0.412507 2.48419 -0.044535 3.72396 0.00342713 4.99644C0.00342713 8.21896 3.39155 11.7384 6.23315 14.1247C6.8676 14.6584 7.66977 14.9511 8.4985 14.9511C9.32723 14.9511 10.1294 14.6584 10.7639 14.1247C13.6055 11.7384 16.9936 8.21896 16.9936 4.99644C17.0415 3.72396 16.5845 2.48419 15.7223 1.548C14.8601 0.611801 13.6628 0.0552731 12.3921 0ZM9.85417 13.0403C9.47472 13.3602 8.99458 13.5357 8.4985 13.5357C8.00242 13.5357 7.52229 13.3602 7.14283 13.0403C3.50552 9.98508 1.41927 7.05384 1.41927 4.99644C1.37088 4.09971 1.67863 3.22021 2.27541 2.54974C2.87219 1.87928 3.70957 1.47225 4.60493 1.41743C5.50028 1.47225 6.33767 1.87928 6.93444 2.54974C7.53122 3.22021 7.83897 4.09971 7.79058 4.99644C7.79058 5.1844 7.86516 5.36466 7.99792 5.49757C8.13069 5.63048 8.31075 5.70515 8.4985 5.70515C8.68625 5.70515 8.86632 5.63048 8.99908 5.49757C9.13184 5.36466 9.20642 5.1844 9.20642 4.99644C9.15803 4.09971 9.46578 3.22021 10.0626 2.54974C10.6593 1.87928 11.4967 1.47225 12.3921 1.41743C13.2874 1.47225 14.1248 1.87928 14.7216 2.54974C15.3184 3.22021 15.6261 4.09971 15.5777 4.99644C15.5777 7.05384 13.4915 9.98508 9.85417 13.0375V13.0403Z" fill="#1E1E1E"/>
+      </svg>
+      <span class="header-wishlist-count" data-header-wishlist-count hidden aria-hidden="true">0</span>
+    </a>
+    <a class="header-cart" href="{{ routes.cart_url }}" aria-label="Cart">
+      <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10.3269 4.05822L10.2229 2.77695C10.1058 1.36518 8.80474 0.25 7.2435 0.25C5.68225 0.25 4.36821 1.36518 4.26413 2.77695L4.16004 4.05822H1.42093C0.809445 4.05822 0.302041 4.49718 0.25 5.05477L0.805796 14.0992C0.779776 14.3958 0.896869 14.6924 1.11804 14.906C1.33922 15.1195 1.65147 15.25 1.97673 15.25L12.5387 15.21C12.864 15.21 13.1762 15.0914 13.3974 14.866C13.6186 14.6524 13.7357 14.3558 13.7096 14.0593L14.25 5.13781C14.198 4.53277 13.6515 4.07009 12.988 4.07009H10.3269V4.05822ZM5.04475 2.82441C5.12281 1.78041 6.08558 0.961817 7.2435 0.961817C8.40142 0.961817 9.36418 1.78041 9.44224 2.82441L9.53331 4.05822H4.94067L5.04475 2.82441ZM13.4694 5.18527L12.929 14.1067C12.942 14.2016 12.903 14.2965 12.8249 14.3796C12.7469 14.4508 12.6428 14.4982 12.5387 14.4982L1.97673 14.5382C1.87264 14.5382 1.76856 14.5026 1.6905 14.4195C1.61244 14.3365 1.57341 14.2535 1.58642 14.1467L1.03062 5.10222C1.04363 4.9124 1.21277 4.77004 1.42093 4.77004H4.108L4.02994 5.71913C4.01693 5.92081 4.17306 6.0869 4.39423 6.09876H4.42025C4.62842 6.09876 4.79755 5.9564 4.81056 5.76658L4.88862 4.77004H9.59837L9.67643 5.76658C9.68944 5.96826 9.87158 6.11063 10.0928 6.09876C10.3139 6.0869 10.4701 5.92081 10.457 5.71913L10.379 4.77004H12.988C13.2352 4.77004 13.4434 4.94799 13.4694 5.18527Z" fill="black" stroke-width="0.5" stroke="black"/>
+      </svg>
+
+      <span
+        class="header-cart-count"
+        data-header-cart-count
+        aria-hidden="true"
+        {% if cart.item_count == 0 %}
+          hidden
+        {% endif %}
+      >
+        {{- cart.item_count -}}
+      </span>
+    </a>
+  </nav>
+
+  {%- if section.settings.enable_login_modal != false and customer == nil -%}
+    {%- render 'desktop-login-modal', section: section -%}
+  {%- endif -%}
+</header>
+
+{%- if settings.cart_type == 'notification' -%}
+  {%- render 'cart-notification', desktop_menu_type: 'drawer' -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Custom Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "header_logo",
+      "label": "Header Logo"
+    },
+    {
+      "type": "url",
+      "id": "header_logo_link",
+      "label": "Header Logo Link"
+    },
+    {
+      "type": "header",
+      "content": "Delivery Location Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_delivery_location",
+      "label": "Show Delivery Location Selector",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "delivery_label",
+      "label": "Delivery Label",
+      "default": "Deliver to -"
+    },
+    {
+      "type": "text",
+      "id": "default_pincode",
+      "label": "Default PIN Code",
+      "default": "400078"
+    },
+    {
+      "type": "text",
+      "id": "location_dialog_heading",
+      "label": "Location Modal Heading",
+      "default": "Select Your Location"
+    },
+    {
+      "type": "text",
+      "id": "location_notice_heading",
+      "label": "Notice Banner Heading",
+      "default": "Location Permission is Off!"
+    },
+    {
+      "type": "textarea",
+      "id": "location_notice_text",
+      "label": "Notice Banner Text",
+      "default": "Enable this in your app for a seamless shopping experience."
+    },
+    {
+      "type": "text",
+      "id": "pincode_placeholder",
+      "label": "PIN Code Placeholder",
+      "default": "Search pincode"
+    },
+    {
+      "type": "text",
+      "id": "apply_button_text",
+      "label": "Apply Button Text",
+      "default": "Apply"
+    },
+    {
+      "type": "text",
+      "id": "detect_location_button_text",
+      "label": "Detect Button Text",
+      "default": "Detect My Location"
+    },
+    {
+      "type": "text",
+      "id": "permission_denied_toast_text",
+      "label": "Permission Denied Toast Message",
+      "default": "Permission Denied. Please Enable Location Access In Your Browser Settings."
+    },
+    {
+      "type": "paragraph",
+      "content": "Privacy & Serviceability"
+    },
+    {
+      "type": "text",
+      "id": "privacy_note_text",
+      "label": "Location Privacy Notice",
+      "default": "We only use your location to check delivery availability and speed. You can also enter your PIN code manually above."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_serviceability_check",
+      "label": "Enable PIN Code Serviceability Check",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "serviceable_pincodes",
+      "label": "Serviceable PIN Codes / Prefixes",
+      "info": "Comma or newline separated list of serviceable PIN codes (e.g. 400*, 401*, 110001). Leave empty to serve all valid PIN codes."
+    },
+    {
+      "type": "text",
+      "id": "serviceable_message",
+      "label": "Serviceable Success Message",
+      "default": "Delivery is available at your location."
+    },
+    {
+      "type": "text",
+      "id": "non_serviceable_message",
+      "label": "Non-Serviceable Message",
+      "default": "Sorry, delivery is currently not available to this PIN code."
+    },
+    {
+      "type": "text",
+      "id": "google_maps_api_key",
+      "label": "Google Maps Geocoding API Key (Optional)",
+      "info": "Leave blank to use default reverse geocoding."
+    },
+    {
+      "type": "header",
+      "content": "Search Settings"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Input Placeholder",
+      "default": "Search Sneakers"
+    },
+    {
+      "type": "header",
+      "content": "Trending Searches"
+    },
+    {
+      "type": "text",
+      "id": "trending_search_heading",
+      "label": "Trending Search Heading",
+      "default": "Trending Search"
+    },
+    {
+      "type": "textarea",
+      "id": "trending_search_terms",
+      "label": "Trending Search Terms",
+      "default": "Sneakers, Formal Shoes, Shoes, Lace Up, Bags, Clogs, Slippers, Jutis, Casual Shoes, Ethnic, Sandals",
+      "info": "Separate terms with commas or newlines"
+    },
+    {
+      "type": "header",
+      "content": "New Launched Searches"
+    },
+    {
+      "type": "text",
+      "id": "new_launched_heading",
+      "label": "New Launched Heading",
+      "default": "New Launched"
+    },
+    {
+      "type": "textarea",
+      "id": "new_launched_terms",
+      "label": "New Launched Terms",
+      "default": "New Launched, Boots, Sports shoes, Women Shoes",
+      "info": "Separate terms with commas or newlines"
+    },
+    {
+      "type": "header",
+      "content": "Browse by Product"
+    },
+    {
+      "type": "text",
+      "id": "browse_product_heading",
+      "label": "Browse by Product Heading",
+      "default": "Browse by Product"
+    },
+    {
+      "type": "product_list",
+      "id": "browse_products",
+      "label": "Select Products to Display",
+      "limit": 6,
+      "info": "If left empty, products from the selected collection or default products will be shown."
+    },
+    {
+      "type": "collection",
+      "id": "browse_collection",
+      "label": "Select Collection for Products",
+      "info": "Used if no individual products are selected above."
+    },
+    {
+      "type": "header",
+      "content": "Browse by Category"
+    },
+    {
+      "type": "text",
+      "id": "browse_category_heading",
+      "label": "Browse by Category Heading",
+      "default": "Browse by Category"
+    },
+    {
+      "type": "collection_list",
+      "id": "browse_categories",
+      "label": "Select Categories (Collections)",
+      "limit": 6,
+      "info": "If left empty, the category settings below will be used."
+    },
+    {
+      "type": "paragraph",
+      "content": "Category 1"
+    },
+    {
+      "type": "text",
+      "id": "cat_1_title",
+      "label": "Category 1 Title",
+      "default": "Shoes"
+    },
+    {
+      "type": "image_picker",
+      "id": "cat_1_image",
+      "label": "Category 1 Image"
+    },
+    {
+      "type": "url",
+      "id": "cat_1_url",
+      "label": "Category 1 Link"
+    },
+    {
+      "type": "paragraph",
+      "content": "Category 2"
+    },
+    {
+      "type": "text",
+      "id": "cat_2_title",
+      "label": "Category 2 Title",
+      "default": "Brogue"
+    },
+    {
+      "type": "image_picker",
+      "id": "cat_2_image",
+      "label": "Category 2 Image"
+    },
+    {
+      "type": "url",
+      "id": "cat_2_url",
+      "label": "Category 2 Link"
+    },
+    {
+      "type": "paragraph",
+      "content": "Category 3"
+    },
+    {
+      "type": "text",
+      "id": "cat_3_title",
+      "label": "Category 3 Title",
+      "default": "Monk"
+    },
+    {
+      "type": "image_picker",
+      "id": "cat_3_image",
+      "label": "Category 3 Image"
+    },
+    {
+      "type": "url",
+      "id": "cat_3_url",
+      "label": "Category 3 Link"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Login Popup"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_login_modal",
+      "label": "Enable Desktop Login Popup",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_open_login_modal",
+      "label": "Auto-open popup after page load",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "login_modal_delay",
+      "label": "Delay after page load (seconds)",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "default": 1,
+      "unit": "s"
+    },
+    {
+      "type": "image_picker",
+      "id": "login_modal_logo",
+      "label": "Login Popup Custom Logo"
+    },
+    {
+      "type": "text",
+      "id": "login_modal_title",
+      "label": "Popup Header Title",
+      "default": "LOGIN"
+    },
+    {
+      "type": "text",
+      "id": "login_modal_subtitle",
+      "label": "Subtitle",
+      "default": "Login/Signup to use Loyalty points on this Purchase"
+    },
+    {
+      "type": "text",
+      "id": "login_modal_country_code",
+      "label": "Default Country Code",
+      "default": "+91"
+    },
+    {
+      "type": "text",
+      "id": "login_modal_phone_placeholder",
+      "label": "Phone Input Placeholder",
+      "default": "Mobile Number*"
+    },
+    {
+      "type": "text",
+      "id": "login_modal_phone_error",
+      "label": "Invalid Phone Error Message",
+      "default": "Please enter a valid mobile number"
+    },
+    {
+      "type": "text",
+      "id": "login_modal_button_text",
+      "label": "Button Text",
+      "default": "GET OTP"
+    },
+    {
+      "type": "textarea",
+      "id": "login_marketing_consent_text",
+      "label": "Marketing Consent Text",
+      "default": "I would like to receive marketing communications from Metroshoes and its businesses about its products, services, offers, and special occasion promotions."
+    },
+    {
+      "type": "textarea",
+      "id": "login_personal_data_consent_text",
+      "label": "Personal Data Consent Text",
+      "default": "I consent to the use of my personal data to provide personalized recommendations, offers, and experiences based on my preferences and interactions."
+    },
+    {
+      "type": "url",
+      "id": "login_terms_url",
+      "label": "Terms of Service Link"
+    },
+    {
+      "type": "url",
+      "id": "login_privacy_url",
+      "label": "Privacy Policy Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "search_category",
+      "name": "Search Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Or Select Collection"
+        }
+      ]
+    },
+    {
+      "type": "search_product",
+      "name": "Search Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Header"
+    }
+  ]
+}
+{% endschema %}

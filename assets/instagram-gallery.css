@@ -1,0 +1,113 @@
+.instagram-gallery {
+  padding-top: 16px;
+  padding-bottom: 0;
+}
+
+.instagram-gallery__header {
+  position: relative;
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.instagram-gallery__heading {
+  margin: 0;
+  color: #111;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.instagram-gallery__follow {
+  position: absolute;
+  right: 0;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.instagram-gallery__items {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.instagram-gallery__item {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  aspect-ratio: 1;
+  background: #f2f2f2;
+}
+
+.instagram-gallery__link,
+.instagram-gallery__image,
+.instagram-gallery__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.instagram-gallery__image,
+.instagram-gallery__placeholder {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.instagram-gallery__link:hover .instagram-gallery__image {
+  transform: scale(1.03);
+}
+
+.instagram-gallery__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (max-width: 749px) {
+  .instagram-gallery.custom-container {
+    padding: 16px 16px 0;
+  }
+
+  .instagram-gallery__header {
+    justify-content: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .instagram-gallery__heading {
+    font-size: 16px;
+  }
+
+  .instagram-gallery__follow {
+    font-size: 11px;
+  }
+
+  .instagram-gallery__items {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  .instagram-gallery__items::-webkit-scrollbar {
+    display: none;
+  }
+
+  .instagram-gallery__item {
+    width: min(78vw, 320px);
+    flex: 0 0 min(78vw, 320px);
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instagram-gallery__image {
+    transition: none;
+  }
+}

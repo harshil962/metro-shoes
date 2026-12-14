@@ -1,0 +1,230 @@
+.watch-and-buy {
+  padding: var(--watch-buy-padding-top) 0 var(--watch-buy-padding-bottom);
+  background: var(--watch-buy-background);
+}
+
+.watch-and-buy__inner {
+  box-sizing: border-box;
+  max-width: 1600px;
+}
+
+.watch-and-buy__heading {
+  margin: 0 0 30px;
+  color: var(--watch-buy-text);
+  font-family: Roboto;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.watch-and-buy__carousel {
+  position: relative;
+}
+
+.watch-and-buy__track {
+  display: grid;
+  grid-auto-columns: calc((100% - 40px) / 5);
+  grid-auto-flow: column;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.watch-and-buy__track::-webkit-scrollbar {
+  display: none;
+}
+
+.watch-and-buy__card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e8e5e2;
+  scroll-snap-align: start;
+}
+
+.watch-and-buy__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  color: var(--watch-buy-text);
+  text-decoration: none;
+}
+
+.watch-and-buy__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.watch-and-buy__video {
+  display: block;
+  width: 265px;
+  max-width: calc(100% - 8.13px);
+  height: 470px;
+  margin-left: 8.13px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.watch-and-buy__placeholder {
+  padding: 18%;
+  background: #e8e5e2;
+}
+
+.watch-and-buy__media::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  content: "";
+  pointer-events: none;
+}
+
+.watch-and-buy__story {
+  position: absolute;
+  z-index: 1;
+  top: 45%;
+  right: 12px;
+  left: 12px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.watch-and-buy__product {
+  position: absolute;
+  z-index: 1;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.watch-and-buy__product-image {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.watch-and-buy__product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.watch-and-buy__product-title {
+  display: block;
+  overflow: hidden;
+  font-family: Roboto;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.12em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.watch-and-buy__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.watch-and-buy__price-row > span:first-child {
+  font-family: Roboto;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.watch-and-buy__price-row s {
+  font-family: Roboto;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0.12em;
+  text-decoration: line-through;
+}
+
+.watch-and-buy__discount {
+  color: #b0282f;
+  font-family: Roboto;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.watch-and-buy__arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #333;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.watch-and-buy__arrow[hidden] {
+  display: none;
+}
+
+.watch-and-buy__arrow:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.watch-and-buy__arrow--previous {
+  left: 5px;
+}
+
+.watch-and-buy__arrow--next {
+  right: 5px;
+}
+
+@media screen and (max-width: 749px) {
+  .watch-and-buy__inner {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .watch-and-buy__track {
+    grid-auto-columns: minmax(0, 42%);
+  }
+
+  .watch-and-buy__product-info {
+    font-size: 9px;
+  }
+}

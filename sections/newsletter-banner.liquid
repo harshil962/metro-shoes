@@ -1,0 +1,201 @@
+{{ 'newsletter-banner.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  case heading_tag
+    when 'h1', 'h2', 'h3', 'p'
+      assign resolved_tag = heading_tag
+    else
+      assign resolved_tag = 'h2'
+  endcase
+-%}
+
+<section
+  id="NewsletterBanner-{{ section.id }}"
+  class="newsletter-banner"
+  style="
+    --nb-bg: {{ section.settings.background_color }};
+    --nb-heading: {{ section.settings.heading_color }};
+    --nb-text: {{ section.settings.text_color }};
+    --nb-input-bg: {{ section.settings.input_background_color }};
+    --nb-input-border: {{ section.settings.input_border_color }};
+    --nb-btn-bg: {{ section.settings.button_background_color }};
+    --nb-btn-color: {{ section.settings.button_text_color }};
+    --nb-padding-top: {{ section.settings.padding_top }}px;
+    --nb-padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="custom-container">
+    <div class="newsletter-banner__inner">
+      {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+        <div class="newsletter-banner__content">
+          {%- if section.settings.heading != blank -%}
+            <{{ resolved_tag }} class="newsletter-banner__heading">
+              {{ section.settings.heading | escape }}
+            </{{ resolved_tag }}>
+          {%- endif -%}
+
+          {%- if section.settings.subheading != blank -%}
+            <p class="newsletter-banner__subheading">
+              {{ section.settings.subheading }}
+            </p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="newsletter-banner__form-wrap">
+        {%- assign banner_form_id = 'NewsletterBannerForm-' | append: section.id -%}
+        {%- assign banner_input_id = 'NewsletterBannerEmail-' | append: section.id -%}
+        {% render 'newsletter-banner-form',
+          form_id: banner_form_id,
+          input_id: banner_input_id,
+          email_placeholder: section.settings.email_placeholder,
+          button_label: section.settings.button_label,
+          customer_tags: section.settings.customer_tags,
+          success_message: section.settings.success_message
+        %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter banner",
+  "tag": "section",
+  "class": "section-newsletter-banner",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the Metro Family"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading HTML tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Get early access to new collections, exclusive offers, and style tips delivered to your inbox."
+    },
+    {
+      "type": "header",
+      "content": "Form"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "SUBSCRIBE"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for subscribing!"
+    },
+    {
+      "type": "text",
+      "id": "customer_tags",
+      "label": "Subscriber tags",
+      "default": "newsletter",
+      "info": "Comma-separated tags assigned to new customer records in Shopify."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#fffbf8"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Subheading text",
+      "default": "#282727"
+    },
+    {
+      "type": "color",
+      "id": "input_background_color",
+      "label": "Input background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input border",
+      "default": "#ece6e2"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter banner"
+    }
+  ]
+}
+{% endschema %}

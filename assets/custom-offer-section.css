@@ -1,0 +1,78 @@
+/* Offer Section */
+
+.custom-offer-container {
+  padding-top: 30px;
+}
+
+.offer-content {
+  display: flex;
+  justify-content: var(--offer-image-alignment, center);
+  background-color: var(--offer-background-color, #fdefed);
+  overflow: hidden;
+}
+
+.offer-image {
+  flex: 0 1 690px;
+  width: 100%;
+  max-width: 690px;
+  aspect-ratio: 690 / 182;
+}
+
+.offer-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  object-fit: contain;
+}
+
+/* Offer Slider */
+
+.offer-slide[hidden] {
+  display: none !important;
+}
+
+/* Slider Controls */
+
+.offer-slider-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.offer-prev,
+.offer-next {
+  display: none;
+}
+
+/* Pagination */
+
+.offer-pagination {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.offer-pagination button {
+  width: 14px;
+  height: 3px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: #ccc;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.offer-pagination button.active {
+  background: #13254c;
+}
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 749px) {
+  .offer-pagination button {
+    width: 12px;
+  }
+}

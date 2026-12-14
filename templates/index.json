@@ -1,0 +1,938 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "featured_collection": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "collection": "all",
+        "products_to_show": 8,
+        "title": "Featured products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    },
+    "custom_hero_banner_B7jpkn": {
+      "type": "custom-hero-banner",
+      "blocks": {
+        "slide_W4Brek": {
+          "type": "slide",
+          "settings": {
+            "hero_image_position": "center center",
+            "hero_mobile_image_position": "center center",
+            "overlay_opacity": 55,
+            "show_logo": true,
+            "banner_heading": "Step into your story",
+            "banner_desc": "Footwear for the modern generation",
+            "banner_button_txt": "By Now",
+            "banner_button": "",
+            "type_quality": "Premium",
+            "company_name": "Sports Sneakers",
+            "heading_color": "#13254c",
+            "text_color": "#1e1e1e",
+            "button_color": "#1e1e1e",
+            "accent_color": "#13254c"
+          }
+        },
+        "slide_9PejAg": {
+          "type": "slide",
+          "settings": {
+            "hero_image_position": "center center",
+            "hero_mobile_image_position": "center center",
+            "overlay_opacity": 0,
+            "show_logo": true,
+            "banner_heading": "Step into your story",
+            "banner_desc": "Footwear for the modern generation",
+            "banner_button_txt": "By Now",
+            "banner_button": "",
+            "type_quality": "Premium",
+            "company_name": "Sports Sneakers",
+            "heading_color": "#13254c",
+            "text_color": "#1e1e1e",
+            "button_color": "#1e1e1e",
+            "accent_color": "#13254c"
+          }
+        }
+      },
+      "block_order": [
+        "slide_W4Brek",
+        "slide_9PejAg"
+      ],
+      "name": "Custom Hero Banner",
+      "settings": {
+        "full_width": true,
+        "show_arrows": false,
+        "desktop_height": "figma",
+        "mobile_height": "figma"
+      }
+    },
+    "category_slider_CkfFFb": {
+      "type": "category-slider",
+      "blocks": {
+        "category_fqwzjk": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-collection",
+            "title": ""
+          }
+        },
+        "category_Ffcecf": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-collection",
+            "title": ""
+          }
+        },
+        "category_Kf4Cnc": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-collection",
+            "title": ""
+          }
+        },
+        "category_rXt3tc": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-collection",
+            "title": ""
+          }
+        },
+        "category_TyCFJQ": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-collection",
+            "title": ""
+          }
+        },
+        "category_dVgeKw": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-collection",
+            "title": ""
+          }
+        },
+        "category_4C4YJm": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-collection",
+            "title": ""
+          }
+        },
+        "category_RqEnpx": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-collection",
+            "title": ""
+          }
+        },
+        "category_Hrcg9A": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-collection",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_fqwzjk",
+        "category_Ffcecf",
+        "category_Kf4Cnc",
+        "category_rXt3tc",
+        "category_TyCFJQ",
+        "category_dVgeKw",
+        "category_4C4YJm",
+        "category_RqEnpx",
+        "category_Hrcg9A"
+      ],
+      "name": "Category Slider",
+      "settings": {
+        "heading": "Shop by Category",
+        "circle_color": "#fbe9e9"
+      }
+    },
+    "custom_offer_section_tia8xE": {
+      "type": "custom-offer-section",
+      "blocks": {
+        "offer_slide_mf3ffa": {
+          "type": "offer_slide",
+          "settings": {
+            "offer_image": "shopify://shop_images/offer.png",
+            "background_color": "#fdefed",
+            "image_alignment": "center"
+          }
+        },
+        "offer_slide_9dDUrd": {
+          "type": "offer_slide",
+          "settings": {
+            "background_color": "#fdefed",
+            "image_alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "offer_slide_mf3ffa",
+        "offer_slide_9dDUrd"
+      ],
+      "name": "Offer Slider",
+      "settings": {}
+    },
+    "custom_product_section_1_UiFE4r": {
+      "type": "custom-product-section-1",
+      "name": "Customer favorites",
+      "settings": {
+        "heading": "Customer Favorites",
+        "collection": "customer-favorites",
+        "products_to_show": 8,
+        "columns": 4,
+        "delivery_days": 3,
+        "show_rating": true,
+        "best_seller_badge_background": "#eee5db",
+        "best_seller_badge_color": "#a63b24",
+        "price_drop_badge_background": "#087c22",
+        "price_drop_badge_color": "#ffffff",
+        "new_arrival_badge_background": "#fff0d6",
+        "new_arrival_badge_color": "#a63b24",
+        "trending_badge_background": "#eee5db",
+        "trending_badge_color": "#a63b24",
+        "background_color": "#fefbf8",
+        "card_background_color": "#eee8de",
+        "padding_top": 32,
+        "padding_bottom": 16
+      }
+    },
+    "recently_viewed_products_LRTrUJ": {
+      "type": "recently-viewed-products",
+      "name": "CONTINUE BROWSING FOR",
+      "settings": {
+        "title": "CONTINUE BROWSING FOR"
+      }
+    },
+    "shoe_type_collections_iLyhfz": {
+      "type": "shoe-type-collections",
+      "blocks": {
+        "shoe_collection_wfzG6d": {
+          "type": "shoe_collection",
+          "settings": {
+            "audience": "men",
+            "collection": "customer-favorites",
+            "title": ""
+          }
+        },
+        "shoe_collection_R7B7f6": {
+          "type": "shoe_collection",
+          "settings": {
+            "audience": "men",
+            "collection": "customer-favorites",
+            "title": ""
+          }
+        },
+        "shoe_collection_hHNNtU": {
+          "type": "shoe_collection",
+          "settings": {
+            "audience": "men",
+            "collection": "customer-favorites",
+            "title": ""
+          }
+        },
+        "shoe_collection_7ADgtc": {
+          "type": "shoe_collection",
+          "settings": {
+            "audience": "men",
+            "collection": "customer-favorites",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "shoe_collection_wfzG6d",
+        "shoe_collection_R7B7f6",
+        "shoe_collection_hHNNtU",
+        "shoe_collection_7ADgtc"
+      ],
+      "name": "Explore shoe types",
+      "settings": {
+        "heading": "Explore Our Shoe Type",
+        "men_tab_label": "Men's Popular Styles",
+        "women_tab_label": "Women Popular Style",
+        "kids_tab_label": "Kids Popular Style",
+        "card_caption": "Collection",
+        "columns": 4,
+        "background_color": "#fefbf8",
+        "tab_background_color": "#f8f0e7",
+        "accent_color": "#d7bda3",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "new_collection_trending_468wrq": {
+      "type": "new-collection-trending",
+      "blocks": {
+        "banner_jxKx9C": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/img_4.png",
+            "link": ""
+          }
+        },
+        "banner_ViqEXN": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/img_4.png",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_jxKx9C",
+        "banner_ViqEXN"
+      ],
+      "name": "New collection banner",
+      "settings": {
+        "heading": "New Collection",
+        "promo_heading": "Designed to Impress",
+        "description": "Defining professional sophistication.\nCurated pieces for every woman.",
+        "offer_prefix": "upto",
+        "offer_text": "50% OFF",
+        "button_label": "BUY NOW",
+        "button_link": "shopify://collections/customer-favorites",
+        "background_color": "#ffffff",
+        "text_color": "#171717",
+        "offer_color": "#c52b36",
+        "indicator_color": "#171717",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "trending_now_3nHUKt": {
+      "type": "trending-now",
+      "blocks": {
+        "trending_card_W8Rih3": {
+          "type": "trending_card",
+          "settings": {
+            "collection": "customer-favorites",
+            "heading_line_1": "MOVE BOLD.",
+            "heading_line_2": "LOOK EFFORTLESS.",
+            "description": "Lightweight sneakers for everyday comfort with modern style.",
+            "link": ""
+          }
+        },
+        "trending_card_Awc4Ly": {
+          "type": "trending_card",
+          "settings": {
+            "collection": "customer-favorites",
+            "heading_line_1": "BUILT FOR",
+            "heading_line_2": "EVERY STEP.",
+            "description": "Premium comfort. Everyday style.",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "trending_card_W8Rih3",
+        "trending_card_Awc4Ly"
+      ],
+      "name": "Trending now",
+      "settings": {
+        "heading": "Trending Now",
+        "background_color": "#ffffff",
+        "text_color": "#111111",
+        "padding_top": 20,
+        "padding_bottom": 24
+      }
+    },
+    "watch_and_buy_6QhiDG": {
+      "type": "watch-and-buy",
+      "blocks": {
+        "story_Y8hVXH": {
+          "type": "story",
+          "settings": {
+            "product": "metro-men-s-shoes",
+            "story_text": ""
+          }
+        },
+        "story_bgBEAy": {
+          "type": "story",
+          "settings": {
+            "product": "metro-men-s-shoes-1",
+            "story_text": ""
+          }
+        },
+        "story_6RhC9m": {
+          "type": "story",
+          "settings": {
+            "product": "metro-men-s-shoes-2",
+            "story_text": ""
+          }
+        },
+        "story_aXepmP": {
+          "type": "story",
+          "settings": {
+            "product": "metro-men-s-shoes-3",
+            "story_text": ""
+          }
+        },
+        "story_i9RRtx": {
+          "type": "story",
+          "settings": {
+            "product": "running-shoes",
+            "story_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "story_Y8hVXH",
+        "story_bgBEAy",
+        "story_6RhC9m",
+        "story_aXepmP",
+        "story_i9RRtx"
+      ],
+      "name": "Watch & Buy",
+      "settings": {
+        "heading": "Watch & Buy",
+        "background_color": "#ffffff",
+        "text_color": "#171717",
+        "accent_color": "#d82c2c",
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "collection_lookbook_UM77UR": {
+      "type": "collection-lookbook",
+      "blocks": {
+        "look_44E8zw": {
+          "type": "look",
+          "settings": {
+            "product": "running-shoes"
+          }
+        },
+        "look_UdRTjd": {
+          "type": "look",
+          "settings": {
+            "product": "metro-men-s-shoes"
+          }
+        },
+        "look_KtL6Ak": {
+          "type": "look",
+          "settings": {
+            "product": "metro-men-s-shoes-2"
+          }
+        },
+        "look_eACbeW": {
+          "type": "look",
+          "settings": {
+            "product": "metro-men-s-shoes-3"
+          }
+        },
+        "look_MepqVF": {
+          "type": "look",
+          "settings": {
+            "product": "metro-men-s-shoes-1"
+          }
+        }
+      },
+      "block_order": [
+        "look_44E8zw",
+        "look_UdRTjd",
+        "look_KtL6Ak",
+        "look_eACbeW",
+        "look_MepqVF"
+      ],
+      "name": "Collection lookbook",
+      "settings": {
+        "title": "Explore Our Collection",
+        "kicker": "CARRY YOUR",
+        "script_text": "Signature Style",
+        "description": "Discover handbags designed for work, weekends, and every occasion.",
+        "footer_label": "NEW LOOKS 2026",
+        "footer_sub": "Curated designs",
+        "collection": "customer-favorites",
+        "limit": 12,
+        "bg": "#eef1f8",
+        "height": 700
+      }
+    },
+    "sports_collection_MtkTkc": {
+      "type": "sports-collection",
+      "blocks": {
+        "sport_iCHAf8": {
+          "type": "sport",
+          "settings": {
+            "collection": "customer-favorites",
+            "title": "",
+            "description": "Lightweight and incredibly fashionable",
+            "link": "",
+            "activity": "gym",
+            "badge_title": "",
+            "badge_text": ""
+          }
+        },
+        "sport_MwmWrn": {
+          "type": "sport",
+          "settings": {
+            "collection": "customer-favorites",
+            "title": "",
+            "description": "Exercise and continuous running",
+            "link": "",
+            "activity": "running",
+            "badge_title": "Sneaker Sales",
+            "badge_text": "UP TO\n25% OFF."
+          }
+        },
+        "sport_HFBUDJ": {
+          "type": "sport",
+          "settings": {
+            "collection": "customer-favorites",
+            "title": "",
+            "description": "Fashionable shoes from well-known brands",
+            "link": "",
+            "activity": "walking",
+            "badge_title": "",
+            "badge_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "sport_iCHAf8",
+        "sport_MwmWrn",
+        "sport_HFBUDJ"
+      ],
+      "name": "Sports collection",
+      "settings": {
+        "eyebrow": "MADE FOR",
+        "heading": "SPORTS",
+        "script_heading": "Lovers",
+        "background": "#f4f4f4"
+      }
+    },
+    "most_popular_brands_Qee7ai": {
+      "type": "most-popular-brands",
+      "blocks": {
+        "brand_TA67Ez": {
+          "type": "brand",
+          "settings": {
+            "logo": "shopify://shop_images/Union.png",
+            "name": "",
+            "link": ""
+          }
+        },
+        "brand_4gQdJn": {
+          "type": "brand",
+          "settings": {
+            "logo": "shopify://shop_images/image_14.png",
+            "name": "",
+            "link": ""
+          }
+        },
+        "brand_PVLwUR": {
+          "type": "brand",
+          "settings": {
+            "logo": "shopify://shop_images/image_19.png",
+            "name": "",
+            "link": ""
+          }
+        },
+        "brand_8GY6WE": {
+          "type": "brand",
+          "settings": {
+            "logo": "shopify://shop_images/Vector.png",
+            "name": "",
+            "link": ""
+          }
+        },
+        "brand_TizDaR": {
+          "type": "brand",
+          "settings": {
+            "logo": "shopify://shop_images/image_22.png",
+            "name": "",
+            "link": ""
+          }
+        },
+        "brand_MYAXkt": {
+          "type": "brand",
+          "settings": {
+            "logo": "shopify://shop_images/image_24.png",
+            "name": "",
+            "link": ""
+          }
+        },
+        "brand_TWU38R": {
+          "type": "brand",
+          "settings": {
+            "logo": "shopify://shop_images/13594040ed76e6a13d30afdcdc4b476ee292b224.png",
+            "name": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "brand_TA67Ez",
+        "brand_4gQdJn",
+        "brand_PVLwUR",
+        "brand_8GY6WE",
+        "brand_TizDaR",
+        "brand_MYAXkt",
+        "brand_TWU38R"
+      ],
+      "name": "Most popular brands",
+      "settings": {
+        "heading": "Most Popular Brands",
+        "background": "#ffffff",
+        "speed": 30
+      }
+    },
+    "about_metro_qhKfTm": {
+      "type": "about-metro",
+      "name": "About Metro",
+      "settings": {
+        "hero_image": "shopify://shop_images/about_1.png",
+        "eyebrow": "ABOUT METRO",
+        "heading": "",
+        "description": "In the year of liberation, 1947, a lone shoe store opened its doors to the public in Colaba, Mumbai. Metro Shoes, the brand, is now a household name in India.",
+        "primary_label": "READ MORE",
+        "primary_link": "",
+        "secondary_label": "FIND A STORE",
+        "secondary_link": "",
+        "height": 525
+      }
+    },
+    "instagram_gallery_nPQKPr": {
+      "type": "instagram-gallery",
+      "blocks": {
+        "post_k4tmbh": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/tile.png",
+            "alt_text": "",
+            "link": ""
+          }
+        },
+        "post_EekKFM": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/tile_1.png",
+            "alt_text": "",
+            "link": ""
+          }
+        },
+        "post_jxTq8h": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/tile_4.png",
+            "alt_text": "",
+            "link": ""
+          }
+        },
+        "post_yTJUbB": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/tile_2.png",
+            "alt_text": "",
+            "link": ""
+          }
+        },
+        "post_PhTDxj": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/tile_3.png",
+            "alt_text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "post_k4tmbh",
+        "post_EekKFM",
+        "post_jxTq8h",
+        "post_yTJUbB",
+        "post_PhTDxj"
+      ],
+      "name": "Instagram gallery",
+      "settings": {
+        "heading": "Follow Us @metroshoesindia",
+        "follow_label": "Follow on Instagram",
+        "follow_link": "https://www.instagram.com/harshil_62/"
+      }
+    },
+    "customer_reviews_pfcVKh": {
+      "type": "customer-reviews",
+      "blocks": {
+        "review_cpwT9W": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "Great fit and looks premium. Comfortable even after wearing them for hours.",
+            "customer_name": "Customer"
+          }
+        },
+        "review_Cq8Mfk": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "Great fit and looks premium. Comfortable even after wearing them for hours.",
+            "customer_name": "Customer"
+          }
+        },
+        "review_QBJzq9": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "Very comfortable and lightweight. Perfect for everyday use. Simple design with a good fit. Easy to wear for long hours.",
+            "customer_name": "Customer"
+          }
+        },
+        "review_VjPC8y": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "Great fit and looks premium. Comfortable even after wearing them for hours.",
+            "customer_name": "Customer"
+          }
+        }
+      },
+      "block_order": [
+        "review_cpwT9W",
+        "review_Cq8Mfk",
+        "review_QBJzq9",
+        "review_VjPC8y"
+      ],
+      "name": "Customer reviews",
+      "settings": {
+        "heading": "Why Everyone Loves Be Metro"
+      }
+    },
+    "service_benefits_UdEzNR": {
+      "type": "service-benefits",
+      "blocks": {
+        "benefit_BATWj6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shipping",
+            "label": "Free Shipping*"
+          }
+        },
+        "benefit_XrVxby": {
+          "type": "benefit",
+          "settings": {
+            "icon": "returns",
+            "label": "Easy 15 Day Returns"
+          }
+        },
+        "benefit_khaFkm": {
+          "type": "benefit",
+          "settings": {
+            "icon": "authentic",
+            "label": "100% Authentic"
+          }
+        },
+        "benefit_dpLNnw": {
+          "type": "benefit",
+          "settings": {
+            "icon": "cod",
+            "label": "COD Available*"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_BATWj6",
+        "benefit_XrVxby",
+        "benefit_khaFkm",
+        "benefit_dpLNnw"
+      ],
+      "name": "Service benefits",
+      "settings": {}
+    },
+    "popular_searches_F9kLp2": {
+      "type": "popular-searches",
+      "blocks": {
+        "tab_brands": {
+          "type": "tab_group",
+          "settings": {
+            "title": "Popular Brands",
+            "menu": "",
+            "links_text": "Crocs\nCrocs for Men\nCrocs for Women\nSkechers Shoes\nSkechers Shoes for Men\nSkechers Shoes for Women\nSkechers Walking Shoes\nPuma Shoes\nPuma Shoes for Men\nPuma Shoes for Women\nDavinchi Shoes\nDavinchi Shoes for Men\nDavinchi Shoes for Women\nFitflop\nID\nLanguage Shoes\nCheemo Shoes"
+          }
+        },
+        "tab_season": {
+          "type": "tab_group",
+          "settings": {
+            "title": "Footwear By Season",
+            "menu": "",
+            "links_text": "Summer Sandals\nSummer Floaters\nMonsoon Footwear\nWaterproof Clogs\nWinter Boots\nAll-Season Sneakers\nRain Shoes\nFestive Ethnic Footwear"
+          }
+        },
+        "tab_colour": {
+          "type": "tab_group",
+          "settings": {
+            "title": "Footwear By Colour",
+            "menu": "",
+            "links_text": "Black Shoes\nBrown Shoes\nTan Shoes\nWhite Sneakers\nBlue Shoes\nGrey Shoes\nBeige Sandals\nGold Ethnic Shoes"
+          }
+        },
+        "tab_men": {
+          "type": "tab_group",
+          "settings": {
+            "title": "Men Footwear",
+            "menu": "",
+            "links_text": "Men Casual Shoes\nMen Formal Shoes\nMen Sneakers\nMen Loafers\nMen Boots\nMen Ethnic Mojaris\nMen Sandals & Floaters\nMen Sports Shoes"
+          }
+        },
+        "tab_women": {
+          "type": "tab_group",
+          "settings": {
+            "title": "Women Footwear",
+            "menu": "",
+            "links_text": "Women Heels\nWomen Wedges\nWomen Flats\nWomen Ballerinas\nWomen Ethnic Jutis\nWomen Sneakers\nWomen Loafers\nWomen Party Sandals"
+          }
+        },
+        "tab_kids": {
+          "type": "tab_group",
+          "settings": {
+            "title": "Kids Footwear",
+            "menu": "",
+            "links_text": "Boys Casual Shoes\nBoys Sports Shoes\nBoys Sandals\nGirls Ballerinas\nGirls Party Shoes\nGirls Sandals\nKids Clogs\nKids School Shoes"
+          }
+        },
+        "tab_bags": {
+          "type": "tab_group",
+          "settings": {
+            "title": "Bags",
+            "menu": "",
+            "links_text": "Handbags\nTote Bags\nSling Bags\nClutches\nBackpacks\nLaptop Bags\nWallets\nPotlis"
+          }
+        },
+        "tab_accessories": {
+          "type": "tab_group",
+          "settings": {
+            "title": "Accessories",
+            "menu": "",
+            "links_text": "Belts\nSocks\nShoe Care\nInsoles\nShoe Polish\nFootwear Brushes\nGift Cards\nTravel Pouches"
+          }
+        }
+      },
+      "block_order": [
+        "tab_brands",
+        "tab_season",
+        "tab_colour",
+        "tab_men",
+        "tab_women",
+        "tab_kids",
+        "tab_bags",
+        "tab_accessories"
+      ],
+      "name": "Popular searches",
+      "settings": {
+        "toggle_label": "Popular Searches",
+        "default_open": true,
+        "popular_menu": "",
+        "popular_links_text": "Women Casual Shoes\nWomen Ethnic Shoes\nFormal Shoes\nWomen Party Shoes\nWomen Sports Shoes\nWedding Shoes\nMen Casual Shoes\nMen Ethnic Shoes\nMen Formal Shoes\nMen Party Shoes\nMen Sports Shoes\nMen Shoes\nWomen Shoes\nKids Shoes\nBoys Shoes\nGirls Shoes\nShoes Sale",
+        "columns": 5,
+        "background_color": "#ffffff",
+        "text_color": "#2b2b2b",
+        "accent_color": "#b6373e",
+        "tab_background_color": "#fffbf8",
+        "tab_border_color": "#f6d7d7",
+        "hairline_color": "#f1eae6",
+        "padding_top": 20,
+        "padding_bottom": 36
+      }
+    },
+    "newsletter_banner_M8xQa4": {
+      "type": "newsletter-banner",
+      "name": "Newsletter banner",
+      "settings": {
+        "heading": "Join the Metro Family",
+        "heading_tag": "h2",
+        "subheading": "Get early access to new collections, exclusive offers, and style tips delivered to your inbox.",
+        "email_placeholder": "Email address",
+        "button_label": "SUBSCRIBE",
+        "success_message": "Thanks for subscribing!",
+        "customer_tags": "newsletter",
+        "background_color": "#fffbf8",
+        "heading_color": "#000000",
+        "text_color": "#282727",
+        "input_background_color": "#ffffff",
+        "input_border_color": "#ece6e2",
+        "button_background_color": "#000000",
+        "button_text_color": "#ffffff",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "17938735907ee9e084": {
+      "type": "apps",
+      "blocks": {
+        "forms_inline_XRAq7E": {
+          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+          "settings": {
+            "form_id": "1236041",
+            "text_color": "#202020",
+            "button_background_color": "#202020",
+            "button_label_color": "#ffffff",
+            "links_color": "#1878b9",
+            "errors_color": "#e02229",
+            "text_alignment": "center",
+            "form_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "padding_right": 0,
+            "padding_left": 0
+          }
+        }
+      },
+      "block_order": [
+        "forms_inline_XRAq7E"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "featured_collection",
+    "custom_hero_banner_B7jpkn",
+    "category_slider_CkfFFb",
+    "custom_offer_section_tia8xE",
+    "custom_product_section_1_UiFE4r",
+    "recently_viewed_products_LRTrUJ",
+    "shoe_type_collections_iLyhfz",
+    "new_collection_trending_468wrq",
+    "trending_now_3nHUKt",
+    "watch_and_buy_6QhiDG",
+    "collection_lookbook_UM77UR",
+    "sports_collection_MtkTkc",
+    "most_popular_brands_Qee7ai",
+    "about_metro_qhKfTm",
+    "instagram_gallery_nPQKPr",
+    "customer_reviews_pfcVKh",
+    "service_benefits_UdEzNR",
+    "popular_searches_F9kLp2",
+    "newsletter_banner_M8xQa4",
+    "17938735907ee9e084"
+  ]
+}

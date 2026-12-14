@@ -1,0 +1,110 @@
+{{ 'instagram-gallery.css' | asset_url | stylesheet_tag }}
+
+<section class="instagram-gallery custom-container">
+  <div class="instagram-gallery__header">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="instagram-gallery__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.follow_label != blank and section.settings.follow_link != blank -%}
+      <a class="instagram-gallery__follow" href="{{ section.settings.follow_link }}">
+        {{ section.settings.follow_label | escape }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="instagram-gallery__items">
+    {%- for block in section.blocks -%}
+      {%- assign gallery_alt = block.settings.image.alt | default: block.settings.alt_text | default: section.settings.heading -%}
+      <div class="instagram-gallery__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a class="instagram-gallery__link" href="{{ block.settings.link }}" aria-label="{{ gallery_alt | escape }}">
+        {%- else -%}
+          <div class="instagram-gallery__link">
+        {%- endif -%}
+          {%- if block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 900
+              | image_tag:
+                class: 'instagram-gallery__image',
+                loading: 'lazy',
+                widths: '320, 480, 640, 900',
+                sizes: '(min-width: 990px) 20vw, (min-width: 750px) 32vw, 78vw',
+                alt: gallery_alt
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'instagram-gallery__placeholder' }}
+          {%- endif -%}
+        {%- if block.settings.link != blank -%}
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Instagram gallery",
+  "tag": "section",
+  "class": "section-instagram-gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Follow Us @metroshoesindia"
+    },
+    {
+      "type": "text",
+      "id": "follow_label",
+      "label": "Follow link label",
+      "default": "Follow on Instagram"
+    },
+    {
+      "type": "url",
+      "id": "follow_link",
+      "label": "Instagram profile link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Instagram image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Image description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Image link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Instagram gallery",
+      "blocks": [
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,69 @@
+{% doc %}
+  Renders a list of popular search links from a Shopify navigation menu or newline-separated text lines.
+
+  @param {object} [menu] - Optional Shopify linklist object.
+  @param {string} [links_text] - Newline-separated "Label | URL" lines used when no menu is selected.
+  @param {string} variant - Layout variant: "cloud" or "grid".
+  @param {number} [columns] - Number of desktop grid columns when variant is "grid".
+{% enddoc %}
+
+{% assign list_variant = variant | default: 'cloud' %}
+{% assign grid_columns = columns | default: 5 %}
+{% assign items_count = 0 %}
+{% assign items_html = '' %}
+
+{% if menu != blank and menu.links != blank %}
+  {% for link in menu.links %}
+    {% assign items_count = items_count | plus: 1 %}
+    {% capture item_html %}
+      <li class="popular-searches__{{ list_variant }}-item">
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      </li>
+    {% endcapture %}
+    {% assign items_html = items_html | append: item_html %}
+  {% endfor %}
+{% elsif links_text != blank %}
+  {% assign raw_lines = links_text | newline_to_br | split: '<br />' %}
+  {% for raw_line in raw_lines %}
+    {% assign clean_line = raw_line | strip %}
+    {% if clean_line != blank %}
+      {% assign parts = clean_line | split: '|' %}
+      {% assign item_label = parts[0] | strip %}
+      {% if item_label != blank %}
+        {% assign items_count = items_count | plus: 1 %}
+        {% assign item_url = '' %}
+        {% if parts.size > 1 %}
+          {% assign item_url = parts[1] | strip %}
+        {% endif %}
+        {% if item_url == blank %}
+          {% assign encoded_query = item_label | url_encode %}
+          {% assign item_url = routes.search_url | append: '?q=' | append: encoded_query %}
+        {% endif %}
+        {% capture item_html %}
+          <li class="popular-searches__{{ list_variant }}-item">
+            <a href="{{ item_url }}">{{ item_label | escape }}</a>
+          </li>
+        {% endcapture %}
+        {% assign items_html = items_html | append: item_html %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if items_count > 0 %}
+  {% if list_variant == 'grid' %}
+    {% assign grid_rows = items_count | plus: grid_columns | minus: 1 | divided_by: grid_columns | at_least: 1 %}
+    <ul
+      class="popular-searches__grid"
+      style="--ps-columns: {{ grid_columns }}; --ps-rows: {{ grid_rows }};"
+      role="list"
+    >
+      {{ items_html }}
+    </ul>
+  {% else %}
+    <ul class="popular-searches__cloud" role="list">
+      {{ items_html }}
+    </ul>
+  {% endif %}
+{% endif %}
+

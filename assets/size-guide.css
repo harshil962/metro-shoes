@@ -1,0 +1,549 @@
+/* assets/size-guide.css — everything is scoped to .size_guide_main so it
+   does not leak into the rest of the theme */
+
+.size_guide_main,
+.size_guide_main * {
+  box-sizing: border-box;
+}
+
+.size_guide_main {
+  width: 100%;
+  max-width: 950px;
+  padding: 40px 0;
+  background: #fff;
+  color: #000;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.size_guide_main img {
+  vertical-align: middle;
+  border-style: none;
+}
+
+/* ---------- layout: two columns split by a thin vertical line ---------- */
+.size_guide_main .page_container {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- block 1 (left) ---------- */
+.size_guide_main .size_guide_container {
+  flex: 0 0 43%;
+  padding: 0 40px 0 40px;
+  border-right: 1px solid #000; /* the divider */
+}
+
+.size_guide_main .size_guide_mesur {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.size_guide_main .size_title p {
+  margin: 0 0 10px 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.size_guide_main .size_text p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* grey picture box */
+.size_guide_main .size_guide_image {
+  position: relative;
+  width: 254px;
+  height: 380px;
+  margin: 0 auto 28px;
+  background: #d6d6d6;
+}
+
+.size_guide_main .size_guide_image img {
+  width: 254px;
+  height: 380px;
+  display: block;
+  object-fit: contain;
+}
+
+/* text under the picture: left aligned with the grey box */
+.size_guide_main .size_guide_desc {
+  width: 254px;
+  margin: 0 auto;
+}
+
+.size_guide_main .size_guide_desc p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* ---------- white labels on the picture ---------- */
+.size_guide_main .tag {
+  position: absolute;
+  z-index: 2;
+  background: #fff;
+  padding: 6px 8px;
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 8px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+}
+
+.size_guide_main .tag_name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.size_guide_main .tag_value {
+  display: block;
+  margin-top: 3px;
+  font-size: 8px;
+  text-transform: none;
+  color: #333;
+}
+
+/* label positions */
+.size_guide_main .tag_chest {
+  top: 152px;
+  left: 64px;
+  min-width: 108px;
+}
+.size_guide_main .tag_length {
+  top: 273px;
+  left: 6px;
+  min-width: 74px;
+}
+.size_guide_main .tag_sleeve {
+  top: 60px;
+  right: 20px;
+  min-width: 74px;
+}
+
+/* dashed white measuring lines */
+.size_guide_main .line {
+  position: absolute;
+  z-index: 1;
+  border: 0 dashed #fff;
+}
+.size_guide_main .line_chest {
+  left: 35px;
+  top: 187px;
+  width: 150px;
+  border-top-width: 2px;
+}
+.size_guide_main .line_length {
+  left: 20px;
+  top: 120px;
+  height: 166px;
+  border-left-width: 2px;
+}
+.size_guide_main .line_sleeve {
+  right: 30px;
+  top: 112px;
+  height: 120px;
+  border-left-width: 2px;
+}
+
+/* ---------- block 2 (right) ---------- */
+.size_guide_main .size_guide_measurement_column {
+  flex: 1;
+  min-width: 0;
+  padding: 0 40px 0 28px;
+}
+
+.size_guide_main .product_name {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.size_guide_main .product_price {
+  margin: 0 0 22px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.size_guide_main .model_fit {
+  margin: 0 0 14px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* dropdown with a chevron */
+.size_guide_main .size_select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 38px;
+  padding: 0 40px 0 14px;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23000'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+  font-size: 11px;
+  font-family: inherit;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.size_guide_main .add_to_cart {
+  width: 100%;
+  height: 36px;
+  margin-top: 13px;
+  border: 0;
+  background: #0e0e0e;
+  color: #fff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.size_guide_main .add_to_cart:disabled {
+  background: #8a8a8a;
+  cursor: not-allowed;
+}
+
+/* ---------- hidden radios ---------- */
+.size_guide_main .hidden_radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- unit switch (right aligned, round radio dots) ---------- */
+.size_guide_main .unit_switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  margin: 30px 0 24px;
+}
+
+.size_guide_main .unit_switch label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.size_guide_main .unit_switch label::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1px solid #000;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.size_guide_main .js-unit-cm:checked ~ .unit_switch label:nth-child(1)::before,
+.size_guide_main .js-unit-in:checked ~ .unit_switch label:nth-child(2)::before {
+  background: #000;
+}
+
+/* show cm or inches */
+.size_guide_main .in {
+  display: none;
+}
+.size_guide_main .js-unit-in:checked ~ .panel .cm {
+  display: none;
+}
+.size_guide_main .js-unit-in:checked ~ .panel .in {
+  display: inline;
+}
+
+/* ---------- tabs ---------- */
+.size_guide_main .tabs {
+  display: flex;
+  margin-bottom: 30px;
+}
+
+.size_guide_main .tabs label {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  cursor: pointer;
+}
+
+.size_guide_main .tabs label::after {
+  content: "";
+  display: block;
+  margin: 8px auto 0;
+  height: 1px;
+  background: transparent;
+}
+
+.size_guide_main .js-tab-guide:checked ~ .tabs label:nth-child(1),
+.size_guide_main .js-tab-how:checked ~ .tabs label:nth-child(2) {
+  color: #000;
+}
+
+.size_guide_main .js-tab-guide:checked ~ .tabs label:nth-child(1)::after,
+.size_guide_main .js-tab-how:checked ~ .tabs label:nth-child(2)::after {
+  width: 112px;
+  background: #000;
+}
+
+.size_guide_main .panel {
+  display: none;
+}
+.size_guide_main .js-tab-guide:checked ~ .panel_guide {
+  display: block;
+}
+.size_guide_main .js-tab-how:checked ~ .panel_how {
+  display: block;
+}
+
+/* ---------- tables ---------- */
+.size_guide_main .table_title {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.size_guide_main .table_title.second {
+  margin-top: 34px;
+}
+
+.size_guide_main .size_table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 10px;
+}
+
+/* zebra rows: 1st, 3rd, 5th are grey */
+.size_guide_main .size_table tr:nth-child(odd) th,
+.size_guide_main .size_table tr:nth-child(odd) td {
+  background: #f4f4f4;
+}
+
+.size_guide_main .size_table th {
+  width: 108px;
+  height: 31px;
+  padding: 0 10px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.size_guide_main .size_table td {
+  min-width: 47px;
+  height: 31px;
+  padding: 0 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* highlighted column = the size chosen in the dropdown */
+.size_guide_main .size_table td.is-active {
+  border-left: 1px solid #000;
+  border-right: 1px solid #000;
+}
+.size_guide_main .size_table tr:first-child td.is-active {
+  border-top: 1px solid #000;
+}
+.size_guide_main .size_table tr:last-child td.is-active {
+  border-bottom: 1px solid #000;
+}
+
+/* ---------- A / B / C round letters ---------- */
+.size_guide_main .dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #0e0e0e;
+  color: #fff;
+  font-size: 7px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+.size_guide_main .tag .dot {
+  margin-right: 0;
+  flex: none;
+}
+
+/* ---------- how to measure ---------- */
+.size_guide_main .measure_list {
+  margin: 12px 0 0;
+  text-align: left;
+}
+
+.size_guide_main .measure_list dt {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.size_guide_main .measure_list dd {
+  margin: 0 0 20px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 800px) {
+  .size_guide_main {
+    padding: 24px 0;
+  }
+  .size_guide_main .page_container {
+    flex-direction: column;
+    gap: 32px;
+  }
+  .size_guide_main .size_guide_container {
+    flex: none;
+    width: 100%;
+    padding: 0 20px 32px;
+    border-right: 0;
+    border-bottom: 1px solid #000;
+  }
+  .size_guide_main .size_guide_measurement_column {
+    width: 100%;
+    padding: 0 20px;
+    overflow-x: auto;
+  }
+}
+
+/* Size Guide Drawer */
+.size-guide-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: transparent;
+  visibility: hidden;
+  pointer-events: none;
+  transition: background-color 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.size-guide-drawer.is-open {
+  background-color: rgba(0, 0, 0, 0.55);
+  visibility: visible;
+  pointer-events: auto;
+  transition: background-color 0.3s ease, visibility 0s;
+}
+
+.size-guide-drawer__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.size-guide-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: min(900px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: #fff;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+.size-guide-drawer.is-open .size-guide-drawer__panel {
+  transform: translateX(0);
+}
+
+.size-guide-drawer__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.size-guide-drawer__header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.size-guide-drawer__close {
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.size-guide-drawer__content {
+  padding: 24px;
+}
+
+@media screen and (max-width: 749px) {
+  .size-guide-drawer__panel {
+    width: 100%;
+  }
+
+  .size-guide-drawer__content {
+    padding: 16px;
+  }
+}
+
+/* Accordion row that opens the drawer */
+.size-guide-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.5rem 0;
+  background: none;
+  border: 0;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  color: rgb(var(--color-foreground));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.size-guide-trigger .accordion__title {
+  margin: 0;
+}
+.size-guide-trigger__icon {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  transform: rotate(-90deg); /* arrow points right */
+}
+body.size-guide-open {
+  overflow: hidden;
+}

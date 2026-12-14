@@ -1,0 +1,88 @@
+{%- comment -%}
+  Renders the customer email signup form for the Newsletter banner section.
+  Accepts:
+  - form_id: {String} Unique DOM ID for the Shopify customer form
+  - input_id: {String} Unique DOM ID for the email input
+  - email_placeholder: {String} Placeholder and accessible label text
+  - button_label: {String} Submit button label text
+  - customer_tags: {String} Comma-separated tags applied to subscribed customers
+  - success_message: {String} Confirmation text rendered after successful submission
+{%- endcomment -%}
+
+{%- liquid
+  assign resolved_form_id = form_id | default: 'NewsletterBannerForm'
+  assign resolved_input_id = input_id | default: 'NewsletterBannerEmail'
+  assign resolved_tags = customer_tags | default: 'newsletter'
+  assign fallback_placeholder = 'newsletter.label' | t
+  assign resolved_placeholder = email_placeholder | default: fallback_placeholder
+  assign fallback_button = 'newsletter.button_label' | t
+  assign resolved_button = button_label | default: fallback_button
+  assign fallback_success = 'newsletter.success' | t
+  assign resolved_success = success_message | default: fallback_success
+  assign error_id = resolved_form_id | append: '-error'
+  assign success_id = resolved_form_id | append: '-success'
+-%}
+
+{%- form 'customer', class: 'newsletter-banner__form', id: resolved_form_id -%}
+  <input type="hidden" name="contact[tags]" value="{{ resolved_tags | escape }}">
+
+  <div class="newsletter-banner__control{% if form.errors %} is-invalid{% endif %}">
+    <label class="visually-hidden" for="{{ resolved_input_id }}">
+      {{ resolved_placeholder | escape }}
+    </label>
+    <input
+      id="{{ resolved_input_id }}"
+      type="email"
+      name="contact[email]"
+      class="newsletter-banner__input"
+      value="{{ form.email | escape }}"
+      aria-required="true"
+      autocorrect="off"
+      autocapitalize="off"
+      autocomplete="email"
+      placeholder="{{ resolved_placeholder | escape }}"
+      {% if form.errors %}
+        aria-invalid="true"
+        aria-describedby="{{ error_id }}"
+      {% elsif form.posted_successfully? %}
+        aria-describedby="{{ success_id }}"
+      {% endif %}
+      required
+    >
+    <button
+      type="submit"
+      class="newsletter-banner__button"
+      name="commit"
+    >
+      {{ resolved_button | escape }}
+    </button>
+  </div>
+
+  {%- if form.errors -%}
+    <p
+      class="newsletter-banner__message newsletter-banner__message--error"
+      id="{{ error_id }}"
+      role="alert"
+    >
+      <span class="newsletter-banner__message-icon" aria-hidden="true">
+        {{- 'icon-error.svg' | inline_asset_content -}}
+      </span>
+      <span>
+        {{- form.errors.translated_fields.email | capitalize }}
+        {{ form.errors.messages.email -}}
+      </span>
+    </p>
+  {%- elsif form.posted_successfully? -%}
+    <p
+      class="newsletter-banner__message newsletter-banner__message--success"
+      id="{{ success_id }}"
+      role="status"
+      tabindex="-1"
+    >
+      <span class="newsletter-banner__message-icon" aria-hidden="true">
+        {{- 'icon-success.svg' | inline_asset_content -}}
+      </span>
+      <span>{{ resolved_success | escape }}</span>
+    </p>
+  {%- endif -%}
+{%- endform -%}

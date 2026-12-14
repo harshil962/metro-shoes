@@ -1,0 +1,291 @@
+.sports-collection {
+  box-sizing: border-box;
+  padding-top: 54px;
+  padding-bottom: 40px;
+  background: var(--sports-background, #f4f4f4);
+}
+
+.sports-collection *,
+.sports-collection *::before,
+.sports-collection *::after {
+  box-sizing: border-box;
+}
+
+.sports-collection__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 95px minmax(0, 1fr);
+  gap: 20px 16px;
+  width: 100%;
+  max-width: 1400px;
+  height: 430px;
+  margin: 0 auto;
+}
+
+.sports-collection__intro {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  min-width: 0;
+  color: #888;
+}
+
+.sports-collection__eyebrow {
+  margin: 0 0 3px;
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.sports-collection__heading {
+  margin: 0;
+  color: #b52c36;
+  font-family: "Roboto", sans-serif;
+  font-size: clamp(38px, 3.8vw, 46px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.sports-collection__script {
+  margin: 0;
+  color: #111;
+  font-family: "Sofia", "Brush Script MT", cursive;
+  font-size: 25px;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.sports-collection__card {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.sports-collection__card--1 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.sports-collection__card--2 {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.sports-collection__card--3 {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.sports-collection__card-link {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sports-collection__image {
+  position: relative;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  background: #eee;
+}
+
+.sports-collection__image > img,
+.sports-collection__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.sports-collection__card-link:hover .sports-collection__image > img {
+  transform: scale(1.025);
+}
+
+.sports-collection__placeholder {
+  background: #eee;
+}
+
+.sports-collection__badge {
+  position: absolute;
+  top: 28px;
+  left: 8px;
+  display: flex;
+  max-width: calc(100% - 24px);
+  min-width: 82px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px 9px;
+  border: 1px solid #e8cb43;
+  background: #080808;
+  color: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 25%);
+}
+
+.sports-collection__badge-title {
+  font-family: "Roboto", sans-serif;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.sports-collection__badge-text {
+  color: #f7e34c;
+  font-family: "Roboto", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.sports-collection__details {
+  display: flex;
+  min-height: 84px;
+  flex: 0 0 84px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #fff;
+}
+
+.sports-collection__icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #dedede;
+  border-radius: 50%;
+  color: #111;
+}
+
+.sports-collection__icon img,
+.sports-collection__icon svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+
+.sports-collection__copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sports-collection__title {
+  overflow: hidden;
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sports-collection__description {
+  overflow: hidden;
+  font-family: "Roboto", sans-serif;
+  font-size: 11px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sports-collection__arrow {
+  flex: 0 0 auto;
+  margin-left: 2px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.sports-collection__card-link:focus-visible {
+  outline: 2px solid #b52c36;
+  outline-offset: -2px;
+}
+
+@media (max-width: 989px) {
+  .sports-collection.custom-container {
+    padding: 36px 28px;
+  }
+
+  .sports-collection__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(2, 330px);
+    gap: 16px;
+    height: auto;
+  }
+
+  .sports-collection__intro {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .sports-collection__card--1 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .sports-collection__card--2 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .sports-collection__card--3 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .sports-collection.custom-container {
+    padding: 30px 16px;
+  }
+
+  .sports-collection__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto repeat(3, 340px);
+    gap: 16px;
+  }
+
+  .sports-collection__intro,
+  .sports-collection__card--1,
+  .sports-collection__card--2,
+  .sports-collection__card--3 {
+    grid-column: 1;
+  }
+
+  .sports-collection__intro {
+    grid-row: 1;
+  }
+
+  .sports-collection__card--1 {
+    grid-row: 2;
+  }
+
+  .sports-collection__card--2 {
+    grid-row: 3;
+  }
+
+  .sports-collection__card--3 {
+    grid-row: 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sports-collection__image > img {
+    transition: none;
+  }
+}

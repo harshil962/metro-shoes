@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&family=Roboto:wght@400;500;700&display=swap');
+
+.custom-hero-banner-section {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.custom-hero-banner-section--boxed {
+  max-width: 1600px;
+}
+
+.custom-hero-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1600 / 600;
+  min-height: clamp(400px, 37.5vw, 600px);
+  overflow: hidden;
+  background-color: #e4e5eb;
+}
+
+.hero-slide-enter,
+.hero-slide-exit {
+  animation-duration: 0.3s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.hero-slide-enter {
+  animation-name: hero-slide-from-right;
+}
+
+.hero-slide-exit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  animation-name: hero-slide-to-left;
+}
+
+@keyframes hero-slide-from-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-slide-to-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Height presets for Shopify Editor */
+.custom-hero-banner--desktop-small  { aspect-ratio: auto; min-height: 450px; }
+.custom-hero-banner--desktop-medium { aspect-ratio: auto; min-height: 550px; }
+.custom-hero-banner--desktop-large  { aspect-ratio: auto; min-height: 650px; }
+
+/* Background image */
+.hero-banner-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-banner-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-image-position, center center);
+}
+
+.hero-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: #000;
+  opacity: var(--hero-overlay-opacity, 0);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Left content block (Figma: left 6.3%, top 16.4%) */
+.custom-banner_content {
+  position: absolute;
+  top: 16.4%;
+  left: 6.3%;
+  width: auto;
+  max-width: 30vw;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Logo (Figma: ~8.3% of banner width) */
+.banner-logo {
+  width: clamp(80px, 8.3vw, 133px);
+  line-height: 0;
+  margin-bottom: clamp(14px, 1.7vw, 27px);
+}
+
+.banner-logo img,
+.banner-logo-fila {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Heading */
+.banner-heading {
+  width: 100%;
+  max-width: 24vw;
+}
+
+.banner-heading h2 {
+  margin: 0;
+  color: var(--hero-heading-color, #13254c);
+  font-family: 'Anybody', sans-serif;
+  font-size: clamp(26px, 3.125vw, 50px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Description */
+.banner-desc {
+  margin-top: clamp(12px, 1.5vw, 24px);
+  max-width: 34ch;
+}
+
+.banner-desc p {
+  margin: 0;
+  color: var(--hero-text-color, #1e1e1e);
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(11px, 0.95vw, 15px);
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* Button (Figma: ~8.3% wide, ~2.6% tall, 6px radius) */
+.banner-button {
+  margin-top: clamp(14px, 1.7vw, 27px);
+}
+
+.banner-button a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(84px, 8.3vw, 133px);
+  min-height: clamp(30px, 2.6vw, 42px);
+  padding: 0 18px;
+  border: 1px solid var(--hero-btn-color, #1e1e1e);
+  border-radius: clamp(5px, 0.6vw, 9px);
+  background: transparent;
+  color: var(--hero-btn-color, #1e1e1e);
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(9px, 0.85vw, 13.5px);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.banner-button a:hover {
+  background-color: var(--hero-heading-color, #13254c);
+  color: #fff;
+  border-color: var(--hero-heading-color, #13254c);
+}
+
+/* Quality badge (Figma: left 56.5%, top 68%) */
+.product-quality {
+  position: absolute;
+  top: 68%;
+  left: 56.5%;
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;      /* PREMIUM stretches to the width of the product line */
+  text-align: left;
+}
+
+/* Letters spread evenly across the width of the line below */
+.type {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 0 clamp(6px, 0.75vw, 12px);
+  color: var(--hero-text-color, #1e1e1e);
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(8px, 0.75vw, 12px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.company-name p {
+  margin: 0;
+  color: var(--hero-accent-color, #13254c);
+  font-family: 'Anybody', sans-serif;
+  font-size: clamp(11px, 1.15vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Slider controls: sit on the white strip BELOW the banner (Figma) */
+.hero-slider-controls {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 20px;
+  background: #fff;
+}
+
+.hero-prev,
+.hero-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #1e1e1e;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hero-prev:hover,
+.hero-next:hover {
+  opacity: 0.7;
+  transform: scale(1.1);
+}
+
+.hero-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-pagination-item {
+  width: clamp(14px, 1.15vw, 18px);
+  height: 3px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: #9a9a9a;
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.hero-pagination-item.active {
+  width: clamp(26px, 2.5vw, 40px);
+  background: #1e1e1e;
+}
+
+.hero-prev:focus-visible,
+.hero-next:focus-visible,
+.hero-pagination-item:focus-visible,
+.banner-button a:focus-visible {
+  outline: 2px solid #13254c;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+  .custom-hero-banner { min-height: 420px; }
+  .product-quality { left: 54%; top: 68%; }
+  .banner-desc p { white-space: normal; }
+  .banner-heading { max-width: 32vw; }
+}
+
+/* Mobile */
+@media screen and (max-width: 749px) {
+  .custom-hero-banner {
+    aspect-ratio: 1 / 1.15;
+    min-height: 440px;
+  }
+
+  .custom-hero-banner--mobile-small  { aspect-ratio: auto; min-height: 380px; }
+  .custom-hero-banner--mobile-medium { aspect-ratio: auto; min-height: 460px; }
+  .custom-hero-banner--mobile-large  { aspect-ratio: auto; min-height: 540px; }
+
+  .hero-banner-img {
+    object-position: var(--hero-mobile-image-position, var(--hero-image-position, center center));
+  }
+
+  .custom-banner_content {
+    top: 7%;
+    left: 6%;
+    right: 6%;
+    max-width: 82%;
+  }
+
+  .banner-logo {
+    width: clamp(72px, 20vw, 95px);
+    margin-bottom: 12px;
+  }
+
+  .banner-heading { max-width: 100%; }
+
+  .banner-heading h2 {
+    font-size: clamp(24px, 6.8vw, 34px);
+  }
+
+  .banner-desc {
+    margin-top: 8px;
+    max-width: 100%;
+  }
+
+  .banner-desc p {
+    font-size: clamp(11px, 3.2vw, 13px);
+    white-space: normal;
+  }
+
+  .banner-button { margin-top: 14px; }
+
+  .banner-button a {
+    min-width: 86px;
+    min-height: 30px;
+    padding: 0 16px;
+    font-size: 9px;
+    border-radius: 6px;
+  }
+
+  .product-quality {
+    top: auto;
+    bottom: 20px;
+    left: auto;
+    right: 6%;
+  }
+
+  .type {
+    font-size: 8px;
+    margin-bottom: 4px;
+  }
+
+  .company-name p {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+  }
+
+  .hero-slider-controls { gap: 10px; }
+
+  .hero-prev,
+  .hero-next {
+    width: 26px;
+    height: 26px;
+    font-size: 18px;
+  }
+
+  .hero-pagination-item { width: 16px; }
+  .hero-pagination-item.active { width: 28px; }
+}

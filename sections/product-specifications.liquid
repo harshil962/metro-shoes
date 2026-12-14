@@ -1,0 +1,392 @@
+{{ 'product-specifications.css' | asset_url | stylesheet_tag }}
+{% comment %}
+  {% assign movement = product.metafields.custom.movement.value %}
+  {% assign case_band = product.metafields.custom.case_band.value %}
+  {% assign other_details = product.metafields.custom.other_details.value %}
+{% endcomment %}
+
+{% assign specification_metafields = 'caliber_number,movement_type,precision,power_reserve,jewels,functions,case_material,case_size,crystal,crystal_coating,lumibrite,clasp,distance_between_lugs,water_resistance,magnetic_resistance,weight,features,warranty'
+  | split: ','
+%}
+{% assign has_specifications = false %}
+{% for metafield_key in specification_metafields %}
+  {% if product.metafields.custom[metafield_key].value != blank %}
+    {% assign has_specifications = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% if has_specifications %}
+  <div class="specifications__container">
+    <div class="page-width">
+      <div class="page_content">
+        <div class="product_sepc_heading">
+          <h2>{{ section.settings.heading | escape | upcase }}</h2>
+        </div>
+
+        <div class="product-specifications">
+          <div class="two_spec">
+            {% if product.metafields.custom.caliber_number.value != blank
+              or product.metafields.custom.movement_type.value != blank
+              or product.metafields.custom.precision.value != blank
+              or product.metafields.custom.power_reserve.value != blank
+              or product.metafields.custom.jewels.value != blank
+              or product.metafields.custom.functions.value != blank
+            %}
+              <details class="movement_specifications" open>
+                <summary>
+                  {% if section.settings.heading1 != blank %}
+                    <h3>{{ section.settings.heading1 }}</h3>
+                  {% endif %}
+                </summary>
+
+                <div class="movement_items">
+                  {% assign caliber = product.metafields.custom.caliber_number.value %}
+                  {% comment %} {% assign caliber = movement.caliber_number.value %} {% endcomment %}
+                  {% if caliber != blank %}
+                    <div class="movement_item">
+                      <div class="data">
+                        <p>Caliber number</p>
+                      </div>
+                      <div class="details">
+                        <p>{{ caliber }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign movement_type = product.metafields.custom.movement_type.value %}
+                  {% if movement_type != blank %}
+                    <div class="movement_item">
+                      <div class="data">
+                        <p>Movement Type</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ movement_type }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign precision = product.metafields.custom.precision.value %}
+                  {% if precision != blank %}
+                    <div class="movement_item">
+                      <div class="data">
+                        <p>Precision</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ precision }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign power_reserve = product.metafields.custom.power_reserve.value %}
+                  {% if power_reserve != blank %}
+                    <div class="movement_item">
+                      <div class="data">
+                        <p>Power reserve</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ power_reserve }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign jewels = product.metafields.custom.jewels.value %}
+                  {% if jewels != blank %}
+                    <div class="movement_item">
+                      <div class="data">
+                        <p>Jewels</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ jewels }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign functions = product.metafields.custom.functions.value %}
+                  {% if functions != blank %}
+                    <div class="movement_item">
+                      <div class="data">
+                        <p>Functions</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ functions }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+                </div>
+                
+              </details>
+            {% endif %}
+
+            {% if product.metafields.custom.case_material.value != blank
+              or product.metafields.custom.case_size.value != blank
+              or product.metafields.custom.crystal.value != blank
+              or product.metafields.custom.crystal_coating.value != blank
+              or product.metafields.custom.lumibrite.value != blank
+              or product.metafields.custom.clasp.value != blank
+              or product.metafields.custom.distance_between_lugs.value != blank
+            %}
+              <details class="case_band_specifications" open>
+                <summary>
+                  {% if section.settings.heading2 != blank %}
+                    <h3>{{ section.settings.heading2 }}</h3>
+                  {% endif %}
+                </summary>
+
+                <div class="case_band_items">
+                  {% assign case_material = product.metafields.custom.case_material.value %}
+                  {% if case_material != blank %}
+                    <div class="case_band_item">
+                      <div class="data">
+                        <p>Case Material</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ case_material }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign case_size = product.metafields.custom.case_size.value %}
+                  {% if case_size != blank %}
+                    <div class="case_band_item">
+                      <div class="data">
+                        <p>Case Size</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ case_size }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign crystal = product.metafields.custom.crystal.value %}
+                  {% if crystal != blank %}
+                    <div class="case_band_item">
+                      <div class="data">
+                        <p>Crystal</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ crystal }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign crystal_coating = product.metafields.custom.crystal_coating.value %}
+                  {% if crystal_coating != blank %}
+                    <div class="case_band_item">
+                      <div class="data">
+                        <p>Crystal Coating</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ crystal_coating }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign lumibrite = product.metafields.custom.lumibrite.value %}
+                  {% if lumibrite != blank %}
+                    <div class="case_band_item">
+                      <div class="data">
+                        <p>LumiBrite</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ lumibrite }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign clasp = product.metafields.custom.clasp.value %}
+                  {% if clasp != blank %}
+                    <div class="case_band_item">
+                      <div class="data">
+                        <p>Clasp</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ clasp }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% assign distance_between_lugs = product.metafields.custom.distance_between_lugs.value %}
+                  {% if distance_between_lugs != blank %}
+                    <div class="case_band_item">
+                      <div class="data">
+                        <p>Distance between lugs</p>
+                      </div>
+
+                      <div class="details">
+                        <p>{{ distance_between_lugs }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+                </div>
+              </details>
+            {% endif %}
+          </div>
+
+          {% if product.metafields.custom.water_resistance.value != blank
+            or product.metafields.custom.magnetic_resistance.value != blank
+            or product.metafields.custom.weight.value != blank
+            or product.metafields.custom.features.value != blank
+            or product.metafields.custom.warranty.value != blank
+          %}
+            <details class="other_details_specifications" open>
+              <summary>
+                {% if section.settings.heading3 != blank %}
+                  <h3>{{ section.settings.heading3 }}</h3>
+                {% endif %}
+              </summary>
+
+              <div class="case_band_items">
+                {% assign water_resistance = product.metafields.custom.water_resistance.value %}
+                {% if water_resistance != blank %}
+                  <div class="case_band_item">
+                    <div class="data">
+                      <p>Water Resistance</p>
+                    </div>
+
+                    <div class="details">
+                      <p>{{ water_resistance }}</p>
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% assign magnetic_resistance = product.metafields.custom.magnetic_resistance.value %}
+                {% if magnetic_resistance != blank %}
+                  <div class="case_band_item">
+                    <div class="data">
+                      <p>Magnetic Resistance</p>
+                    </div>
+
+                    <div class="details">
+                      <p>{{ magnetic_resistance }}</p>
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% assign weight = product.metafields.custom.weight.value %}
+                {% if weight != blank %}
+                  <div class="case_band_item">
+                    <div class="data">
+                      <p>Weight</p>
+                    </div>
+
+                    <div class="details">
+                      <p>{{ weight }}</p>
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% assign features = product.metafields.custom.features.value %}
+                {% if features != blank %}
+                  <div class="case_band_item">
+                    <div class="data">
+                      <p>Features</p>
+                    </div>
+
+                    <div class="details">
+                      <p>{{ features }}</p>
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% assign warranty = product.metafields.custom.warranty.value %}
+                {% if warranty != blank %}
+                  <div class="case_band_item">
+                    <div class="data">
+                      <p>Warranty</p>
+                    </div>
+
+                    <div class="details">
+                      <p>{{ warranty }}</p>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </details>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  (() => {
+    const mobileViewport = window.matchMedia('(max-width: 749px)');
+    const currentScript = document.currentScript;
+    const sectionRoot =
+      currentScript && currentScript.closest('.shopify-section') ? currentScript.closest('.shopify-section') : document;
+    const groups = sectionRoot.querySelectorAll(
+      'details.movement_specifications, details.case_band_specifications, details.other_details_specifications'
+    );
+
+    const setSpecificationSections = () => {
+      groups.forEach((group, index) => {
+        group.open = !mobileViewport.matches || index === 0;
+      });
+    };
+
+    groups.forEach((group) => {
+      group.addEventListener('toggle', () => {
+        if (mobileViewport.matches && group.open) {
+          groups.forEach((otherGroup) => {
+            if (otherGroup !== group) {
+              otherGroup.open = false;
+            }
+          });
+        }
+      });
+    });
+
+    setSpecificationSections();
+    mobileViewport.addEventListener('change', setSpecificationSections);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product specifications",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "SPECIFICATIONs"
+    },
+    {
+      "type": "text",
+      "id": "heading1",
+      "label": "Heading1",
+      "default": "MOVEMENT"
+    },
+    {
+      "type": "text",
+      "id": "heading2",
+      "label": "Heading2",
+      "default": "CASE / BAND"
+    },
+    {
+      "type": "text",
+      "id": "heading3",
+      "label": "Heading3",
+      "default": "OTHER DETAILS"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product specifications"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,610 @@
+{{ 'custom-navigation.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-navigation.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign highlight_tokens = section.settings.highlight_items | default: '' | downcase | split: ','
+-%}
+
+<nav
+  class="custom-navigation custom-container"
+  aria-label="Main navigation"
+  style="--nav-highlight-color: {{ section.settings.highlight_color | default: '#b0282f' }}; --nav-accent-color: {{ section.settings.accent_color | default: '#b0282f' }};"
+>
+  <div class="navigation-inner">
+    <ul class="custom-navigation__menu">
+      {% for link in section.settings.menu.links %}
+        {%- liquid
+          assign current_menu_item = link.title | strip | downcase
+          assign is_highlighted = false
+          for token in highlight_tokens
+            assign clean_token = token | strip
+            if clean_token != blank and clean_token == current_menu_item
+              assign is_highlighted = true
+              break
+            endif
+          endfor
+
+          assign tab_submenu_links = blank
+          assign has_column_blocks = false
+          assign column_blocks_count = 0
+          assign has_price_links = false
+          assign has_color_swatches = false
+          assign has_promo_banners = false
+          assign custom_pill_heading = ''
+
+          for block in section.blocks
+            capture menu_match
+              render 'custom-navigation-menu-match', menu_item_list: block.settings.menu_item, current_menu_item: current_menu_item, allow_blank: false
+            endcapture
+            assign menu_match = menu_match | strip
+
+            if menu_match == 'true'
+              if block.type == 'tab_submenu' and block.settings.menu != blank and block.settings.menu.links != blank
+                if tab_submenu_links == blank
+                  assign tab_submenu_links = block.settings.menu.links
+                endif
+              elsif block.type == 'menu_column'
+                assign col_has_content = false
+                if block.settings.title != blank or block.settings.links != blank or block.settings.column_menu != blank
+                  assign col_has_content = true
+                endif
+                if col_has_content
+                  assign has_column_blocks = true
+                  assign column_blocks_count = column_blocks_count | plus: 1
+                endif
+              elsif block.type == 'price_link' and block.settings.label != blank
+                assign has_price_links = true
+                if custom_pill_heading == blank and block.settings.heading != blank
+                  assign custom_pill_heading = block.settings.heading
+                endif
+              elsif block.type == 'color_swatch' and block.settings.label != blank
+                assign has_color_swatches = true
+              elsif block.type == 'promo_banner'
+                if block.settings.image != blank or block.settings.collection.featured_image != blank or block.settings.label != blank
+                  assign has_promo_banners = true
+                endif
+              endif
+            endif
+          endfor
+
+          assign pill_filter_heading = custom_pill_heading | default: section.settings.price_heading
+
+          assign column_count = 0
+          if link.links != blank
+            assign column_count = link.links.size
+          elsif tab_submenu_links != blank
+            assign column_count = tab_submenu_links.size
+          else
+            assign column_count = column_blocks_count
+          endif
+
+          assign is_compact_dropdown = false
+          if column_count == 1 and has_price_links == false and has_color_swatches == false and has_promo_banners == false
+            assign is_compact_dropdown = true
+          endif
+
+          assign is_brands_dropdown = false
+          if current_menu_item == 'brands'
+            assign is_brands_dropdown = true
+          endif
+
+          assign has_dropdown = false
+          if link.links != blank or tab_submenu_links != blank or has_column_blocks
+            assign has_dropdown = true
+          endif
+        -%}
+
+        {% assign mega_menu_id = 'CustomNavMenu-' | append: section.id | append: '-' | append: forloop.index %}
+        <li class="custom-navigation__item{% if has_dropdown %} custom-navigation__item--has-children{% endif %}">
+          <div class="custom-navigation__item-head">
+            <a
+              class="custom-navigation__link{% if is_highlighted %} custom-navigation__link--highlight{% endif %}"
+              href="{% if has_dropdown %}#{% else %}{{ link.url }}{% endif %}"
+              {% if has_dropdown %}
+                role="button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="{{ mega_menu_id }}"
+              {% endif %}
+            >
+              {{- link.title | escape -}}
+            </a>
+
+            {% if has_dropdown %}
+              <button
+                type="button"
+                class="custom-navigation__toggle"
+                aria-expanded="false"
+                aria-controls="{{ mega_menu_id }}"
+                aria-label="Toggle {{ link.title | escape }} menu"
+              >
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </button>
+            {% endif %}
+          </div>
+
+          {% if has_dropdown %}
+            <div class="custom-navigation__backdrop" aria-hidden="true"></div>
+            <div id="{{ mega_menu_id }}" class="custom-navigation__mega-menu{% if is_compact_dropdown %} custom-navigation__mega-menu--compact{% elsif is_brands_dropdown %} custom-navigation__mega-menu--brands{% endif %}">
+              <div class="custom-navigation__groups{% if is_brands_dropdown %} custom-navigation__groups--brands{% endif %}">
+                {% if link.links != blank %}
+                  {% for childlink in link.links %}
+                    {% render 'custom-navigation-group',
+                      childlink: childlink,
+                      current_menu_item: current_menu_item,
+                      fallback_url: link.url,
+                      blocks: section.blocks,
+                      disable_split: is_compact_dropdown
+                    %}
+                  {% endfor %}
+                {% elsif tab_submenu_links != blank %}
+                  {% for childlink in tab_submenu_links %}
+                    {% render 'custom-navigation-group',
+                      childlink: childlink,
+                      current_menu_item: current_menu_item,
+                      fallback_url: link.url,
+                      blocks: section.blocks,
+                      disable_split: is_compact_dropdown
+                    %}
+                  {% endfor %}
+                {% else %}
+                  {% for block in section.blocks %}
+                    {% if block.type == 'menu_column' %}
+                      {% assign col_has_content = false %}
+                      {% if block.settings.title != blank or block.settings.links != blank or block.settings.column_menu != blank %}
+                        {% assign col_has_content = true %}
+                      {% endif %}
+                      {% if col_has_content %}
+                        {% capture col_match %}
+                          {% render 'custom-navigation-menu-match', menu_item_list: block.settings.menu_item, current_menu_item: current_menu_item, allow_blank: false %}
+                        {% endcapture %}
+                        {% assign col_match = col_match | strip %}
+                        {% if col_match == 'true' %}
+                          {% render 'custom-navigation-group',
+                            column_block: block,
+                            current_menu_item: current_menu_item,
+                            fallback_url: link.url,
+                            blocks: section.blocks,
+                            disable_split: is_compact_dropdown
+                          %}
+                        {% endif %}
+                      {% endif %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              </div>
+
+              {% if has_price_links or has_color_swatches %}
+                <div class="custom-navigation__filters{% unless has_price_links %} custom-navigation__filters--colors-only{% endunless %}{% unless has_color_swatches %} custom-navigation__filters--price-only{% endunless %}">
+                  {% if has_price_links %}
+                    <div class="custom-navigation__filter-group custom-navigation__price-group">
+                      <h2 class="custom-navigation__filter-title">{{ pill_filter_heading | escape }}</h2>
+                      <ul class="custom-navigation__price-links">
+                        {% for block in section.blocks %}
+                          {% if block.type == 'price_link' and block.settings.label != blank %}
+                            {% capture menu_match %}
+                              {% render 'custom-navigation-menu-match', menu_item_list: block.settings.menu_item, current_menu_item: current_menu_item, allow_blank: false %}
+                            {% endcapture %}
+                            {% assign menu_match = menu_match | strip %}
+                            {% if menu_match == 'true' %}
+                              <li {{ block.shopify_attributes }}>
+                                {% if block.settings.url != blank %}
+                                  <a href="{{ block.settings.url }}">{{ block.settings.label | escape }}</a>
+                                {% else %}
+                                  <span>{{ block.settings.label | escape }}</span>
+                                {% endif %}
+                              </li>
+                            {% endif %}
+                          {% endif %}
+                        {% endfor %}
+                      </ul>
+                    </div>
+                  {% endif %}
+
+                  {% if has_color_swatches %}
+                    <div class="custom-navigation__filter-group custom-navigation__color-group">
+                      <h2 class="custom-navigation__filter-title">{{ section.settings.color_heading | escape }}</h2>
+                      <ul class="custom-navigation__color-swatches">
+                        {% for block in section.blocks %}
+                          {% if block.type == 'color_swatch' and block.settings.label != blank %}
+                            {% capture menu_match %}
+                              {% render 'custom-navigation-menu-match', menu_item_list: block.settings.menu_item, current_menu_item: current_menu_item, allow_blank: false %}
+                            {% endcapture %}
+                            {% assign menu_match = menu_match | strip %}
+                            {% if menu_match == 'true' %}
+                              {% capture swatch_markup %}
+                                <span
+                                  class="custom-navigation__swatch"
+                                  aria-hidden="true"
+                                  style="--swatch-color: {{ block.settings.color | default: '#000000' }};"
+                                ></span>
+                                <span class="custom-navigation__swatch-label">
+                                  {{- block.settings.label | escape -}}
+                                </span>
+                              {% endcapture %}
+
+                              <li {{ block.shopify_attributes }}>
+                                {% if block.settings.url != blank %}
+                                  <a href="{{ block.settings.url }}">
+                                    {{ swatch_markup }}
+                                  </a>
+                                {% else %}
+                                  <span class="custom-navigation__swatch-option">
+                                    {{ swatch_markup }}
+                                  </span>
+                                {% endif %}
+                              </li>
+                            {% endif %}
+                          {% endif %}
+                        {% endfor %}
+                      </ul>
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              {% if has_promo_banners %}
+                <div class="custom-navigation__promos">
+                  {% for block in section.blocks %}
+                    {% if block.type == 'promo_banner' %}
+                      {% capture menu_match %}
+                        {% render 'custom-navigation-menu-match', menu_item_list: block.settings.menu_item, current_menu_item: current_menu_item, allow_blank: false %}
+                      {% endcapture %}
+                      {% assign menu_match = menu_match | strip %}
+                      {% if menu_match == 'true' %}
+                        {%- liquid
+                          assign promo_image = block.settings.image
+                          if promo_image == blank and block.settings.collection != blank
+                            assign promo_image = block.settings.collection.featured_image
+                          endif
+
+                          assign promo_url = block.settings.url
+                          if promo_url == blank and block.settings.collection != blank
+                            assign promo_url = block.settings.collection.url
+                          endif
+
+                          assign promo_alt = block.settings.label | strip
+                          if promo_alt == blank
+                            assign promo_alt = 'Promotional banner'
+                          endif
+                        -%}
+
+                        {% if promo_image != blank or block.settings.label != blank %}
+                          {% capture promo_content %}
+                            {% if promo_image != blank %}
+                              {{
+                                promo_image
+                                | image_url: width: 900
+                                | image_tag:
+                                  loading: 'eager',
+                                  widths: '320, 480, 720, 900',
+                                  sizes: '(min-width: 1200px) 440px, (min-width: 750px) 30vw, 90vw',
+                                  alt: promo_alt
+                              }}
+                            {% else %}
+                              <div class="custom-navigation__promo-placeholder" aria-hidden="true"></div>
+                            {% endif %}
+                            {% if block.settings.label != blank %}
+                              <span
+                                class="custom-navigation__promo-label"
+                                style="--promo-text-color: {{ block.settings.text_color | default: '#4a433f' }};"
+                              >
+                                <span>{{ block.settings.label | escape }}</span>
+                                <svg class="custom-navigation__chevron" width="5" height="9" viewBox="0 0 6 10" fill="none" aria-hidden="true">
+                                  <path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                              </span>
+                            {% endif %}
+                          {% endcapture %}
+
+                          {% if promo_url != blank %}
+                            <a
+                              class="custom-navigation__promo{% if promo_image != blank and promo_image.aspect_ratio < 2.2 %} custom-navigation__promo--contain{% endif %}"
+                              href="{{ promo_url }}"
+                              {{ block.shopify_attributes }}
+                            >
+                              {{ promo_content }}
+                            </a>
+                          {% else %}
+                            <div
+                              class="custom-navigation__promo{% if promo_image != blank and promo_image.aspect_ratio < 2.2 %} custom-navigation__promo--contain{% endif %}"
+                              {{ block.shopify_attributes }}
+                            >
+                              {{ promo_content }}
+                            </div>
+                          {% endif %}
+                        {% endif %}
+                      {% endif %}
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Custom Navigation",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Select Navigation Menu"
+    },
+    {
+      "type": "text",
+      "id": "price_heading",
+      "label": "Price links heading",
+      "default": "SHOP BY PRICE"
+    },
+    {
+      "type": "text",
+      "id": "color_heading",
+      "label": "Color swatches heading",
+      "default": "SHOP BY COLOR"
+    },
+    {
+      "type": "text",
+      "id": "highlight_items",
+      "label": "Highlighted menu items",
+      "default": "Sale",
+      "info": "Comma-separated top-level menu titles to highlight, for example Sale."
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlight link color",
+      "default": "#b0282f"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Active underline and hover color",
+      "default": "#b0282f"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab_submenu",
+      "name": "Tab submenu (link list)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Top-level menu item",
+          "info": "Top-level menu label when child links live in a separate Shopify menu, for example Women."
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Submenu navigation"
+        }
+      ]
+    },
+    {
+      "type": "menu_column",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Top-level menu item",
+          "info": "Comma-separated top-level menu labels, for example Women."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column heading"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Column heading link"
+        },
+        {
+          "type": "link_list",
+          "id": "column_menu",
+          "label": "Column menu (optional)",
+          "info": "Optional Shopify menu for this column's links; overrides manual lines below when set."
+        },
+        {
+          "type": "textarea",
+          "id": "links",
+          "label": "Column links (one per line)",
+          "info": "Format: Label | /collections/handle (URL after | is optional)."
+        }
+      ]
+    },
+    {
+      "type": "price_link",
+      "name": "Price link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Top-level menu item",
+          "info": "Comma-separated top-level menu labels (or All), for example Men, Women."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Custom section heading (optional)",
+          "info": "Overrides the default filter heading for matching tabs, for example SHOP BY AGE."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Price range"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "color_swatch",
+      "name": "Color swatch",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Top-level menu item",
+          "info": "Comma-separated top-level menu labels (or All), for example Men, Women."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Color name"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Swatch color",
+          "default": "#000000"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "promo_banner",
+      "name": "Promotional banner",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Top-level menu item",
+          "info": "Comma-separated top-level menu labels (or All), for example Men, Women."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Banner image"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection (fallback image & link)"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Image label",
+          "default": "Premium Collection"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Label text color",
+          "default": "#4a433f"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "link_badge",
+      "name": "Link badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Top-level menu item",
+          "info": "Optional comma-separated top-level menu labels, for example Men, Women."
+        },
+        {
+          "type": "text",
+          "id": "group_title",
+          "label": "Column title (optional)",
+          "info": "Optional column heading to narrow the match, for example Women's Trending."
+        },
+        {
+          "type": "text",
+          "id": "link_title",
+          "label": "Target link title",
+          "info": "Exact link label to attach this badge to, for example Ethnic or Most Loved."
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge text",
+          "default": "New"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge text color",
+          "default": "#c77b48"
+        },
+        {
+          "type": "color",
+          "id": "badge_bg",
+          "label": "Badge background color",
+          "default": "#fff8f3"
+        },
+        {
+          "type": "color",
+          "id": "badge_border",
+          "label": "Badge border color",
+          "default": "#f0d7c3"
+        }
+      ]
+    },
+    {
+      "type": "column_view_all",
+      "name": "Column View all link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Top-level menu item",
+          "info": "Comma-separated top-level menu labels, for example Women."
+        },
+        {
+          "type": "text",
+          "id": "group_title",
+          "label": "Column heading",
+          "info": "Column heading to display View all under, for example Women Shoe Type or Brands."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link label",
+          "default": "View all"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Custom URL (optional)",
+          "info": "Defaults to the column heading link when left blank."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_chevron",
+          "label": "Show arrow chevron",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Navigation"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-wishlist",
+      "settings": {
+        "heading": "My Wishlist",
+        "subtitle": "All your saved favorite items in one place",
+        "empty_heading": "Your wishlist is currently empty",
+        "empty_text": "Explore our latest collections and save your favorite styles to review later.",
+        "empty_button_text": "Explore Products",
+        "padding_top": 36,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

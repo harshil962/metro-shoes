@@ -1,0 +1,314 @@
+{{ 'wishlist.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="main-wishlist page-width custom-container section-{{ section.id }}-padding"
+  data-wishlist-section="{{ section.id }}"
+  data-currency-symbol="{{ cart.currency.symbol | default: '₹' }}"
+  data-root-url="{{ routes.root_url }}"
+>
+  <header class="main-wishlist__header">
+    <h1 class="main-wishlist__title">
+      {{ section.settings.heading | default: 'My Wishlist' }}
+      <span class="main-wishlist__count" data-wishlist-page-count aria-live="polite"></span>
+    </h1>
+    {%- if section.settings.subtitle != blank -%}
+      <p class="main-wishlist__subtitle">{{ section.settings.subtitle | escape }}</p>
+    {%- endif -%}
+  </header>
+
+  <!-- Product Grid -->
+  <div class="main-wishlist__grid" data-wishlist-grid aria-live="polite">
+    <!-- Populated by JavaScript -->
+  </div>
+
+  <!-- Empty Wishlist State -->
+  <div class="main-wishlist__empty" data-wishlist-empty hidden>
+    <div class="main-wishlist__empty-icon" aria-hidden="true">
+      <svg
+        width="44"
+        height="44"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+      </svg>
+    </div>
+    <h2 class="main-wishlist__empty-heading">
+      {{ section.settings.empty_heading | default: 'Your wishlist is currently empty' }}
+    </h2>
+    <p class="main-wishlist__empty-text">
+      {{
+        section.settings.empty_text
+        | default: 'Explore our latest collections and save your favorite styles to review later.'
+      }}
+    </p>
+    <a
+      href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}"
+      class="main-wishlist__empty-btn button button--primary"
+    >
+      {{ section.settings.empty_button_text | default: 'Explore Products' }}
+    </a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const section = document.querySelector('[data-wishlist-section="{{ section.id }}"]');
+    if (!section) return;
+
+    const grid = section.querySelector('[data-wishlist-grid]');
+    const emptyState = section.querySelector('[data-wishlist-empty]');
+    const rootUrl = (section.dataset.rootUrl || '/').replace(/\/$/, '') + '/';
+    const currencySymbol = section.dataset.currencySymbol || '₹';
+
+    function formatPrice(cents) {
+      if (cents == null) return '';
+      const num = cents / 100;
+      return currencySymbol + ' ' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function renderSkeletons(count) {
+      if (!grid) return;
+      const numCards = Math.max(1, Math.min(count, 8));
+      let skeletonsHtml = '';
+      for (let i = 0; i < numCards; i++) {
+        skeletonsHtml += `
+          <div class="wishlist-skeleton-card">
+            <div class="wishlist-skeleton-media"></div>
+            <div class="wishlist-skeleton-text"></div>
+            <div class="wishlist-skeleton-text wishlist-skeleton-text--short"></div>
+          </div>
+        `;
+      }
+      grid.innerHTML = skeletonsHtml;
+      if (emptyState) emptyState.hidden = true;
+      grid.hidden = false;
+    }
+
+    async function loadWishlist() {
+      if (!window.MetroWishlist) return;
+
+      const items = window.MetroWishlist.getWishlist();
+      if (!items || items.length === 0) {
+        if (grid) {
+          grid.innerHTML = '';
+          grid.hidden = true;
+        }
+        if (emptyState) emptyState.hidden = false;
+        return;
+      }
+
+      renderSkeletons(items.length);
+
+      // Fetch products concurrently
+      const fetchPromises = items.map(async (item) => {
+        try {
+          const res = await fetch(`${rootUrl}products/${encodeURIComponent(item)}.js`);
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (e) {
+          return null;
+        }
+      });
+
+      const results = await Promise.all(fetchPromises);
+      const validProducts = results.filter((p) => p !== null);
+
+      if (validProducts.length === 0) {
+        if (grid) {
+          grid.innerHTML = '';
+          grid.hidden = true;
+        }
+        if (emptyState) emptyState.hidden = false;
+        return;
+      }
+
+      if (emptyState) emptyState.hidden = true;
+      if (grid) {
+        grid.hidden = false;
+        grid.innerHTML = validProducts
+          .map((product) => {
+            const featuredImage = product.featured_image || (product.images && product.images[0]) || '';
+            const priceHtml = formatPrice(product.price);
+            const comparePriceHtml =
+              product.compare_at_price > product.price
+                ? `<span class="wishlist-card__price--compare">${formatPrice(product.compare_at_price)}</span>`
+                : '';
+
+            return `
+              <article class="wishlist-card" data-wishlist-card data-product-handle="${
+                product.handle
+              }" data-product-id="${product.id}">
+                <div class="wishlist-card__media-wrapper">
+                  <a href="${product.url}" aria-label="${escapeHtml(product.title)}">
+                    ${
+                      featuredImage
+                        ? `<img src="${featuredImage}" alt="${escapeHtml(
+                            product.title
+                          )}" loading="lazy" width="400" height="400">`
+                        : `<div style="width:100%;height:100%;background:#f0f0f0;"></div>`
+                    }
+                  </a>
+                  <button
+                    type="button"
+                    class="wishlist-card__remove"
+                    data-wishlist-remove
+                    data-product-handle="${product.handle}"
+                    data-product-id="${product.id}"
+                    aria-label="Remove ${escapeHtml(product.title)} from wishlist"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div class="wishlist-card__content">
+                  ${product.vendor ? `<div class="wishlist-card__vendor">${escapeHtml(product.vendor)}</div>` : ''}
+                  <h3 class="wishlist-card__title">
+                    <a href="${product.url}">${escapeHtml(product.title)}</a>
+                  </h3>
+                  <div class="wishlist-card__price-wrapper">
+                    <span class="wishlist-card__price">${priceHtml}</span>
+                    ${comparePriceHtml}
+                  </div>
+                  <div class="wishlist-card__action">
+                    <a href="${product.url}" class="wishlist-card__btn">
+                      ${product.available ? 'View Product' : 'Sold Out'}
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Initialize
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadWishlist);
+    } else {
+      loadWishlist();
+    }
+
+    // Listen for wishlist updates (removal, addition)
+    window.addEventListener('wishlist:updated', (e) => {
+      const remaining = e.detail?.wishlist || [];
+      if (remaining.length === 0) {
+        if (grid) {
+          grid.innerHTML = '';
+          grid.hidden = true;
+        }
+        if (emptyState) emptyState.hidden = false;
+      }
+    });
+
+    document.addEventListener('shopify:section:load', (e) => {
+      if (e.target.contains(section)) {
+        loadWishlist();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Wishlist Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "My Wishlist"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "All your saved favorite items in one place"
+    },
+    {
+      "type": "header",
+      "content": "Empty State"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Empty State Heading",
+      "default": "Your wishlist is currently empty"
+    },
+    {
+      "type": "textarea",
+      "id": "empty_text",
+      "label": "Empty State Text",
+      "default": "Explore our latest collections and save your favorite styles to review later."
+    },
+    {
+      "type": "text",
+      "id": "empty_button_text",
+      "label": "Empty State Button Text",
+      "default": "Explore Products"
+    },
+    {
+      "type": "url",
+      "id": "empty_link",
+      "label": "Empty State Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ]
+}
+{% endschema %}

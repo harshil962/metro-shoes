@@ -1,0 +1,68 @@
+{% comment %}
+  Renders an embedded video (YouTube, Vimeo, or direct HTML5 video source)
+
+  Accepts:
+  - video_url: {String|Object} The video URL or Shopify video object
+  - title: {String} Title / accessibility label for the video
+  - loop: {Boolean} Whether to loop the video (optional)
+{% endcomment %}
+
+{%- liquid
+  assign raw_url = ''
+  if video_url.sources != blank
+    assign raw_url = video_url.sources[0].url
+  elsif video_url != blank
+    assign raw_url = video_url | append: ''
+  endif
+
+  assign yt_id = ''
+  assign vimeo_id = ''
+  assign is_youtube = false
+  assign is_vimeo = false
+
+  if raw_url contains 'youtu'
+    assign is_youtube = true
+    if raw_url contains 'youtu.be/'
+      assign yt_id = raw_url | split: 'youtu.be/' | last | split: '?' | first | split: '&' | first
+    elsif raw_url contains 'watch?v='
+      assign yt_id = raw_url | split: 'watch?v=' | last | split: '&' | first
+    elsif raw_url contains 'embed/'
+      assign yt_id = raw_url | split: 'embed/' | last | split: '?' | first | split: '&' | first
+    endif
+  elsif raw_url contains 'vimeo.com'
+    assign is_vimeo = true
+    assign vimeo_id = raw_url | split: 'vimeo.com/' | last | split: '?' | first | split: '&' | first
+  endif
+-%}
+
+{%- if is_youtube and yt_id != blank -%}
+  <iframe
+    src="https://www.youtube.com/embed/{{ yt_id }}?rel=0&modestbranding=1{% if loop %}&loop=1&playlist={{ yt_id }}{% endif %}"
+    title="{{ title | default: 'Product video' | escape }}"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+    loading="lazy"
+    class="custom-video-iframe"
+  ></iframe>
+{%- elsif is_vimeo and vimeo_id != blank -%}
+  <iframe
+    src="https://player.vimeo.com/video/{{ vimeo_id }}{% if loop %}?loop=1{% endif %}"
+    title="{{ title | default: 'Product video' | escape }}"
+    allow="autoplay; fullscreen; picture-in-picture"
+    allowfullscreen
+    loading="lazy"
+    class="custom-video-iframe"
+  ></iframe>
+{%- elsif raw_url != blank -%}
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    {% if loop %}loop{% endif %}
+    class="custom-video-player"
+    aria-label="{{ title | default: 'Product video' | escape }}"
+  >
+    <source src="{{ raw_url }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+{%- endif -%}

@@ -1,0 +1,151 @@
+{{ 'base.css' | asset_url | stylesheet_tag }}
+{{ 'custom-announcement-bar.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-announcement-bar.js' | asset_url }}" defer="defer"></script>
+
+<div
+  class="custom-announcement-bar custom-container"
+  style="background-color:{{ section.settings.bg_ann_color }}; color:{{ section.settings.text_ann_color }};"
+>
+  <div class="custom_inner">
+    <div class="announcement-promo">
+      <span class="left-btn-arrow" aria-hidden="true">
+        <svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5.5 0.5L0.5 5.5L5.5 10.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </svg>
+      </span>
+
+      <div class="ann-content">
+        <div class="cont-1-left">
+          <p>{{ section.settings.ann_left_text | upcase }}</p>
+        </div>
+
+        <div class="cont-2-middel">
+          <div
+            class="countdown"
+            data-countdown
+            data-target="{{ section.settings.countdown_end_date | escape }}T{{ section.settings.countdown_end_time | escape }}{{ section.settings.countdown_timezone | escape }}"
+            aria-label="Time remaining"
+          >
+            <div class="unit">
+              <span class="num" data-countdown-days>00</span>
+              <span class="label">Days</span>
+            </div>
+            <div class="unit">
+              <span class="num" data-countdown-hours>00</span>
+              <span class="label">Hours</span>
+            </div>
+            <div class="unit">
+              <span class="num" data-countdown-minutes>00</span>
+              <span class="label">Minutes</span>
+            </div>
+            <div class="unit">
+              <span class="num" data-countdown-seconds>00</span>
+              <span class="label">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cont-3-right">
+          <a href="{{ section.settings.ann_right_link }}">{{ section.settings.ann_right_text | upcase }}</a>
+        </div>
+      </div>
+
+      <span class="right-btn-arrow" aria-hidden="true">
+        <svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0.5 0.5L5.5 5.5L0.5 10.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </svg>
+      </span>
+    </div>
+
+    <div class="ann-text display-flex">
+      <a href="{{ section.settings.store_locater_link }}">{{ section.settings.store_locater_text }}</a>
+      <span>|</span>
+      <a href="{{ section.settings.help_link }}">{{ section.settings.help_text }}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Announcement Bar",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_ann_color",
+      "label": "BackGround color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_ann_color",
+      "label": "Text color",
+      "default": "#fff"
+    },
+    {
+      "type": "text",
+      "id": "ann_left_text",
+      "label": "Announcement text Sale",
+      "default": "sale ends in"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_date",
+      "label": "Sale end date",
+      "info": "Use YYYY-MM-DD format, for example 2026-12-31.",
+      "default": "2026-12-31"
+    },
+    {
+      "type": "text",
+      "id": "countdown_end_time",
+      "label": "Sale end time",
+      "info": "Use 24-hour HH:MM:SS format, for example 23:59:59.",
+      "default": "23:59:59"
+    },
+    {
+      "type": "text",
+      "id": "countdown_timezone",
+      "label": "Sale timezone offset",
+      "info": "Use Z for UTC or an offset such as +05:30. Example: India Standard Time is +05:30.",
+      "default": "+05:30"
+    },
+    {
+      "type": "text",
+      "id": "ann_right_text",
+      "label": "Shope now Text",
+      "default": "shope now"
+    },
+    {
+      "type": "url",
+      "id": "ann_right_link",
+      "label": "Shope now link"
+    },
+    {
+      "type": "text",
+      "id": "store_locater_text",
+      "label": "Store Locater Text",
+      "default": "Store Locater"
+    },
+    {
+      "type": "url",
+      "id": "store_locater_link",
+      "label": "Store Locater link"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "Help Text",
+      "default": "Help"
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "help link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

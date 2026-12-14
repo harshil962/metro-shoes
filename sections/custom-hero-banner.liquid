@@ -1,0 +1,387 @@
+{{ 'custom-hero-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-hero-banner.js' | asset_url }}" defer></script>
+
+<section
+  class="custom-hero-banner-section{% unless section.settings.full_width %} custom-hero-banner-section--boxed{% endunless %}"
+  data-hero-slider
+  data-section-id="{{ section.id }}"
+>
+  <div class="hero-slides">
+    {% for block in section.blocks %}
+      {%- assign desktop_focal = block.settings.hero_banner_img.presentation.focal_point
+        | default: block.settings.hero_image_position
+        | default: 'center center'
+      -%}
+      {%- assign mobile_focal = block.settings.hero_banner_mobile_img.presentation.focal_point
+        | default: block.settings.hero_mobile_image_position
+        | default: desktop_focal
+      -%}
+      {%- assign is_first_slide = forloop.first -%}
+      {%- assign alt_text = block.settings.banner_heading | strip_html | strip | default: 'Hero banner' -%}
+
+      <div
+        class="custom-hero-banner custom-hero-banner--desktop-{{ section.settings.desktop_height }} custom-hero-banner--mobile-{{ section.settings.mobile_height }}"
+        data-slide
+        {{ block.shopify_attributes }}
+        style="
+          --hero-heading-color: {{ block.settings.heading_color | default: '#13254c' }};
+          --hero-text-color: {{ block.settings.text_color | default: '#1e1e1e' }};
+          --hero-btn-color: {{ block.settings.button_color | default: '#1e1e1e' }};
+          --hero-accent-color: {{ block.settings.accent_color | default: '#13254c' }};
+        "
+        {% unless is_first_slide %}
+          hidden
+        {% endunless %}
+      >
+        {% if block.settings.hero_banner_img != blank %}
+          {% assign image_loading = 'lazy' %}
+          {% assign image_fetchpriority = 'auto' %}
+          {% if is_first_slide %}
+            {% assign image_loading = 'eager' %}
+            {% assign image_fetchpriority = 'high' %}
+          {% endif %}
+          <picture
+            class="hero-banner-picture"
+            style="--hero-image-position: {{ desktop_focal }}; --hero-mobile-image-position: {{ mobile_focal }};"
+          >
+            {% if block.settings.hero_banner_mobile_img != blank %}
+              <source
+                media="(max-width: 749px)"
+                srcset="
+                  {{ block.settings.hero_banner_mobile_img | image_url: width: 375 }} 375w,
+                  {{ block.settings.hero_banner_mobile_img | image_url: width: 550 }} 550w,
+                  {{ block.settings.hero_banner_mobile_img | image_url: width: 750 }} 750w,
+                  {{ block.settings.hero_banner_mobile_img | image_url: width: 1100 }} 1100w
+                "
+                sizes="100vw"
+              >
+            {% endif %}
+            {{
+              block.settings.hero_banner_img
+              | image_url: width: 2400
+              | image_tag:
+                class: 'hero-banner-img',
+                loading: image_loading,
+                fetchpriority: image_fetchpriority,
+                widths: '375, 550, 750, 1100, 1500, 1780, 2000, 2400',
+                sizes: '100vw',
+                alt: alt_text
+            }}
+          </picture>
+        {% else %}
+          <picture
+            class="hero-banner-picture"
+            style="--hero-image-position: {{ block.settings.hero_image_position }}; --hero-mobile-image-position: {{ block.settings.hero_mobile_image_position }};"
+          >
+            <img
+              src="{{ 'Mask-group.png' | asset_url }}"
+              class="hero-banner-img"
+              alt="{{ block.settings.banner_heading | default: 'Hero Banner' }}"
+              width="1600"
+              height="600"
+              loading="{% if is_first_slide %}eager{% else %}lazy{% endif %}"
+              {% if is_first_slide %}
+                fetchpriority="high"
+              {% endif %}
+            >
+          </picture>
+        {% endif %}
+
+        {% if block.settings.overlay_opacity > 0 %}
+          <div
+            class="hero-banner-overlay"
+            style="--hero-overlay-opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};"
+          ></div>
+        {% endif %}
+
+        <div class="custom-banner_content">
+          {% if block.settings.show_logo %}
+            <div class="banner-logo">
+              {% if block.settings.banner_logo != blank %}
+                {% assign banner_logo_alt = block.settings.banner_heading | strip_html | strip | default: 'Logo' %}
+                {{
+                  block.settings.banner_logo
+                  | image_url: width: 300
+                  | image_tag: class: 'banner-logo-fila', loading: 'lazy', alt: banner_logo_alt
+                }}
+              {% else %}
+                <img
+                  src="{{ 'banner-logo-fila.png' | asset_url }}"
+                  class="banner-logo-fila"
+                  alt="Logo"
+                  width="137"
+                  height="45"
+                  loading="lazy"
+                >
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {% if block.settings.banner_heading != blank %}
+            <div class="banner-heading">
+              <h2>{{ block.settings.banner_heading }}</h2>
+            </div>
+          {% endif %}
+
+          {% if block.settings.banner_desc != blank %}
+            <div class="banner-desc">
+              <p>{{ block.settings.banner_desc | escape }}</p>
+            </div>
+          {% endif %}
+
+          {% if block.settings.banner_button_txt != blank %}
+            <div class="banner-button">
+              <a href="{{ block.settings.banner_button | default: '#' }}">
+                {{ block.settings.banner_button_txt | escape }}
+              </a>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if block.settings.type_quality != blank or block.settings.company_name != blank %}
+          <div class="product-quality">
+            {% if block.settings.type_quality != blank %}
+              {%- assign type_letters = block.settings.type_quality | strip | upcase | split: '' -%}
+              <div class="type" aria-label="{{ block.settings.type_quality | escape }}">
+                {%- for letter in type_letters -%}
+                  <span aria-hidden="true">
+                    {%- if letter == ' ' %}&nbsp;{% else %}{{ letter | escape }}{% endif -%}
+                  </span>
+                {%- endfor -%}
+              </div>
+            {% endif %}
+
+            {% if block.settings.company_name != blank %}
+              <div class="company-name">
+                <p>{{ block.settings.company_name | upcase | escape }}</p>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if section.blocks.size > 1 %}
+    <div class="hero-slider-controls{% if section.settings.show_arrows %} hero-slider-controls--arrows{% endif %}">
+      {% if section.settings.show_arrows %}
+        <button type="button" class="hero-prev" aria-label="Previous slide">&#8592;</button>
+      {% endif %}
+
+      <div class="hero-pagination">
+        {% for block in section.blocks %}
+          <button
+            type="button"
+            class="hero-pagination-item{% if forloop.first %} active{% endif %}"
+            data-slide-to="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+          ></button>
+        {% endfor %}
+      </div>
+
+      {% if section.settings.show_arrows %}
+        <button type="button" class="hero-next" aria-label="Next slide">&#8594;</button>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Custom Hero Banner",
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Hero Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "hero_banner_img",
+          "label": "Hero banner image",
+          "info": "Upload desktop image. Fallback to default Figma banner when left empty."
+        },
+        {
+          "type": "image_picker",
+          "id": "hero_banner_mobile_img",
+          "label": "Mobile banner image",
+          "info": "Optional. Use a portrait image for an optimized mobile crop."
+        },
+        {
+          "type": "select",
+          "id": "hero_image_position",
+          "label": "Desktop image position",
+          "default": "center center",
+          "options": [
+            { "value": "center center", "label": "Center" },
+            { "value": "center top", "label": "Top" },
+            { "value": "center bottom", "label": "Bottom" },
+            { "value": "left center", "label": "Left" },
+            { "value": "right center", "label": "Right" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "hero_mobile_image_position",
+          "label": "Mobile image position",
+          "default": "center center",
+          "options": [
+            { "value": "center center", "label": "Center" },
+            { "value": "center top", "label": "Top" },
+            { "value": "center bottom", "label": "Bottom" },
+            { "value": "left center", "label": "Left" },
+            { "value": "right center", "label": "Right" }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Image overlay opacity",
+          "default": 0,
+          "info": "Darkens background image to preserve text contrast if using busy/dark images."
+        },
+        {
+          "type": "header",
+          "content": "Logo"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_logo",
+          "label": "Show logo",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_logo",
+          "label": "Custom logo image",
+          "info": "Leave blank to display the default FILA logo."
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "banner_heading",
+          "label": "Banner heading",
+          "default": "Step into your story"
+        },
+        {
+          "type": "text",
+          "id": "banner_desc",
+          "label": "Banner description",
+          "default": "Footwear for the modern generation"
+        },
+        {
+          "type": "text",
+          "id": "banner_button_txt",
+          "label": "Button text",
+          "default": "By Now"
+        },
+        {
+          "type": "url",
+          "id": "banner_button",
+          "label": "Button URL"
+        },
+        {
+          "type": "header",
+          "content": "Quality Badge"
+        },
+        {
+          "type": "text",
+          "id": "type_quality",
+          "label": "Quality line text",
+          "default": "Premium"
+        },
+        {
+          "type": "text",
+          "id": "company_name",
+          "label": "Product type text",
+          "default": "Sports Sneakers"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Optional)"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading color",
+          "default": "#13254c"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Body & quality text color",
+          "default": "#1e1e1e"
+        },
+        {
+          "type": "color",
+          "id": "button_color",
+          "label": "Button text & border color",
+          "default": "#1e1e1e"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Product type color",
+          "default": "#13254c"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make section full width",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show prev/next arrows",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Desktop banner height",
+      "default": "figma",
+      "options": [
+        { "value": "figma", "label": "Figma design ratio (1600:600)" },
+        { "value": "small", "label": "Small (450px min)" },
+        { "value": "medium", "label": "Medium (550px min)" },
+        { "value": "large", "label": "Large (650px min)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Mobile banner height",
+      "default": "figma",
+      "options": [
+        { "value": "figma", "label": "Figma mobile ratio" },
+        { "value": "small", "label": "Small (380px min)" },
+        { "value": "medium", "label": "Medium (460px min)" },
+        { "value": "large", "label": "Large (540px min)" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Custom Hero Banner",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

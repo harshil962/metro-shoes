@@ -1,0 +1,87 @@
+<div class="continue-browsing-section custom-container">
+  <h2 class="continue-browsing-title">CONTINUE BROWSING FOR</h2>
+
+  <div id="continue-browsing-products">
+    <p>Loading recently viewed products...</p>
+  </div>
+
+  <div id="similar-products"></div>
+</div>
+
+<script>
+       function getDeviceFingerprint() {
+         let fingerprint = localStorage.getItem('continue_browsing_device');
+
+         if (!fingerprint) {
+           fingerprint = 'id-' + crypto.randomUUID() + '-desktop';
+
+           localStorage.setItem('continue_browsing_device', fingerprint);
+         }
+
+         return fingerprint;
+       }
+      const deviceFingerprint = getDeviceFingerprint();
+       window.continueBrowsingConfig = {
+         customerId: {{ customer.id | json }}
+       };
+       async function getRecentlyViewedProducts() {
+         try {
+           const response = await fetch('https://ddbadmin.duckduckbaby.in/api/v3/get-recently-viewed-product', {
+             method: 'POST',
+             headers: {
+               'Content-Type': 'application/json',
+             },
+             body: JSON.stringify({
+               device_fingerprint: deviceFingerprint,
+               shopify_customer_id: window.continueBrowsingConfig.customerId,
+             }),
+           });
+
+           const result = await response.json();
+
+           console.log('Recently Viewed API Response:', result);
+         } catch (error) {
+           console.error('Recently Viewed API Error:', error);
+         }
+       }
+
+       getRecentlyViewedProducts();
+
+
+       const productContainer = document.querySelector(
+      "#continue-browsing-products"
+    );
+
+    const recentlyViewedProducts = JSON.parse(
+      localStorage.getItem("recentlyViewedProducts")
+    ) || [];
+
+    console.log("Products to display:", recentlyViewedProducts);
+    if (recentlyViewedProducts.length > 0) {
+    productContainer.innerHTML = "";
+
+   recentlyViewedProducts.forEach(product => {
+  const productLink = document.createElement("a");
+
+  productLink.textContent = product.title;
+  productLink.href = `/products/${product.handle}`;
+
+  productContainer.appendChild(productLink);
+});
+
+  } else {
+    productContainer.innerHTML = "<p>No recently viewed products found.</p>";
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Continue Browsing For",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Continue Browsing For"
+    }
+  ]
+}
+{% endschema %}

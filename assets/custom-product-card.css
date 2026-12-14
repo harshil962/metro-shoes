@@ -1,0 +1,410 @@
+/* ==========================================================================
+   Custom Product Card (Figma Design 342x548)
+   ========================================================================== */
+
+.favorite-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 342px;
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e8e5e1;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.favorite-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.favorite-card.is-active-selected {
+  border: 2px solid #e02229 !important;
+  box-shadow: 0 6px 20px rgba(224, 34, 41, 0.18) !important;
+}
+
+/* 1. Media Container */
+.favorite-card__media {
+  position: relative;
+  aspect-ratio: 1 / 0.96;
+  overflow: hidden;
+  border-radius: 7px 7px 4px 4px;
+  background: var(--favorites-card-background, #eee8de);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.favorite-card__image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.favorite-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.favorite-card:hover .favorite-card__image {
+  transform: scale(1.04);
+}
+
+.favorite-card__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 15%;
+  box-sizing: border-box;
+}
+
+/* Rating Badge Overlay (Bottom-left of image) */
+.favorite-card__rating {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #111827;
+  font-family: var(--font-body-family, 'Roboto', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.favorite-card__star {
+  color: #f59e0b;
+  font-size: 11px;
+}
+
+.favorite-card__rating-sep {
+  color: #d1d5db;
+  margin: 0 2px;
+  font-weight: 400;
+}
+
+.favorite-card__rating-count {
+  color: #4b5563;
+  font-weight: 500;
+  font-size: 11px;
+}
+
+/* 2. Actions Row (Swatches & Wishlist) */
+.favorite-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 4px;
+  min-height: 36px;
+  box-sizing: border-box;
+}
+
+.favorite-card__swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.favorite-card__swatch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid #d5d0ca;
+  background: #e8e4de;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.favorite-card__swatch.is-active {
+  border-color: #111827;
+  box-shadow: 0 0 0 1px #ffffff, 0 0 0 2.5px #111827;
+}
+
+.favorite-card__swatch img,
+.favorite-card__swatch span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.favorite-card__swatch-dot-1 {
+  background: #eee5db;
+}
+
+.favorite-card__swatch-dot-2 {
+  background: #8b5a2b;
+}
+
+.favorite-card__swatch-fallback {
+  background: #e8e4de;
+}
+
+.favorite-card__swatch-count {
+  color: #4b5563;
+  font-family: var(--font-body-family, 'Roboto', sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 2px;
+}
+
+.favorite-card__wishlist {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  appearance: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.favorite-card__wishlist:hover {
+  border-color: #d1d5db;
+  color: #e02229;
+  transform: scale(1.08);
+}
+
+.favorite-card__wishlist svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.favorite-card__wishlist[aria-pressed='true'],
+.favorite-card__wishlist.is-active {
+  color: #e02229;
+  border-color: #fecaca;
+}
+
+.favorite-card__wishlist[aria-pressed='true'] svg,
+.favorite-card__wishlist.is-active svg {
+  fill: #e02229;
+  stroke: #e02229;
+}
+
+/* 3. Details Block */
+.favorite-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 12px 14px;
+  box-sizing: border-box;
+}
+
+.favorite-card__vendor {
+  margin: 0;
+  font-family: var(--font-body-family, 'Roboto', sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.favorite-card__title {
+  display: block;
+  margin: 0;
+  font-family: var(--font-body-family, 'Roboto', sans-serif);
+  font-size: 13px;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.favorite-card__title:hover {
+  color: #111827;
+}
+
+/* Price Row */
+.favorite-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+  margin-bottom: 2px;
+  font-family: var(--font-body-family, 'Roboto', sans-serif);
+}
+
+.favorite-card__current-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.favorite-card__compare-price {
+  font-size: 13px;
+  font-weight: 400;
+  color: #6b7280;
+  text-decoration: line-through;
+  line-height: 1.2;
+}
+
+.favorite-card__discount {
+  font-size: 13px;
+  font-weight: 700;
+  color: #16a34a;
+  line-height: 1.2;
+}
+
+/* Meta lines (Views & Delivery) */
+.favorite-card__meta {
+  margin: 2px 0 0 0;
+  font-family: var(--font-body-family, 'Roboto', sans-serif);
+  font-size: 12.5px;
+  color: #374151;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.favorite-card__delivery-date {
+  font-weight: 600;
+  color: #16a34a;
+}
+
+/* Badges */
+.favorite-card__badge {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-body-family, 'Roboto', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  background: var(--badge-background, #f5ebe6);
+  color: var(--badge-color, #9c3826);
+}
+
+.favorite-card__badge--bestseller {
+  background: #f5ebe6;
+  color: #9c3826;
+}
+
+.favorite-card__badge--pricedrop {
+  background: #087c22;
+  color: #ffffff;
+}
+
+.favorite-card__badge--newarrival {
+  background: #fff0d6;
+  color: #9c3826;
+}
+
+.favorite-card__badge--trending {
+  background: #eee5db;
+  color: #a63b24;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 749px) {
+  .favorite-card {
+    border-radius: 6px;
+  }
+
+  .favorite-card__media {
+    padding: 8px;
+    border-radius: 5px 5px 3px 3px;
+  }
+
+  .favorite-card__actions {
+    padding: 8px 8px 3px;
+    min-height: 32px;
+  }
+
+  .favorite-card__swatch {
+    width: 22px;
+    height: 22px;
+  }
+
+  .favorite-card__wishlist {
+    width: 30px;
+    height: 30px;
+  }
+
+  .favorite-card__wishlist svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .favorite-card__details {
+    padding: 5px 8px 10px;
+    gap: 2px;
+  }
+
+  .favorite-card__vendor {
+    font-size: 13px;
+  }
+
+  .favorite-card__title {
+    font-size: 12px;
+  }
+
+  .favorite-card__current-price {
+    font-size: 14px;
+  }
+
+  .favorite-card__compare-price,
+  .favorite-card__discount {
+    font-size: 12px;
+  }
+
+  .favorite-card__meta {
+    font-size: 11.5px;
+  }
+
+  .favorite-card__badge {
+    margin-top: 6px;
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+}

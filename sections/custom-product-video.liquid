@@ -1,0 +1,157 @@
+{% assign product_videos = product.metafields.custom.intro_video.value %}
+
+{% if product_videos != blank %}
+  <div class="custom-product-video custom-container page-width" id="ProductVideo-{{ section.id }}">
+    <div class="custom-product-video__header">
+      <h2>{{ section.settings.heading }}</h2>
+
+      <div class="custom-product-video__arrows">
+        <button type="button" class="video-prev" aria-label="Previous videos">&#8592;</button>
+
+        <button type="button" class="video-next" aria-label="Next videos">&#8594;</button>
+      </div>
+    </div>
+
+    <div class="custom-product-video__list">
+      {% for video in product_videos %}
+        <div class="custom-product-video__item">
+          {{ video | video_tag: controls: true, preload: 'metadata', playsinline: true }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+
+<style>
+  .custom-product-video {
+    width: 100%;
+    margin: 40px auto;
+    box-sizing: border-box;
+  }
+
+  .custom-product-video__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .custom-product-video h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .custom-product-video__arrows {
+    display: flex;
+    gap: 10px;
+  }
+
+  .custom-product-video__arrows button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ddd;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+  }
+
+  .custom-product-video__list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .custom-product-video__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .custom-product-video__item {
+    flex: 0 0 calc(50% - 10px);
+    min-width: 0;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .custom-product-video__item video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  @media screen and (max-width: 749px) {
+    .custom-product-video.custom-container {
+      padding-left: 1.6rem;
+      padding-right: 1.6rem;
+      margin: 24px auto;
+    }
+
+    .custom-product-video__item {
+      flex: 0 0 85%;
+    }
+
+    .custom-product-video h2 {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const section = document.getElementById('ProductVideo-{{ section.id }}');
+
+    if (!section) return;
+
+    const slider = section.querySelector('.custom-product-video__list');
+    const prevButton = section.querySelector('.video-prev');
+    const nextButton = section.querySelector('.video-next');
+
+    function slideVideos(direction) {
+      const firstVideo = slider.querySelector('.custom-product-video__item');
+
+      if (!firstVideo) return;
+
+      const gap = parseFloat(getComputedStyle(slider).gap) || 0;
+      const scrollAmount = firstVideo.offsetWidth + gap;
+
+      slider.scrollBy({
+        left: direction * scrollAmount,
+        behavior: 'smooth',
+      });
+    }
+
+    prevButton.addEventListener('click', function () {
+      slideVideos(-1);
+    });
+
+    nextButton.addEventListener('click', function () {
+      slideVideos(1);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Custom Product Video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Product Videos"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Product Video"
+    }
+  ]
+}
+{% endschema %}

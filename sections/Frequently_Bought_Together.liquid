@@ -1,0 +1,527 @@
+{{ 'recommended-product.css' | asset_url | stylesheet_tag }}
+
+{% assign recommended_product = product.metafields.custom.recommended_product.value %}
+{% if recommended_product == blank %}
+  {% for col in product.collections %}
+    {% for p in col.products %}
+      {% if p.id != product.id and p.available %}
+        {% assign recommended_product = p %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if recommended_product != blank %}{% break %}{% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if recommended_product != blank %}
+  <section class="custom-container frequently-bought-section">
+    <div class="Frequently_Bought_Together_container">
+      <div class="frequently-header">
+        <h2 class="frequently-title">{{ section.settings.Frequently_Bought_Together }}</h2>
+        <p class="frequently-subtitle">{{ section.settings.Frequently_Desc }}</p>
+      </div>
+
+      <div class="frequently-bundle-row">
+        {% comment %} --- CURRENT PRODUCT CARD --- {% endcomment %}
+        {% if product != blank %}
+          {% assign current_variant = product.selected_or_first_available_variant | default: product.variants.first %}
+          {% assign current_available = current_variant.available %}
+          {% if product.available == false %}
+            {% assign current_available = false %}
+          {% endif %}
+
+          {% assign show_current_checkbox = true %}
+          {% if product.available == false or current_available == false %}
+            {% assign show_current_checkbox = false %}
+          {% endif %}
+
+          {%- assign product_size_option = null -%}
+          {%- for option in product.options_with_values -%}
+            {%- assign opt_name = option.name | downcase -%}
+            {%- if opt_name contains 'size' -%}
+              {%- assign product_size_option = option -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- assign product_active_size = blank -%}
+          {%- if current_variant != blank and product_size_option != blank -%}
+            {%- case product_size_option.position -%}
+              {%- when 1 -%}
+                {%- assign product_active_size = current_variant.option1 -%}
+              {%- when 2 -%}
+                {%- assign product_active_size = current_variant.option2 -%}
+              {%- when 3 -%}
+                {%- assign product_active_size = current_variant.option3 -%}
+            {%- endcase -%}
+          {%- endif -%}
+
+          <div class="frequently-card current-product__card" data-product-id="{{ product.id }}">
+            <div class="frequently-card__media">
+              <input
+                type="checkbox"
+                class="product-checkbox frequently-card__checkbox"
+                data-product-id="{{ product.id }}"
+                data-variant-id="{{ current_variant.id }}"
+                data-price="{{ current_variant.price }}"
+                data-compare-price="{{ current_variant.compare_at_price | default: current_variant.price }}"
+                {% if show_current_checkbox %}
+                  checked
+                {% else %}
+                  style="display: none;"
+                {% endif %}
+                aria-label="Include {{ product.title | escape }} in bundle"
+              >
+              <a href="{{ product.url }}" class="frequently-card__image-link">
+                {% if product.featured_image != blank %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 350 }}"
+                    alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                    width="140"
+                    height="140"
+                    loading="lazy"
+                  >
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'frequently-card__placeholder' }}
+                {% endif %}
+              </a>
+            </div>
+
+            <div class="frequently-card__info">
+              {% if product.vendor != blank %}
+                <div class="frequently-card__vendor">{{ product.vendor }}</div>
+              {% endif %}
+              <a href="{{ product.url }}" class="frequently-card__title">{{ product.title }}</a>
+
+              <div class="frequently-card__price-row">
+                <span class="frequently-card__selling-price selling-price">
+                  ₹ {{ current_variant.price | divided_by: 100 }}
+                </span>
+
+                {% assign has_compare = false %}
+                {% if current_variant.compare_at_price > current_variant.price %}
+                  {% assign has_compare = true %}
+                {% endif %}
+
+                <span
+                  class="frequently-card__compare-price compare-price"
+                  {% unless has_compare and current_available %}
+                    style="display: none;"
+                  {% endunless %}
+                >
+                  MRP: ₹ {{ current_variant.compare_at_price | divided_by: 100 }}
+                </span>
+
+                {% assign discount = current_variant.compare_at_price | minus: current_variant.price %}
+                {% assign discount_percentage = 0 %}
+                {% if has_compare and current_variant.compare_at_price > 0 %}
+                  {% assign discount_percentage = discount
+                    | times: 100.0
+                    | divided_by: current_variant.compare_at_price
+                    | round
+                  %}
+                {% endif %}
+
+                <span
+                  class="frequently-card__discount discount-badge"
+                  {% unless has_compare and current_available %}
+                    style="display: none;"
+                  {% endunless %}
+                >
+                  {{ discount_percentage }}% OFF
+                </span>
+
+                <span
+                  class="sold-out-badge"
+                  {% if current_available %}
+                    style="display: none;"
+                  {% endif %}
+                >
+                  Sold Out
+                </span>
+              </div>
+
+              {% if product_size_option != blank %}
+                <div class="frequently-card__size-wrapper">
+                  <select
+                    class="frequently-card__size-select"
+                    aria-label="Select size for {{ product.title | escape }}"
+                  >
+                    {% for value in product_size_option.values %}
+                      {% assign val_clean = value | strip %}
+                      {% assign active_clean = product_active_size | strip %}
+                      {% assign size_variant = blank %}
+
+                      {% for v in product.variants %}
+                        {% assign matches_size = false %}
+                        {% case product_size_option.position %}
+                          {% when 1 -%}
+                            {%- if v.option1 == val_clean %}{% assign matches_size = true %}{% endif %}
+                          {% when 2 -%}
+                            {%- if v.option2 == val_clean %}{% assign matches_size = true %}{% endif %}
+                          {% when 3 -%}
+                            {%- if v.option3 == val_clean %}{% assign matches_size = true %}{% endif %}
+                        {% endcase %}
+
+                        {% if matches_size %}
+                          {% assign matches_other_options = true %}
+                          {% if product_size_option.position != 1
+                            and current_variant.option1 != blank
+                            and v.option1 != current_variant.option1
+                          %}
+                            {% assign matches_other_options = false %}
+                          {% endif %}
+                          {% if product_size_option.position != 2
+                            and current_variant.option2 != blank
+                            and v.option2 != current_variant.option2
+                          %}
+                            {% assign matches_other_options = false %}
+                          {% endif %}
+                          {% if product_size_option.position != 3
+                            and current_variant.option3 != blank
+                            and v.option3 != current_variant.option3
+                          %}
+                            {% assign matches_other_options = false %}
+                          {% endif %}
+
+                          {% if matches_other_options %}
+                            {% assign size_variant = v %}
+                            {% if v.available %}{% break %}{% endif %}
+                          {% elsif size_variant == blank or size_variant.available == false and v.available %}
+                            {% assign size_variant = v %}
+                          {% endif %}
+                        {% endif %}
+                      {% endfor %}
+
+                      {% assign is_selected = false %}
+                      {% if active_clean != blank and val_clean == active_clean %}
+                        {% assign is_selected = true %}
+                      {% elsif active_clean == blank and forloop.first %}
+                        {% assign is_selected = true %}
+                      {% endif %}
+
+                      {% assign variant_for_data = size_variant | default: current_variant %}
+
+                      <option
+                        value="{{ variant_for_data.id }}"
+                        data-variant-id="{{ variant_for_data.id }}"
+                        data-price="{{ variant_for_data.price | default: product.price }}"
+                        data-compare-price="{{ variant_for_data.compare_at_price | default: variant_for_data.price | default: product.price }}"
+                        data-available="{% if variant_for_data.available %}true{% else %}false{% endif %}"
+                        {% if variant_for_data.featured_image != blank %}
+                          data-image="{{ variant_for_data.featured_image | image_url: width: 350 }}"
+                        {% endif %}
+                        {% if is_selected %}
+                          selected
+                        {% endif %}
+                      >
+                        Size : {{ val_clean -}}
+                        {%- unless variant_for_data.available %} (Sold Out){% endunless %}
+                      </option>
+                    {% endfor %}
+                  </select>
+                  <span class="frequently-card__select-chevron" aria-hidden="true">
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                      <path d="M1 1L5 5L9 1" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% comment %} --- PLUS DIVIDER --- {% endcomment %}
+        <div class="frequently-plus" aria-hidden="true">+</div>
+
+        {% comment %} --- RECOMMENDED PRODUCT CARD --- {% endcomment %}
+        {% assign rec_variant = recommended_product.selected_or_first_available_variant
+          | default: recommended_product.variants.first
+        %}
+        {% assign rec_available = rec_variant.available %}
+        {% if recommended_product.available == false %}
+          {% assign rec_available = false %}
+        {% endif %}
+
+        {% assign show_rec_checkbox = true %}
+        {% if recommended_product.available == false or rec_available == false %}
+          {% assign show_rec_checkbox = false %}
+        {% endif %}
+
+        {%- assign rec_size_option = null -%}
+        {%- for option in recommended_product.options_with_values -%}
+          {%- assign opt_name = option.name | downcase -%}
+          {%- if opt_name contains 'size' -%}
+            {%- assign rec_size_option = option -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign rec_active_size = blank -%}
+        {%- if rec_variant != blank and rec_size_option != blank -%}
+          {%- case rec_size_option.position -%}
+            {%- when 1 -%}
+              {%- assign rec_active_size = rec_variant.option1 -%}
+            {%- when 2 -%}
+              {%- assign rec_active_size = rec_variant.option2 -%}
+            {%- when 3 -%}
+              {%- assign rec_active_size = rec_variant.option3 -%}
+          {%- endcase -%}
+        {%- endif -%}
+
+        <div class="frequently-card recommended-product__card" data-product-id="{{ recommended_product.id }}">
+          <div class="frequently-card__media">
+            <input
+              type="checkbox"
+              class="product-checkbox frequently-card__checkbox"
+              data-product-id="{{ recommended_product.id }}"
+              data-variant-id="{{ rec_variant.id }}"
+              data-price="{{ rec_variant.price }}"
+              data-compare-price="{{ rec_variant.compare_at_price | default: rec_variant.price }}"
+              {% if show_rec_checkbox %}
+                checked
+              {% else %}
+                style="display: none;"
+              {% endif %}
+              aria-label="Include {{ recommended_product.title | escape }} in bundle"
+            >
+            <a href="{{ recommended_product.url }}" class="frequently-card__image-link">
+              {% if recommended_product.featured_image != blank %}
+                <img
+                  src="{{ recommended_product.featured_image | image_url: width: 350 }}"
+                  alt="{{ recommended_product.featured_image.alt | default: recommended_product.title | escape }}"
+                  width="140"
+                  height="140"
+                  loading="lazy"
+                >
+              {% else %}
+                {{ 'product-2' | placeholder_svg_tag: 'frequently-card__placeholder' }}
+              {% endif %}
+            </a>
+          </div>
+
+          <div class="frequently-card__info">
+            {% if recommended_product.vendor != blank %}
+              <div class="frequently-card__vendor">{{ recommended_product.vendor }}</div>
+            {% endif %}
+            <a href="{{ recommended_product.url }}" class="frequently-card__title">{{ recommended_product.title }}</a>
+
+            <div class="frequently-card__price-row">
+              <span class="frequently-card__selling-price selling-price">
+                ₹ {{ rec_variant.price | divided_by: 100 }}
+              </span>
+
+              {% assign rec_has_compare = false %}
+              {% if rec_variant.compare_at_price > rec_variant.price %}
+                {% assign rec_has_compare = true %}
+              {% endif %}
+
+              <span
+                class="frequently-card__compare-price compare-price"
+                {% unless rec_has_compare and rec_available %}
+                  style="display: none;"
+                {% endunless %}
+              >
+                MRP: ₹ {{ rec_variant.compare_at_price | divided_by: 100 }}
+              </span>
+
+              {% assign discount = rec_variant.compare_at_price | minus: rec_variant.price %}
+              {% assign discount_percentage = 0 %}
+              {% if rec_has_compare and rec_variant.compare_at_price > 0 %}
+                {% assign discount_percentage = discount
+                  | times: 100.0
+                  | divided_by: rec_variant.compare_at_price
+                  | round
+                %}
+              {% endif %}
+
+              <span
+                class="frequently-card__discount discount-badge"
+                {% unless rec_has_compare and rec_available %}
+                  style="display: none;"
+                {% endunless %}
+              >
+                {{ discount_percentage }}% OFF
+              </span>
+
+              <span
+                class="sold-out-badge"
+                {% if rec_available %}
+                  style="display: none;"
+                {% endif %}
+              >
+                Sold Out
+              </span>
+            </div>
+
+            {% if rec_size_option != blank %}
+              <div class="frequently-card__size-wrapper">
+                <select
+                  class="frequently-card__size-select"
+                  aria-label="Select size for {{ recommended_product.title | escape }}"
+                >
+                  {% for value in rec_size_option.values %}
+                    {% assign rec_val_clean = value | strip %}
+                    {% assign rec_active_clean = rec_active_size | strip %}
+                    {% assign size_variant = blank %}
+
+                    {% for v in recommended_product.variants %}
+                      {% assign matches_size = false %}
+                      {% case rec_size_option.position %}
+                        {% when 1 -%}
+                          {%- if v.option1 == rec_val_clean %}{% assign matches_size = true %}{% endif %}
+                        {% when 2 -%}
+                          {%- if v.option2 == rec_val_clean %}{% assign matches_size = true %}{% endif %}
+                        {% when 3 -%}
+                          {%- if v.option3 == rec_val_clean %}{% assign matches_size = true %}{% endif %}
+                      {% endcase %}
+
+                      {% if matches_size %}
+                        {% assign matches_other_options = true %}
+                        {% if rec_size_option.position != 1
+                          and rec_variant.option1 != blank
+                          and v.option1 != rec_variant.option1
+                        %}
+                          {% assign matches_other_options = false %}
+                        {% endif %}
+                        {% if rec_size_option.position != 2
+                          and rec_variant.option2 != blank
+                          and v.option2 != rec_variant.option2
+                        %}
+                          {% assign matches_other_options = false %}
+                        {% endif %}
+                        {% if rec_size_option.position != 3
+                          and rec_variant.option3 != blank
+                          and v.option3 != rec_variant.option3
+                        %}
+                          {% assign matches_other_options = false %}
+                        {% endif %}
+
+                        {% if matches_other_options %}
+                          {% assign size_variant = v %}
+                          {% if v.available %}{% break %}{% endif %}
+                        {% elsif size_variant == blank or size_variant.available == false and v.available %}
+                          {% assign size_variant = v %}
+                        {% endif %}
+                      {% endif %}
+                    {% endfor %}
+
+                    {% assign is_selected = false %}
+                    {% if rec_active_clean != blank and rec_val_clean == rec_active_clean %}
+                      {% assign is_selected = true %}
+                    {% elsif rec_active_clean == blank and forloop.first %}
+                      {% assign is_selected = true %}
+                    {% endif %}
+
+                    {% assign rec_variant_for_data = size_variant | default: rec_variant %}
+
+                    <option
+                      value="{{ rec_variant_for_data.id }}"
+                      data-variant-id="{{ rec_variant_for_data.id }}"
+                      data-price="{{ rec_variant_for_data.price | default: recommended_product.price }}"
+                      data-compare-price="{{ rec_variant_for_data.compare_at_price | default: rec_variant_for_data.price | default: recommended_product.price }}"
+                      data-available="{% if rec_variant_for_data.available %}true{% else %}false{% endif %}"
+                      {% if rec_variant_for_data.featured_image != blank %}
+                        data-image="{{ rec_variant_for_data.featured_image | image_url: width: 350 }}"
+                      {% endif %}
+                      {% if is_selected %}
+                        selected
+                      {% endif %}
+                    >
+                      Size : {{ rec_val_clean -}}
+                      {%- unless rec_variant_for_data.available %} (Sold Out){% endunless %}
+                    </option>
+                  {% endfor %}
+                </select>
+                <span class="frequently-card__select-chevron" aria-hidden="true">
+                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                    <path d="M1 1L5 5L9 1" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        {% comment %} --- SUMMARY CARD --- {% endcomment %}
+        {% assign initial_total = 0 %}
+        {% assign initial_pay = 0 %}
+        {% assign initial_count = 0 %}
+
+        {% if current_available %}
+          {% assign current_compare = current_variant.compare_at_price | default: current_variant.price %}
+          {% assign initial_total = initial_total | plus: current_compare %}
+          {% assign initial_pay = initial_pay | plus: current_variant.price %}
+          {% assign initial_count = initial_count | plus: 1 %}
+        {% endif %}
+
+        {% if rec_available %}
+          {% assign rec_compare = rec_variant.compare_at_price | default: rec_variant.price %}
+          {% assign initial_total = initial_total | plus: rec_compare %}
+          {% assign initial_pay = initial_pay | plus: rec_variant.price %}
+          {% assign initial_count = initial_count | plus: 1 %}
+        {% endif %}
+
+        {% assign initial_discount = initial_total | minus: initial_pay %}
+
+        <div class="frequently-summary-card frequently-total">
+          <div class="frequently-summary-row">
+            <span class="frequently-summary-label">
+              Total MRP <span id="total-mrp-count" class="frequently-summary-count">({{ initial_count }}items)</span>
+            </span>
+            <span id="total-price" class="frequently-summary-val">₹ {{ initial_total | divided_by: 100 }}</span>
+          </div>
+
+          <div class="frequently-summary-row">
+            <span class="frequently-summary-label">Special Discounts</span>
+            <span id="discounted-price" class="frequently-summary-val frequently-discount-val"
+              >- ₹ {{ initial_discount | divided_by: 100 -}}
+            </span>
+          </div>
+
+          <div class="frequently-summary-row frequently-summary-final">
+            <span class="frequently-summary-label-bold">You Pay Only</span>
+            <strong id="pay-price" class="frequently-summary-val-bold">₹ {{ initial_pay | divided_by: 100 }}</strong>
+          </div>
+
+          <button
+            type="button"
+            class="frequently-buy-btn buy-bundle-btn"
+            id="buy-bundle-btn"
+            {% if initial_count == 0 %}
+              disabled
+            {% endif %}
+          >
+            BUY THIS BUNDLE NOW
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+<script src="{{ 'frequently-bought.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Frequently Bought",
+  "settings": [
+    {
+      "type": "text",
+      "id": "Frequently_Bought_Together",
+      "label": "Frequently Bought Together Heading",
+      "default": "Frequently Bought Together"
+    },
+    {
+      "type": "text",
+      "id": "Frequently_Desc",
+      "label": "Frequently Bought Together Description",
+      "default": "Complete your look with these popular picks"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Frequently Bought"
+    }
+  ]
+}
+{% endschema %}

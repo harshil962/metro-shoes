@@ -1,0 +1,98 @@
+{{ 'practice-product-card.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'practice-product-card.js' | asset_url }}" defer="defer"></script>
+
+{% if product != blank %}
+  <section class="practice-product-wrapper">
+    <div class="product-card">
+      <div class="product-card__badge-row">
+        {% if product.available %}
+          <span class="product-badge product-badge--stock in-stock">In Stock</span>
+        {% else %}
+          <span class="product-badge product-badge--sold-out sold-out">Sold Out</span>
+        {% endif %}
+
+        {% if product.compare_at_price > product.price %}
+          {% assign original_price = product.compare_at_price %}
+          {% assign sale_price = product.price %}
+          {% assign discount_price = original_price | minus: sale_price %}
+          {% assign discount_percentage = discount_price | times: 100 | divided_by: original_price %}
+
+          <span class="product-badge product-badge--discount">{{ discount_percentage }}% OFF</span>
+        {% endif %}
+      </div>
+
+      <div class="product-card__image-wrap">
+        {{ product.featured_image | image_url: width: 400, height: 400 | image_tag: class: 'product-card__image', loading: 'lazy', alt: product.title }}
+      </div>
+
+      <div class="product-card__info">
+        {% if product.vendor != blank %}
+          <div class="product-card__vendor">{{ product.vendor }}</div>
+        {% endif %}
+
+        <h3 class="product-card__title">{{ product.title }}</h3>
+
+        <div class="product-price">
+          <span class="variant-price">
+            {{ product.selected_or_first_available_variant.price | money }}
+          </span>
+          {% if product.compare_at_price > product.price %}
+            <span class="compare-price">
+              {{ product.compare_at_price | money }}
+            </span>
+          {% endif %}
+        </div>
+
+        <div>
+          {% if product.available %}
+            <form method="post" action="{{ routes.cart_add_url }}" class="product-card__form">
+              <div class="product-card__select-wrap">
+                <select name="id" class="variant-select" aria-label="Select variant">
+                  {% for variant in product.variants %}
+                    <option
+                      data-price="{{ variant.price }}"
+                      value="{{ variant.id }}"
+                      {% unless variant.available %}
+                        disabled
+                      {% endunless %}
+                      {% if variant.id == product.selected_or_first_available_variant.id %}
+                        selected
+                      {% endif %}
+                    >
+                      {{ variant.title }} - {{ variant.price | money }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="product-card__action-row">
+                <input
+                  type="number"
+                  name="quantity"
+                  value="1"
+                  min="1"
+                  class="product-card__quantity"
+                  aria-label="Quantity"
+                >
+
+                <button type="submit" class="product-card__btn product-card__btn--submit">
+                  Add to cart
+                </button>
+              </div>
+            </form>
+          {% else %}
+            <button type="button" class="product-card__btn product-card__btn--disabled" disabled>
+              Sold Out
+            </button>
+          {% endif %}
+        </div>
+
+        {% if product.compare_at_price > product.price %}
+          <div class="product-card__sale-tag">
+            <span>SALE</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}

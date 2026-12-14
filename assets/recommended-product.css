@@ -1,0 +1,402 @@
+/* Frequently Bought Together Section Styles */
+
+.frequently-bought-section {
+  padding-top: 30px;
+  padding-bottom: 40px;
+}
+
+.Frequently_Bought_Together_container {
+  max-width: 1300px;
+  margin: 0 auto;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  color: #1e1e1e;
+}
+
+.frequently-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.frequently-title {
+  font-size: 22px;
+  font-weight: 500;
+  color: #1e1e1e;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+}
+
+.frequently-subtitle {
+  font-size: 13px;
+  color: #767676;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Bundle Row */
+.frequently-bundle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Product Cards */
+.frequently-card {
+  display: flex;
+  align-items: stretch;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  width: 360px;
+  max-width: 380px;
+  height: 155px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.frequently-card:hover {
+  border-color: #d0d0d0;
+}
+
+/* Card Media (Left Column) */
+.frequently-card__media {
+  position: relative;
+  width: 140px;
+  min-width: 140px;
+  background: #f7f5f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.frequently-card__checkbox {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: #000000;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.frequently-card__image-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.frequently-card__image-link img {
+  max-width: 100%;
+  max-height: 120px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.frequently-card__placeholder {
+  width: 100px;
+  height: 100px;
+  fill: #d5d5d5;
+}
+
+/* Card Info (Right Column) */
+.frequently-card__info {
+  flex: 1;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.frequently-card__vendor {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e1e1e;
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+
+.frequently-card__title {
+  font-size: 12px;
+  color: #767676;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.frequently-card__title:hover {
+  color: #1e1e1e;
+  text-decoration: underline;
+}
+
+/* Price Row */
+.frequently-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.frequently-card__selling-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e1e1e;
+  line-height: 1;
+}
+
+.frequently-card__compare-price {
+  font-size: 11px;
+  color: #888888;
+  text-decoration: line-through;
+  line-height: 1;
+}
+
+.frequently-card__discount {
+  font-size: 11px;
+  font-weight: 700;
+  color: #138808;
+  line-height: 1;
+}
+
+.sold-out-badge {
+  display: inline-block;
+  background: #767676;
+  color: #ffffff;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+/* Size Dropdown Selector */
+.frequently-card__size-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.frequently-card__size-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #d5d5d5;
+  border-radius: 4px;
+  padding: 4px 28px 4px 10px;
+  height: 28px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: #333333;
+  cursor: pointer;
+  outline: none;
+  line-height: 1;
+  transition: border-color 0.2s ease;
+}
+
+.frequently-card__size-select:hover,
+.frequently-card__size-select:focus {
+  border-color: #000000;
+}
+
+.frequently-card__select-chevron {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Plus Divider */
+.frequently-plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  border: 1px solid #e0e0e0;
+  background: #ffffff;
+  color: #666666;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Bundle Summary Card */
+.frequently-summary-card {
+  width: 300px;
+  min-width: 280px;
+  max-width: 320px;
+  height: 155px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.frequently-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.frequently-summary-label {
+  color: #222222;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.frequently-summary-count {
+  color: #888888;
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 2px;
+}
+
+.frequently-summary-val {
+  font-size: 13px;
+  font-weight: 500;
+  color: #222222;
+}
+
+.frequently-discount-val {
+  color: #222222;
+}
+
+.frequently-summary-final {
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.frequently-summary-label-bold {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e1e1e;
+}
+
+.frequently-summary-val-bold {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e1e1e;
+}
+
+/* Buy Bundle Button */
+.frequently-buy-btn {
+  width: 100%;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  line-height: 1;
+}
+
+.frequently-buy-btn:hover:not(:disabled) {
+  background: #222222;
+}
+
+.frequently-buy-btn:disabled {
+  background: #999999;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1180px) {
+  .frequently-bundle-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .frequently-card {
+    flex: 1 1 320px;
+    max-width: 360px;
+  }
+
+  .frequently-summary-card {
+    width: 100%;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .frequently-header {
+    margin-bottom: 18px;
+  }
+
+  .frequently-title {
+    font-size: 18px;
+  }
+
+  .frequently-subtitle {
+    font-size: 12px;
+  }
+
+  .frequently-bundle-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .frequently-card {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .frequently-plus {
+    margin: 2px 0;
+  }
+
+  .frequently-summary-card {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 6px;
+  }
+}

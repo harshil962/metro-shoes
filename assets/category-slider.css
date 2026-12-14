@@ -1,0 +1,178 @@
+.category-section {
+  --cat-circle: 120px;
+  position: relative;
+  padding-top: 30px;
+  background: #fff;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scrollable track: 9 items visible on desktop (1400 / 9) */
+.category-slider-track {
+  display: flex;
+  width: 100%;
+  gap: clamp(8px, 1.4vw, 20px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.category-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.category-card {
+  box-sizing: border-box;
+  display: flex;
+  width: 136px;
+  height: calc(var(--cat-circle) + 30px);
+  flex: 0 0 136px;
+  min-width: 136px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  text-align: center;
+  text-decoration: none;
+  color: #1e1e1e;
+  scroll-snap-align: start;
+}
+
+/* Pink circle with product overlapping it */
+.category-card__media {
+  position: relative;
+  display: block;
+  width: var(--cat-circle);
+  height: var(--cat-circle);
+  flex: 0 0 var(--cat-circle);
+}
+
+.category-card__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cat-circle-color, #fbe9e9);
+}
+
+.category-card__media img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  transform: translate(-50%, -50%) scale(1.1);
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-card__media img {
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.category-card__title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #1e1e1e;
+}
+
+/* Arrow (Figma: small white circle on the right edge) */
+.category-arrow {
+  position: absolute;
+  top: calc(clamp(12px, 1.2vw, 20px) + var(--cat-circle) / 2);
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #e3e3e3;
+  border-radius: 50%;
+  background: #fff;
+  color: #1e1e1e;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.category-arrow[hidden] {
+  display: none;
+}
+
+.category-arrow:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.category-arrow--prev { left: 6px; }
+.category-arrow--next { right: 6px; }
+
+.category-arrow:focus-visible,
+.category-card:focus-visible {
+  outline: 2px solid #13254c;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .category-section {
+    --cat-circle: clamp(84px, 11vw, 112px);
+  }
+
+  .category-card {
+    flex-basis: calc(100% / 6);
+    min-width: 0;
+    width: auto;
+  }
+
+  .category-card__title {
+    font-size: 14px;
+  }
+}
+
+/* Mobile: swipe, ~3.5 items visible, no arrows */
+@media (max-width: 749px) {
+  .category-section {
+    --cat-circle: clamp(64px, 20vw, 84px);
+    padding: 20px 8px 0;
+  }
+
+  .category-slider-track {
+    gap: 0;
+  }
+
+  .category-card {
+    flex-basis: calc(100% / 3.5);
+    height: auto;
+  }
+
+  .category-card__title {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .category-arrow {
+    display: none;
+  }
+}

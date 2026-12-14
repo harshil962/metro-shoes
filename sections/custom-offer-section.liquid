@@ -1,0 +1,131 @@
+{{ 'custom-offer-section.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-offer-section.js' | asset_url }}" defer></script>
+
+<section class="custom-offer-container custom-container" data-offer-slider>
+
+  <div class="offer-slider">
+
+    {% for block in section.blocks %}
+
+      <div
+        class="offer-slide"
+        data-offer-slide
+        {{ block.shopify_attributes }}
+        {% unless forloop.first %}hidden{% endunless %}
+      >
+
+        <div
+          class="offer-content"
+          style="
+            --offer-background-color: {{ block.settings.background_color }};
+            --offer-image-alignment: {{ block.settings.image_alignment }};
+          "
+        >
+
+          <div class="offer-image">
+            {% if block.settings.offer_image != blank %}
+              {{
+                block.settings.offer_image
+                | image_url: width: 1400
+                | image_tag:
+                  loading: 'lazy',
+                  alt: block.settings.offer_image.alt
+              }}
+            {% endif %}
+          </div>
+
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+  {% if section.blocks.size > 1 %}
+
+    <div class="offer-slider-controls">
+
+      <button type="button" class="offer-prev" aria-label="Previous slide">
+        &#8592;
+      </button>
+
+      <div class="offer-pagination">
+        {% for block in section.blocks %}
+          <button
+            type="button"
+            data-offer-dot="{{ forloop.index0 }}"
+            class="{% if forloop.first %}active{% endif %}"
+            aria-label="Go to slide {{ forloop.index }}"
+          ></button>
+        {% endfor %}
+      </div>
+
+      <button type="button" class="offer-next" aria-label="Next slide">
+        &#8594;
+      </button>
+
+    </div>
+
+  {% endif %}
+
+</section>
+
+{% schema %}
+{
+  "name": "Offer Slider",
+  "blocks": [
+    {
+      "type": "offer_slide",
+      "name": "Offer Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "offer_image",
+          "label": "Offer image"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background color",
+          "default": "#FDEFED"
+        },
+        {
+          "type": "select",
+          "id": "image_alignment",
+          "label": "Image alignment",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "flex-end",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Offer Slider",
+      "blocks": [
+        {
+          "type": "offer_slide"
+        },
+        {
+          "type": "offer_slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

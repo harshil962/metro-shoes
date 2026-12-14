@@ -1,0 +1,260 @@
+{% comment %}
+  Custom Header Search Popup (Dynamic & Configurable)
+{% endcomment %}
+
+{%- assign trending_heading = section.settings.trending_search_heading | default: 'Trending Search' -%}
+{%- assign trending_raw = section.settings.trending_search_terms | default: 'Sneakers, Formal Shoes, Shoes, Lace Up, Bags, Clogs, Slippers, Jutis, Casual Shoes, Ethnic, Sandals' -%}
+{%- assign trending_chips = trending_raw | newline_to_br | replace: '<br />', ',' | split: ',' -%}
+
+{%- assign new_heading = section.settings.new_launched_heading | default: 'New Launched' -%}
+{%- assign new_raw = section.settings.new_launched_terms | default: 'New Launched, Boots, Sports shoes, Women Shoes' -%}
+{%- assign new_chips = new_raw | newline_to_br | replace: '<br />', ',' | split: ',' -%}
+
+{%- assign browse_prod_heading = section.settings.browse_product_heading | default: 'Browse by Product' -%}
+{%- assign browse_cat_heading = section.settings.browse_category_heading | default: 'Browse by Category' -%}
+
+<div
+  class="custom-header-search-popup"
+  data-header-search-popup
+  data-currency-symbol="{{ cart.currency.symbol | default: '₹' }}"
+  aria-hidden="true"
+>
+  <div class="search-popup__inner">
+    <!-- Left Column: Trending Search & New Launched -->
+    <div class="search-popup__left">
+      <div class="search-popup__group">
+        <h3 class="search-popup__heading">{{ trending_heading | escape }}</h3>
+        <div class="search-popup__chips">
+          {%- for chip in trending_chips -%}
+            {%- assign chip_text = chip | strip -%}
+            {%- if chip_text != blank -%}
+              <button type="button" class="search-popup__chip" data-search-chip="{{ chip_text | escape }}">
+                {{ chip_text | escape }}
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="search-popup__group search-popup__group--new">
+        <h3 class="search-popup__heading">{{ new_heading | escape }}</h3>
+        <div class="search-popup__chips">
+          {%- for chip in new_chips -%}
+            {%- assign chip_text = chip | strip -%}
+            {%- if chip_text != blank -%}
+              <button type="button" class="search-popup__chip" data-search-chip="{{ chip_text | escape }}">
+                {{ chip_text | escape }}
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Browse View OR Live Search Results View -->
+    <div class="search-popup__right">
+      <div class="search-popup__browse-view" data-search-browse-view>
+        <!-- Browse by Product -->
+        <div class="search-popup__section">
+          <h3 class="search-popup__heading">{{ browse_prod_heading | escape }}</h3>
+          <div class="search-popup__products-grid">
+            {%- comment -%}
+              Determine dynamic products to display:
+              1. search_product blocks
+              2. browse_products (product_list setting)
+              3. browse_collection (collection setting)
+              4. Fallback to store products
+            {%- endcomment -%}
+            {%- assign product_blocks = section.blocks | where: 'type', 'search_product' -%}
+
+            {%- if product_blocks.size > 0 -%}
+              {%- for block in product_blocks limit: 3 -%}
+                {%- if block.settings.product != blank -%}
+                  {%- render 'custom-header-search-product-card', product: block.settings.product, index: forloop.index -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- elsif section.settings.browse_products != blank and section.settings.browse_products.count > 0 -%}
+              {%- for prod in section.settings.browse_products limit: 3 -%}
+                {%- render 'custom-header-search-product-card', product: prod, index: forloop.index -%}
+              {%- endfor -%}
+            {%- elsif section.settings.browse_collection != blank and section.settings.browse_collection.products.size > 0 -%}
+              {%- for prod in section.settings.browse_collection.products limit: 3 -%}
+                {%- render 'custom-header-search-product-card', product: prod, index: forloop.index -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- comment -%} Defaults matching Figma {%- endcomment -%}
+              {%- assign default_p1 = all_products['metro-men-s-shoes'] -%}
+              {%- assign default_p2 = all_products['metro-men-s-shoes-3'] -%}
+              {%- assign default_p3 = all_products['metro-men-s-shoes-2'] -%}
+
+              {%- if default_p1 != blank -%}
+                {%- render 'custom-header-search-product-card', product: default_p1, index: 1 -%}
+              {%- else -%}
+                <!-- Default 1 Fallback -->
+                <a href="/products/metro-men-s-shoes" class="search-popup__product-card">
+                  <div class="search-popup__product-media search-popup__product-media--tan">
+                    <img src="{{ 'img.png' | file_img_url: '240x' }}" alt="Men Tan Casual Boots" loading="lazy" width="100" height="100">
+                  </div>
+                  <div class="search-popup__product-info">
+                    <span class="search-popup__product-title">Men Tan Casual Boots</span>
+                    <div class="search-popup__price-row">
+                      <span class="search-popup__price">₹ 1494</span>
+                      <span class="search-popup__compare-price">MRP: ₹ 2490</span>
+                    </div>
+                    <span class="search-popup__discount">45% OFF</span>
+                  </div>
+                </a>
+              {%- endif -%}
+
+              {%- if default_p2 != blank -%}
+                {%- render 'custom-header-search-product-card', product: default_p2, index: 2 -%}
+              {%- else -%}
+                <!-- Default 2 Fallback -->
+                <a href="/products/metro-men-s-shoes-3" class="search-popup__product-card">
+                  <div class="search-popup__product-media search-popup__product-media--white">
+                    <img src="{{ 'img_3.png' | file_img_url: '240x' }}" alt="Men White-multi Sports Sneakers..." loading="lazy" width="100" height="100">
+                  </div>
+                  <div class="search-popup__product-info">
+                    <span class="search-popup__product-title">Men White-multi Sports Sneakers...</span>
+                    <div class="search-popup__price-row">
+                      <span class="search-popup__price">₹ 4899</span>
+                      <span class="search-popup__compare-price">MRP: ₹ 6999</span>
+                    </div>
+                    <span class="search-popup__discount">30% OFF</span>
+                  </div>
+                </a>
+              {%- endif -%}
+
+              {%- if default_p3 != blank -%}
+                {%- render 'custom-header-search-product-card', product: default_p3, index: 3 -%}
+              {%- else -%}
+                <!-- Default 3 Fallback -->
+                <a href="/products/metro-men-s-shoes-2" class="search-popup__product-card">
+                  <div class="search-popup__product-media search-popup__product-media--sand">
+                    <img src="{{ 'img_2.png' | file_img_url: '240x' }}" alt="Men Black Casual Slippers" loading="lazy" width="100" height="100">
+                  </div>
+                  <div class="search-popup__product-info">
+                    <span class="search-popup__product-title">Men Black Casual Slippers</span>
+                    <div class="search-popup__price-row">
+                      <span class="search-popup__price">₹ 1369</span>
+                    </div>
+                  </div>
+                </a>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Slider Bar Indicator Divider -->
+        <div class="search-popup__divider" aria-hidden="true">
+          <span class="search-popup__divider-bar"></span>
+        </div>
+
+        <!-- Browse by Category -->
+        <div class="search-popup__section search-popup__section--category">
+          <h3 class="search-popup__heading">{{ browse_cat_heading | escape }}</h3>
+          <div class="search-popup__categories-grid">
+            {%- assign category_blocks = section.blocks | where: 'type', 'search_category' -%}
+
+            {%- if category_blocks.size > 0 -%}
+              {%- for block in category_blocks limit: 3 -%}
+                {%- assign cat_title = block.settings.title | default: block.settings.collection.title | escape -%}
+                {%- assign cat_url = block.settings.url | default: block.settings.collection.url | default: '#' -%}
+                {%- assign cat_img = block.settings.image | default: block.settings.collection.featured_image -%}
+                <a href="{{ cat_url }}" class="search-popup__category-card" {{ block.shopify_attributes }}>
+                  <div class="search-popup__category-media">
+                    {%- if cat_img != blank -%}
+                      {{ cat_img | image_url: width: 160 | image_tag: alt: cat_title, loading: 'lazy', width: 64, height: 46 }}
+                    {%- endif -%}
+                  </div>
+                  <span class="search-popup__category-name">{{ cat_title }}</span>
+                </a>
+              {%- endfor -%}
+            {%- elsif section.settings.browse_categories != blank and section.settings.browse_categories.count > 0 -%}
+              {%- for col in section.settings.browse_categories limit: 3 -%}
+                <a href="{{ col.url }}" class="search-popup__category-card">
+                  <div class="search-popup__category-media">
+                    {%- if col.featured_image != blank -%}
+                      {{ col.featured_image | image_url: width: 160 | image_tag: alt: col.title, loading: 'lazy', width: 64, height: 46 }}
+                    {%- endif -%}
+                  </div>
+                  <span class="search-popup__category-name">{{ col.title | escape }}</span>
+                </a>
+              {%- endfor -%}
+            {%- else -%}
+              {%- comment -%} Category 1 {%- endcomment -%}
+              {%- assign c1_title = section.settings.cat_1_title | default: 'Shoes' -%}
+              {%- assign c1_url = section.settings.cat_1_url | default: '/search?q=Shoes' -%}
+              <a href="{{ c1_url }}" class="search-popup__category-card">
+                <div class="search-popup__category-media">
+                  {%- if section.settings.cat_1_image != blank -%}
+                    {{ section.settings.cat_1_image | image_url: width: 160 | image_tag: alt: c1_title, loading: 'lazy', width: 64, height: 46 }}
+                  {%- else -%}
+                    <img src="{{ '1_234567892.png' | file_img_url: '160x' }}" alt="{{ c1_title | escape }}" loading="lazy" width="64" height="46">
+                  {%- endif -%}
+                </div>
+                <span class="search-popup__category-name">{{ c1_title | escape }}</span>
+              </a>
+
+              {%- comment -%} Category 2 {%- endcomment -%}
+              {%- assign c2_title = section.settings.cat_2_title | default: 'Brogue' -%}
+              {%- assign c2_url = section.settings.cat_2_url | default: '/search?q=Brogue' -%}
+              <a href="{{ c2_url }}" class="search-popup__category-card">
+                <div class="search-popup__category-media">
+                  {%- if section.settings.cat_2_image != blank -%}
+                    {{ section.settings.cat_2_image | image_url: width: 160 | image_tag: alt: c2_title, loading: 'lazy', width: 64, height: 46 }}
+                  {%- else -%}
+                    <img src="{{ 'image_186.png' | file_img_url: '160x' }}" alt="{{ c2_title | escape }}" loading="lazy" width="64" height="46">
+                  {%- endif -%}
+                </div>
+                <span class="search-popup__category-name">{{ c2_title | escape }}</span>
+              </a>
+
+              {%- comment -%} Category 3 {%- endcomment -%}
+              {%- assign c3_title = section.settings.cat_3_title | default: 'Monk' -%}
+              {%- assign c3_url = section.settings.cat_3_url | default: '/search?q=Monk' -%}
+              <a href="{{ c3_url }}" class="search-popup__category-card">
+                <div class="search-popup__category-media">
+                  {%- if section.settings.cat_3_image != blank -%}
+                    {{ section.settings.cat_3_image | image_url: width: 160 | image_tag: alt: c3_title, loading: 'lazy', width: 64, height: 46 }}
+                  {%- else -%}
+                    <img src="{{ 'image_185.png' | file_img_url: '160x' }}" alt="{{ c3_title | escape }}" loading="lazy" width="64" height="46">
+                  {%- endif -%}
+                </div>
+                <span class="search-popup__category-name">{{ c3_title | escape }}</span>
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Bottom Accent Indicator -->
+        <div class="search-popup__bottom-bar" aria-hidden="true"></div>
+      </div>
+
+      <!-- Live Search Results View (dynamically filled when typing) -->
+      <div class="search-popup__results-view" data-search-results-view style="display: none;">
+        <div class="search-popup__results-header">
+          <h3 class="search-popup__heading" data-search-results-heading>Search Results</h3>
+          <div class="search-popup__spinner" data-search-spinner style="display: none;">
+            <svg class="search-popup__spinner-icon" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="#ddd" stroke-width="3"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10" stroke="#b0282f" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="search-popup__results-grid" data-search-results-grid></div>
+
+        <div class="search-popup__empty-state" data-search-empty style="display: none;">
+          <p>No products found matching &ldquo;<span data-search-empty-query></span>&rdquo;</p>
+        </div>
+
+        <div class="search-popup__footer">
+          <a href="#" class="search-popup__view-all" data-search-view-all>
+            View all results for &ldquo;<span data-search-query-text></span>&rdquo; &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

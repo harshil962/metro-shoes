@@ -1,0 +1,115 @@
+<script src="{{ 'garment-measurement.js' | asset_url }}" defer></script>
+{{ 'garment-measurement.css' | asset_url | stylesheet_tag }}
+
+{% assign cm_measurements = product.metafields.custom.garment_measurements.value %}
+{% assign inch_measurements = product.metafields.custom.garment_measurements_inches.value %}
+
+{% if cm_measurements != blank or inch_measurements != blank %}
+  <section class="garment-measurement page-width">
+    <h2 class="garment-measurement__heading">
+      {{ section.settings.heading | escape }}
+    </h2>
+
+    {% if cm_measurements != blank and inch_measurements != blank %}
+      <div class="measurement-unit-switch" role="group" aria-label="Measurement unit">
+        <button
+          type="button"
+          data-unit-button="cm"
+          aria-pressed="true"
+        >
+          CM
+        </button>
+
+        <button
+          type="button"
+          data-unit-button="inches"
+          aria-pressed="false"
+        >
+          INCHES
+        </button>
+      </div>
+    {% endif %}
+
+    {% if cm_measurements != blank %}
+      <div data-unit-panel="cm" class="garment-measurement__table-wrap">
+        <table class="garment-measurement__table">
+          <tbody>
+            {% for measurement in cm_measurements %}
+              {% assign parts = measurement | split: ':' %}
+              {% assign label = parts[0] | strip %}
+              {% assign values = parts[1] | split: ',' %}
+
+              <tr>
+                <th scope="row">{{ label | escape }}</th>
+
+                {% for value in values %}
+                  <td
+                    {% if forloop.first %}
+                      class="is-selected"
+                    {% endif %}
+                  >
+                    {{ value | strip | escape }}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    {% if inch_measurements != blank %}
+      <div
+        data-unit-panel="inches"
+        class="garment-measurement__table-wrap"
+        {% if cm_measurements != blank %}
+          hidden
+        {% endif %}
+      >
+        <table class="garment-measurement__table">
+          <tbody>
+            {% for measurement in inch_measurements %}
+              {% assign parts = measurement | split: ':' %}
+              {% assign label = parts[0] | strip %}
+              {% assign values = parts[1] | split: ',' %}
+
+              <tr>
+                <th scope="row">{{ label | escape }}</th>
+
+                {% for value in values %}
+                  <td
+                    {% if forloop.first %}
+                      class="is-selected"
+                    {% endif %}
+                  >
+                    {{ value | strip | escape }}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+    
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Garment measurements",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Garment Measurements"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Garment measurements"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,463 @@
+{%- assign active_tab = 'men' -%}
+{%- for block in section.blocks -%}
+  {%- if block.settings.collection != blank -%}
+    {%- assign active_tab = block.settings.audience -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<section
+  id="ShoeTypes-{{ section.id }}"
+  class="shoe-types"
+  data-shoe-types
+  style="
+    --shoe-types-background: {{ section.settings.background_color }};
+    --shoe-types-tab-background: {{ section.settings.tab_background_color }};
+    --shoe-types-accent: {{ section.settings.accent_color }};
+    --shoe-types-columns: {{ section.settings.columns }};
+    --shoe-types-padding-top: {{ section.settings.padding_top }}px;
+    --shoe-types-padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="shoe-types__inner custom-container">
+    {% if section.settings.heading != blank %}
+      <h2 class="shoe-types__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+
+    <div class="shoe-types__tabs" role="tablist" aria-label="{{ section.settings.heading | default: 'Explore shoe types' | escape }}">
+      {% assign tab_keys = 'men,women,kids' | split: ',' %}
+      {% for tab_key in tab_keys %}
+        {% assign tab_label_key = tab_key | append: '_tab_label' %}
+        <button
+          id="ShoeTypeTab-{{ section.id }}-{{ tab_key }}"
+          class="shoe-types__tab{% if active_tab == tab_key %} is-active{% endif %}"
+          type="button"
+          role="tab"
+          aria-selected="{% if active_tab == tab_key %}true{% else %}false{% endif %}"
+          aria-controls="ShoeTypePanel-{{ section.id }}-{{ tab_key }}"
+          tabindex="{% if active_tab == tab_key %}0{% else %}-1{% endif %}"
+          data-shoe-type-tab="{{ tab_key }}"
+        >
+          {{ section.settings[tab_label_key] | escape }}
+        </button>
+      {% endfor %}
+    </div>
+
+    {% for tab_key in tab_keys %}
+      <div
+        id="ShoeTypePanel-{{ section.id }}-{{ tab_key }}"
+        class="shoe-types__panel"
+        role="tabpanel"
+        aria-labelledby="ShoeTypeTab-{{ section.id }}-{{ tab_key }}"
+        data-shoe-type-panel="{{ tab_key }}"
+        {% unless active_tab == tab_key %}hidden{% endunless %}
+      >
+        <div class="shoe-types__grid">
+          {% for block in section.blocks %}
+            {% if block.settings.audience == tab_key and block.settings.collection != blank %}
+              {% assign card_image = block.settings.image | default: block.settings.collection.featured_image | default: block.settings.collection.image %}
+              {% assign card_title = block.settings.title | default: block.settings.collection.title %}
+              <a class="shoe-type-card" href="{{ block.settings.collection.url }}" {{ block.shopify_attributes }}>
+                <span class="shoe-type-card__image-wrap">
+                  {% if card_image != blank %}
+                    {% assign shoe_card_alt = card_image.alt | default: card_title %}
+                    {{
+                      card_image
+                      | image_url: width: 900
+                      | image_tag:
+                        class: 'shoe-type-card__image',
+                        loading: 'lazy',
+                        widths: '320, 480, 640, 900',
+                        sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 90vw',
+                        alt: shoe_card_alt
+                    }}
+                  {% else %}
+                    {{ 'collection-1' | placeholder_svg_tag: 'shoe-type-card__image shoe-type-card__placeholder' }}
+                  {% endif %}
+                </span>
+                <span class="shoe-type-card__info">
+                  <span>
+                    <span class="shoe-type-card__title">{{ card_title | escape }}</span>
+                    <span class="shoe-type-card__caption">{{ section.settings.card_caption | escape }}</span>
+                  </span>
+                  <span class="shoe-type-card__arrow" aria-hidden="true">
+                    <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0.75 4.5421H14.3722M10.5577 8.3342L14.3722 4.5421L10.5577 0.75" stroke-width="1.5" stroke-linecap="round" stroke="#888888"/>
+                    </svg>
+                  </span>
+                </span>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  #ShoeTypes-{{ section.id }} {
+    padding: var(--shoe-types-padding-top) 0 var(--shoe-types-padding-bottom);
+    background: var(--shoe-types-background);
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__inner {
+    box-sizing: border-box;
+    max-width: 1600px;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__heading {
+    margin: 0 0 20px;
+    font-family: Roboto;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__tabs {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 18px;
+    padding: 10px;
+    gap: 4px;
+    border-radius: 10px;
+    background: var(--shoe-types-tab-background);
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__tab {
+    min-width: 128px;
+    padding: 10px 40px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: #171717;
+    font-family: Roboto;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__tab[data-shoe-type-tab='women'] {
+    font-family: Roboto;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__tab[data-shoe-type-tab='kids'] {
+    font-family: Roboto;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__tab.is-active {
+    border-color: var(--shoe-types-accent);
+    background: #fff;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__tab:focus-visible,
+  #ShoeTypes-{{ section.id }} .shoe-type-card:focus-visible {
+    outline: 2px solid var(--shoe-types-accent);
+    outline-offset: 3px;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__panel[hidden] {
+    display: none;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-types__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--shoe-types-columns), minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e8e5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card__image-wrap {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: #f1efed;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card:hover .shoe-type-card__image {
+    transform: scale(1.03);
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card__info {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card__title,
+  #ShoeTypes-{{ section.id }} .shoe-type-card__caption {
+    display: block;
+    font-size: 11px;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card__title {
+    font-family: Roboto;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card__caption {
+    font-family: Roboto;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card__arrow {
+    display: flex;
+    flex: 0 0 16px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #ShoeTypes-{{ section.id }} .shoe-type-card__arrow svg {
+    display: block;
+    width: 16px;
+    height: 10px;
+  }
+
+  @media screen and (max-width: 749px) {
+    #ShoeTypes-{{ section.id }} .shoe-types__inner {
+      padding-right: 16px;
+      padding-left: 16px;
+    }
+
+    #ShoeTypes-{{ section.id }} .shoe-types__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    #ShoeTypes-{{ section.id }} .shoe-types__tabs {
+      width: 100%;
+      gap: 2px;
+    }
+
+    #ShoeTypes-{{ section.id }} .shoe-types__tab {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 4px;
+      font-size: 10px;
+    }
+
+    #ShoeTypes-{{ section.id }} .shoe-type-card__info {
+      padding: 7px;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const section = document.getElementById('ShoeTypes-{{ section.id }}');
+    if (!section || section.dataset.tabsInitialized === 'true') return;
+
+    section.dataset.tabsInitialized = 'true';
+    const tabs = Array.from(section.querySelectorAll('[data-shoe-type-tab]'));
+    const panels = Array.from(section.querySelectorAll('[data-shoe-type-panel]'));
+
+    const activateTab = (tab) => {
+      const selectedKey = tab.dataset.shoeTypeTab;
+      tabs.forEach((item) => {
+        const isSelected = item === tab;
+        item.classList.toggle('is-active', isSelected);
+        item.setAttribute('aria-selected', String(isSelected));
+        item.tabIndex = isSelected ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.shoeTypePanel !== selectedKey;
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = tabs.length - 1;
+        tabs[nextIndex].focus();
+        activateTab(tabs[nextIndex]);
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Explore shoe types",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore Our Shoe Type"
+    },
+    {
+      "type": "text",
+      "id": "men_tab_label",
+      "label": "Men tab label",
+      "default": "Men's Popular Styles"
+    },
+    {
+      "type": "text",
+      "id": "women_tab_label",
+      "label": "Women tab label",
+      "default": "Women Popular Style"
+    },
+    {
+      "type": "text",
+      "id": "kids_tab_label",
+      "label": "Kids tab label",
+      "default": "Kids Popular Style"
+    },
+    {
+      "type": "text",
+      "id": "card_caption",
+      "label": "Card caption",
+      "default": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#fffdfb"
+    },
+    {
+      "type": "color",
+      "id": "tab_background_color",
+      "label": "Tabs background",
+      "default": "#f8f0e7"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Active tab border",
+      "default": "#d7bda3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shoe_collection",
+      "name": "Shoe collection",
+      "settings": [
+        {
+          "type": "select",
+          "id": "audience",
+          "label": "Tab",
+          "options": [
+            { "value": "men", "label": "Men" },
+            { "value": "women", "label": "Women" },
+            { "value": "kids", "label": "Kids" }
+          ],
+          "default": "men"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override",
+          "info": "Optional. Uses the collection image if left blank."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title override",
+          "info": "Optional. Uses the collection title if left blank."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 15,
+  "presets": [
+    {
+      "name": "Explore shoe types",
+      "blocks": [
+        { "type": "shoe_collection" },
+        { "type": "shoe_collection" },
+        { "type": "shoe_collection" },
+        { "type": "shoe_collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

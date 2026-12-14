@@ -1,0 +1,125 @@
+{{ 'category-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'category-slider.js' | asset_url }}" defer></script>
+
+<section
+  class="category-section custom-container"
+  data-category-slider
+  style="--cat-circle-color: {{ section.settings.circle_color }};"
+>
+
+  <div class="category-slider-track" data-category-track>
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign cat_image = block.settings.image | default: block.settings.collection.featured_image | default: block.settings.collection.image -%}
+        {%- assign cat_title = block.settings.title | default: block.settings.collection.title | default: 'Category' -%}
+
+        <a
+          href="{{ block.settings.collection.url | default: routes.all_products_collection_url }}"
+          class="category-card"
+          {{ block.shopify_attributes }}
+        >
+          <span class="category-card__media">
+            {%- if cat_image != blank -%}
+              {{
+                cat_image
+                | image_url: width: 300
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '150, 220, 300',
+                  sizes: '(min-width: 1400px) 155px, (min-width: 750px) 11vw, 28vw',
+                  alt: cat_title
+              }}
+            {%- endif -%}
+          </span>
+          <span class="category-card__title">{{ cat_title | escape }}</span>
+        </a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for col in collections limit: 12 -%}
+        {%- assign cat_image = col.featured_image | default: col.image -%}
+        <a
+          href="{{ col.url }}"
+          class="category-card"
+        >
+          <span class="category-card__media">
+            {%- if cat_image != blank -%}
+              {{
+                cat_image
+                | image_url: width: 300
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '150, 220, 300',
+                  sizes: '(min-width: 1400px) 155px, (min-width: 750px) 11vw, 28vw',
+                  alt: col.title
+              }}
+            {%- endif -%}
+          </span>
+          <span class="category-card__title">{{ col.title | escape }}</span>
+        </a>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <button type="button" class="category-arrow category-arrow--prev" data-category-prev aria-label="Previous categories" hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button type="button" class="category-arrow category-arrow--next" data-category-next aria-label="Next categories" hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+</section>
+
+{% schema %}
+{
+  "name": "Category Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading (hidden visually, used for accessibility)",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "color",
+      "id": "circle_color",
+      "label": "Circle background color",
+      "default": "#fbe9e9"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category image",
+          "info": "Optional. Use a transparent PNG for the Figma look. Falls back to the collection image."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label override",
+          "info": "Optional. Defaults to the collection title."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 50,
+  "presets": [
+    {
+      "name": "Category Slider",
+      "blocks": [
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" }
+      ]
+    }
+  ]
+}
+{% endschema %}

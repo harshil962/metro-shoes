@@ -1,0 +1,258 @@
+function initFrequentlyBought() {
+  const containers = document.querySelectorAll('.Frequently_Bought_Together_container');
+  if (!containers.length) return;
+
+  containers.forEach(function (container) {
+    if (container.dataset.initialized) return;
+    container.dataset.initialized = 'true';
+
+    const totalPriceElement = container.querySelector('#total-price');
+    const discountedPriceElement = container.querySelector('#discounted-price');
+    const payPriceElement = container.querySelector('#pay-price');
+    const countElement = container.querySelector('#total-mrp-count');
+    const buyButton =
+      container.querySelector('#buy-bundle-btn') ||
+      container.querySelector('.frequently-buy-btn') ||
+      container.querySelector('.frequently-total button');
+
+    function formatPriceWithComma(priceInPaise) {
+      const num = Number(priceInPaise);
+      if (isNaN(num)) return '₹ 0';
+      const val = Math.round(num / 100);
+      return '₹ ' + val.toLocaleString('en-IN');
+    }
+
+    function formatCardPrice(priceInPaise) {
+      const num = Number(priceInPaise);
+      if (isNaN(num)) return '₹ 0';
+      const val = Math.round(num / 100);
+      return '₹ ' + val;
+    }
+
+    function updateTotal() {
+      let totalPrice = 0;
+      let youPay = 0;
+      let checkedCount = 0;
+
+      const currentCheckboxes = container.querySelectorAll('.product-checkbox');
+      currentCheckboxes.forEach(function (checkbox) {
+        if (checkbox.checked && checkbox.style.display !== 'none') {
+          checkedCount++;
+          const price = Number(checkbox.dataset.price || 0);
+          const comparePrice = Number(checkbox.dataset.comparePrice || price);
+          totalPrice += Math.max(price, comparePrice);
+          youPay += price;
+        }
+      });
+
+      const discount = Math.max(0, totalPrice - youPay);
+
+      if (countElement) {
+        countElement.textContent = `(${checkedCount}items)`;
+      }
+
+      if (totalPriceElement) {
+        totalPriceElement.textContent = formatPriceWithComma(totalPrice);
+      }
+
+      if (discountedPriceElement) {
+        discountedPriceElement.textContent =
+          discount > 0 ? `- ${formatPriceWithComma(discount)}` : `- ${formatPriceWithComma(0)}`;
+      }
+
+      if (payPriceElement) {
+        payPriceElement.textContent = formatPriceWithComma(youPay);
+      }
+
+      if (buyButton) {
+        buyButton.disabled = checkedCount === 0;
+      }
+    }
+
+    // Handle manual checkbox toggle
+    container.addEventListener('change', function (e) {
+      if (e.target && e.target.classList.contains('product-checkbox')) {
+        updateTotal();
+      }
+    });
+
+    // Handle size select change
+    container.addEventListener('change', function (e) {
+      if (e.target && e.target.classList.contains('frequently-card__size-select')) {
+        const select = e.target;
+        const card = select.closest('.frequently-card');
+        if (!card) return;
+
+        const selectedOption = select.options[select.selectedIndex];
+        if (!selectedOption) return;
+
+        const variantId = selectedOption.dataset.variantId || selectedOption.value;
+        const price = Number(selectedOption.dataset.price);
+        const comparePrice = Number(selectedOption.dataset.comparePrice || price);
+        const isAvailable = selectedOption.dataset.available === 'true';
+        const imageUrl = selectedOption.dataset.image;
+
+        // Find checkbox inside this card
+        const checkbox = card.querySelector('.product-checkbox');
+        if (checkbox) {
+          checkbox.dataset.variantId = variantId;
+          checkbox.dataset.price = price;
+          checkbox.dataset.comparePrice = comparePrice;
+
+          if (isAvailable) {
+            checkbox.style.display = '';
+            checkbox.checked = true;
+          } else {
+            checkbox.style.display = 'none';
+            checkbox.checked = false;
+          }
+        }
+
+        // Update card price displays
+        const sellingPriceEl = card.querySelector('.selling-price');
+        const comparePriceEl = card.querySelector('.compare-price');
+        const discountBadgeEl = card.querySelector('.discount-badge');
+        const soldOutBadgeEl = card.querySelector('.sold-out-badge');
+
+        if (sellingPriceEl) {
+          sellingPriceEl.textContent = formatCardPrice(price);
+        }
+
+        if (isAvailable) {
+          if (soldOutBadgeEl) soldOutBadgeEl.style.display = 'none';
+
+          if (comparePrice > price) {
+            if (comparePriceEl) {
+              comparePriceEl.textContent = `MRP: ${formatCardPrice(comparePrice)}`;
+              comparePriceEl.style.display = '';
+            }
+            if (discountBadgeEl) {
+              const discountPercent = Math.round(((comparePrice - price) * 100) / comparePrice);
+              discountBadgeEl.textContent = `${discountPercent}% OFF`;
+              discountBadgeEl.style.display = '';
+            }
+          } else {
+            if (comparePriceEl) comparePriceEl.style.display = 'none';
+            if (discountBadgeEl) discountBadgeEl.style.display = 'none';
+          }
+        } else {
+          if (soldOutBadgeEl) soldOutBadgeEl.style.display = '';
+          if (discountBadgeEl) discountBadgeEl.style.display = 'none';
+          if (comparePriceEl) comparePriceEl.style.display = 'none';
+        }
+
+        // Update card image if variant image exists
+        if (imageUrl) {
+          const img = card.querySelector('.frequently-card__media img');
+          if (img) img.src = imageUrl;
+        }
+
+        // Recalculate bundle totals
+        updateTotal();
+      }
+    });
+
+    // Sync with Dawn's main product variant change (if customer picks a size in main product form above)
+    if (window.PUB_SUB_EVENTS?.variantChange && typeof window.subscribe === 'function') {
+      window.subscribe(window.PUB_SUB_EVENTS.variantChange, function (event) {
+        const variant = event?.data?.variant;
+        if (!variant) return;
+
+        const currentProductCard = container.querySelector('.current-product__card');
+        if (!currentProductCard) return;
+
+        const select = currentProductCard.querySelector('.frequently-card__size-select');
+        if (!select) return;
+
+        const option = select.querySelector(`option[data-variant-id="${variant.id}"]`);
+        if (option && select.value !== String(variant.id)) {
+          select.value = String(variant.id);
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    }
+
+    // Buy bundle click logic
+    if (buyButton) {
+      buyButton.addEventListener('click', async function () {
+        const allCheckboxes = container.querySelectorAll('.product-checkbox:checked');
+        const items = [];
+
+        allCheckboxes.forEach(function (checkbox) {
+          if (checkbox.style.display === 'none') return;
+          const variantId = checkbox.dataset.variantId;
+          if (variantId) {
+            items.push({
+              id: Number(variantId),
+              quantity: 1
+            });
+          }
+        });
+
+        if (items.length === 0) {
+          alert('Please select at least one available product.');
+          return;
+        }
+
+        const originalText = buyButton.textContent;
+        buyButton.textContent = 'Adding...';
+        buyButton.disabled = true;
+
+        const cartDrawer = document.querySelector('cart-drawer');
+        const sectionsToRender =
+          cartDrawer && typeof cartDrawer.getSectionsToRender === 'function'
+            ? cartDrawer.getSectionsToRender().map((s) => s.id)
+            : [];
+
+        const cartAddUrl = (window.routes && window.routes.cart_add_url) || '/cart/add.js';
+
+        try {
+          const response = await fetch(cartAddUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+              'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({
+              items: items,
+              sections: sectionsToRender,
+              sections_url: window.location.pathname
+            })
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || data.status) {
+            throw new Error(data.description || data.message || 'Failed to add bundle to cart');
+          }
+
+          // Update cart drawer if available
+          if (cartDrawer && typeof cartDrawer.renderContents === 'function' && data.sections) {
+            cartDrawer.renderContents(data);
+          } else {
+            window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+          }
+
+          // Notify subscribers (e.g., custom header cart badge)
+          if (window.PUB_SUB_EVENTS && typeof window.publish === 'function') {
+            const cartRes = await fetch(((window.routes && window.routes.cart_url) || '/cart') + '.js');
+            const cartData = await cartRes.json();
+            window.publish(window.PUB_SUB_EVENTS.cartUpdate, { source: 'frequently-bought', cartData: cartData });
+          }
+        } catch (error) {
+          console.error('Bundle Add Error:', error);
+          alert(error.message || 'Could not add items to cart. Please try again.');
+        } finally {
+          buyButton.textContent = originalText;
+          updateTotal();
+        }
+      });
+    }
+
+    updateTotal();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initFrequentlyBought);
+document.addEventListener('shopify:section:load', initFrequentlyBought);

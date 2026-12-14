@@ -1,0 +1,166 @@
+{{ 'customer-reviews.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'customer-reviews.js' | asset_url }}" defer></script>
+
+<section class="customer-reviews custom-container" data-customer-reviews>
+  <div class="customer-reviews__header">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="customer-reviews__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 1 -%}
+      <div class="customer-reviews__controls">
+        <button
+          class="customer-reviews__control"
+          type="button"
+          data-reviews-previous
+          aria-label="Previous reviews"
+          aria-controls="CustomerReviews-{{ section.id }}"
+          disabled
+        >
+          <span aria-hidden="true">&larr;</span>
+        </button>
+        <button
+          class="customer-reviews__control"
+          type="button"
+          data-reviews-next
+          aria-label="Next reviews"
+          aria-controls="CustomerReviews-{{ section.id }}"
+        >
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="customer-reviews__track" id="CustomerReviews-{{ section.id }}" data-reviews-track>
+    {%- for block in section.blocks -%}
+      <article class="customer-reviews__card" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <div class="customer-reviews__photo">
+            {{
+              block.settings.image
+              | image_url: width: 700
+              | image_tag:
+                class: 'customer-reviews__image',
+                loading: 'lazy',
+                widths: '240, 360, 500, 700',
+                sizes: '(min-width: 750px) 176px, 42vw',
+                alt: block.settings.image.alt
+            }}
+          </div>
+        {%- endif -%}
+
+        <div class="customer-reviews__content">
+          <div
+            class="customer-reviews__rating"
+            role="img"
+            aria-label="{{ block.settings.rating }} out of 5 stars"
+          >
+            {%- for star in (1..5) -%}
+              <span{% if star > block.settings.rating %} class="customer-reviews__star--empty"{% endif %} aria-hidden="true">★</span>
+            {%- endfor -%}
+          </div>
+
+          <span class="customer-reviews__quote-mark" aria-hidden="true">“</span>
+
+          {%- if block.settings.review != blank -%}
+            <p class="customer-reviews__review">{{ block.settings.review | escape }}</p>
+          {%- endif -%}
+
+          {%- if block.settings.customer_name != blank -%}
+            <div class="customer-reviews__customer">
+              <span class="customer-reviews__avatar">
+                {%- if block.settings.avatar != blank -%}
+                  {{
+                    block.settings.avatar
+                    | image_url: width: 80
+                    | image_tag:
+                      class: 'customer-reviews__avatar-image',
+                      loading: 'lazy',
+                      widths: '40, 80',
+                      alt: ''
+                  }}
+                {%- else -%}
+                  {{ block.settings.customer_name | slice: 0 | escape }}
+                {%- endif -%}
+              </span>
+              <span class="customer-reviews__name">{{ block.settings.customer_name | escape }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "tag": "section",
+  "class": "section-customer-reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Everyone Loves Be Metro"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer review",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Review photo"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review",
+          "default": "Great fit and looks premium. Comfortable even after wearing them for hours."
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Customer photo"
+        },
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Customer name",
+          "default": "Customer"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Customer reviews",
+      "blocks": [
+        { "type": "review" },
+        {
+          "type": "review",
+          "settings": {
+            "review": "Very comfortable and lightweight. Perfect for everyday use. Simple design with a good fit. Easy to wear for long hours.",
+            "customer_name": "Customer"
+          }
+        },
+        { "type": "review" }
+      ]
+    }
+  ]
+}
+{% endschema %}

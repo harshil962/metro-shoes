@@ -1,0 +1,215 @@
+<div class="country-selector">
+  <h2>Select Your Location</h2>
+
+  <!-- Location Permission -->
+  <button type="button" id="request-location-permission">Enable Location Permission</button>
+
+  <!-- PIN Code Search -->
+  <div class="pincode-search">
+    <input
+      type="text"
+      id="pincode-input"
+      placeholder="Enter PIN Code"
+      maxlength="6"
+    >
+
+    <button type="button" id="apply-pincode">Apply</button>
+  </div>
+
+  <!-- Detect My Location -->
+  <button type="button" id="detect-location">Detect My Location</button>
+
+  <!-- Location Result -->
+  <p id="location-status"></p>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const requestPermissionBtn = document.getElementById('request-location-permission');
+    const detectLocationBtn = document.getElementById('detect-location');
+    const locationStatus = document.getElementById('location-status');
+    const pincodeInput = document.getElementById('pincode-input');
+    const applyPincodeBtn = document.getElementById('apply-pincode');
+
+    function hidePermissionButton() {
+      if (requestPermissionBtn) {
+        requestPermissionBtn.style.display = 'none';
+      }
+      try {
+        localStorage.setItem('location_permission_granted', 'true');
+      } catch (e) {}
+    }
+
+    // Hide button if permission was previously granted
+    try {
+      if (localStorage.getItem('location_permission_granted') === 'true') {
+        if (requestPermissionBtn) requestPermissionBtn.style.display = 'none';
+      }
+    } catch (e) {}
+
+    // Query browser permission status if available
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions
+        .query({ name: 'geolocation' })
+        .then(function (permissionStatus) {
+          if (permissionStatus.state === 'granted') {
+            hidePermissionButton();
+          }
+
+          permissionStatus.onchange = function () {
+            if (this.state === 'granted') {
+              hidePermissionButton();
+            } else if (this.state === 'prompt' || this.state === 'denied') {
+              try {
+                localStorage.removeItem('location_permission_granted');
+              } catch (e) {}
+              if (requestPermissionBtn) requestPermissionBtn.style.display = '';
+            }
+          };
+        })
+        .catch(function (error) {
+          console.log('Permissions query:', error);
+        });
+    }
+
+    requestPermissionBtn.addEventListener('click', function () {
+      locationStatus.textContent = 'Requesting location permission...';
+
+      if (!navigator.geolocation) {
+        locationStatus.textContent = 'Geolocation is not supported by your browser.';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          locationStatus.textContent = 'Location permission granted! You can now detect your location.';
+          hidePermissionButton();
+        },
+
+        function (error) {
+          if (error.code === error.PERMISSION_DENIED) {
+            locationStatus.textContent = 'Location permission denied. Please allow access in your browser.';
+          } else {
+            locationStatus.textContent = 'Unable to access your location. Please try again.';
+          }
+        }
+      );
+    });
+
+    applyPincodeBtn.addEventListener('click', function () {
+      const pincode = pincodeInput.value.trim();
+
+      // Validate PIN code
+      if (!/^[0-9]{6}$/.test(pincode)) {
+        locationStatus.textContent = 'Please enter a valid 6-digit PIN code.';
+        return;
+      }
+
+      locationStatus.textContent = 'Searching your PIN code...';
+
+      // Fetch location details
+      fetch(`https://api.postalpincode.in/pincode/${pincode}`)
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          if (data[0].Status !== 'Success') {
+            locationStatus.textContent = 'Invalid PIN code. Please try again.';
+            return;
+          }
+
+          const postOffice = data[0].PostOffice[0];
+
+          const area = postOffice.Name;
+          const district = postOffice.District;
+          const state = postOffice.State;
+          const country = postOffice.Country;
+
+          locationStatus.textContent = area + ', ' + district + ', ' + state + ', ' + country + ' - ' + pincode;
+
+          console.log('PIN Code Details:', data[0].PostOffice);
+        })
+        .catch(function (error) {
+          locationStatus.textContent = 'Unable to find PIN code details.';
+          console.log(error);
+        });
+    });
+
+    detectLocationBtn.addEventListener('click', function () {
+      locationStatus.textContent = 'Detecting your location...';
+
+      if (!navigator.geolocation) {
+        locationStatus.textContent = 'Geolocation is not supported by your browser.';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        // Success callback
+        function (position) {
+          hidePermissionButton();
+          const latitude = position.coords.latitude;
+          const longitude = position.coords.longitude;
+
+          locationStatus.textContent = 'Finding your address...';
+
+          const apiUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`;
+
+          fetch(apiUrl)
+            .then(function (response) {
+              if (!response.ok) {
+                throw new Error('Unable to fetch address');
+              }
+
+              return response.json();
+            })
+
+            .then(function (data) {
+              const address = data.address;
+              console.log('API Address Data:', address);
+
+              const city =
+                address.city ||
+                address.town ||
+                address.village ||
+                address.municipality ||
+                address.state_district ||
+                address.county ||
+                'City not found';
+              const suburb = address.suburb || '';
+
+              const state = address.state || '';
+              const country = address.country || '';
+              const postcode = address.postcode || 'Not available';
+
+              locationStatus.textContent = suburb + ', ' + city + ', ' + state + ', ' + country + ' - ' + postcode;
+              console.log('Full address:', address);
+            })
+
+            .catch(function (error) {
+              locationStatus.textContent = 'Unable to find your address.';
+
+              console.log(error);
+            });
+        },
+
+        // Error callback
+        function (error) {
+          locationStatus.textContent = 'Unable to detect your location. Please allow location access.';
+
+          console.log(error.message);
+        }
+      );
+    });
+  });
+</script>
+{% schema %}
+{
+  "name": "Custom Country Selector",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Custom Country Selector"
+    }
+  ]
+}
+{% endschema %}
