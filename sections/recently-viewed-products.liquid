@@ -397,8 +397,7 @@
           stroke-linejoin="round"
           aria-hidden="true"
         >
-          <path d="M9 18l6-6-6-6"/>
-        </svg>
+          <path d="M9 18l6-6-6-6"/>        </svg>
       </button>
     </div>
   </div>
@@ -582,18 +581,39 @@
       console.warn('Could not cache recently viewed product locally:', storageErr);
     }
 
-    fetch('https://aczyvggbnxrvbyyximtn.supabase.co/rest/v1/recently_viewed_products', {
+    const djangoPayload = {
+      visitor_id: getDeviceFingerprint(),
+      product_id: String(productId || ''),
+      title: productTitle,
+      price: productPrice.toFixed(2),
+      currency:
+        document.querySelector('.recently-viewed-page')?.dataset?.currencyCode ||
+        window.Shopify?.currency?.active ||
+        'INR',
+      handle: productHandle,
+      image: productImage,
+      product_url: window.location.href.split('?')[0],
+      description: productSubtitle || productTitle,
+    };
+
+    fetch('https://django-api-rest-shopify.onrender.com/api/recently-viewed/', {
       method: 'POST',
       headers: {
-        apikey: 'sb_publishable_3eTYbpYnYnt6XcbdpOa4Ug_9l9mG3HT',
-        Authorization: 'Bearer sb_publishable_3eTYbpYnYnt6XcbdpOa4Ug_9l9mG3HT',
         'Content-Type': 'application/json',
-        Prefer: 'return=minimal',
       },
-      body: JSON.stringify(payload),
-    }).catch((error) => {
-      console.warn('Supabase POST API error:', error);
-    });
+      body: JSON.stringify(djangoPayload),
+    })
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          console.warn('[Recently Viewed] Django POST API error:', response.status, result);
+          return;
+        }
+        console.log('[Recently Viewed] Product saved to Django:', result);
+      })
+      .catch((error) => {
+        console.warn('[Recently Viewed] Django POST API error:', error);
+      });
   }
 
   // Prevent duplicate execution of POST API request (executes strictly once per page load)
@@ -797,8 +817,7 @@
     const categoryMap = new Map();
 
     function getOrCreate(catTitle, catId, catImage) {
-      const cleanId =
-        catId !== undefined && catId !== null && String(catId).trim() !== ''
+      const cleanId =        catId !== undefined && catId !== null && String(catId).trim() !== ''
           ? String(catId).trim()
           : null;
       const title = (catTitle || 'Products').trim();
@@ -1197,8 +1216,7 @@
         const catName = (categoryTitle || product.category || '').trim();
         vendorEl.textContent =
           vendorName && catName
-            ? `${vendorName.toUpperCase()} | ${catName.toUpperCase()}`
-            : (vendorName || catName || 'PRODUCT').toUpperCase();
+            ? `${vendorName.toUpperCase()} | ${catName.toUpperCase()}`            : (vendorName || catName || 'PRODUCT').toUpperCase();
       }
 
       // Title
