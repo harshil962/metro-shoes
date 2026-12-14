@@ -145,6 +145,40 @@
   #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .recently-viewed-django__categories { display:none; }
   #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .recently-viewed-django__details { display:block; margin-top:0; padding-top:0; border-top:0; }
   #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .recently-viewed-django__details-heading { display:none; }
+
+  /* Dedicated page uses full-width category sections, not the homepage carousel. */
+  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .recently-viewed-django__products {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+  }
+  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .rv-category-group {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 0 42px;
+  }
+  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .rv-category-group__grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+  }
+  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .rv-history-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+  #RecentlyViewedDjango-{{ section.id }}[data-is-dedicated="true"] .rv-history-card__image {
+    max-width: 100%;
+    height: auto;
+  }
   #RecentlyViewedDjango-{{ section.id }} .rv-category-group { margin:0 0 38px; }
   #RecentlyViewedDjango-{{ section.id }} .rv-category-group__title { margin:0 0 18px; font-size:20px; font-weight:700; text-transform:uppercase; }
   #RecentlyViewedDjango-{{ section.id }} .rv-category-group__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
@@ -154,8 +188,14 @@
   #RecentlyViewedDjango-{{ section.id }} .rv-history-card__title { margin:12px 0 6px; font-size:14px; line-height:1.4; font-weight:600; }
   #RecentlyViewedDjango-{{ section.id }} .rv-history-card__price { margin:0 0 6px; font-size:14px; font-weight:700; }
   #RecentlyViewedDjango-{{ section.id }} .rv-history-card__description { margin:0; font-size:12px; line-height:1.5; color:rgba(var(--color-foreground),.68); }
-  @media screen and (max-width: 989px) { #RecentlyViewedDjango-{{ section.id }} .rv-category-group__grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-  @media screen and (max-width: 749px) { #RecentlyViewedDjango-{{ section.id }} .rv-category-group__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } #RecentlyViewedDjango-{{ section.id }} .rv-history-card { padding:8px; } }
+  @media screen and (max-width: 989px) {
+    #RecentlyViewedDjango-{{ section.id }} .rv-category-group__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media screen and (max-width: 749px) {
+    #RecentlyViewedDjango-{{ section.id }} .rv-category-group__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #RecentlyViewedDjango-{{ section.id }} .rv-history-card { padding: 8px; }
+    #RecentlyViewedDjango-{{ section.id }} .rv-category-group__title { font-size: 17px; }
+  }
   #RecentlyViewedDjango-{{ section.id }} .rv-product__main-image { display:block; width:100%; aspect-ratio:4/3; object-fit:contain; background:#fafafa; border-radius:5px; }
   #RecentlyViewedDjango-{{ section.id }} .rv-product__gallery { display:flex; gap:7px; overflow-x:auto; margin:9px 0 14px; }
   #RecentlyViewedDjango-{{ section.id }} .rv-product__thumb { width:54px; height:54px; flex:0 0 54px; object-fit:contain; border:1px solid #ddd; border-radius:4px; cursor:pointer; }
