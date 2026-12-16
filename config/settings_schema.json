@@ -1467,4 +1467,22 @@
       }
     ]
   }
+,
+  {
+    "name": "Login Popup",
+    "settings": [
+      {
+        "type": "text",
+        "id": "login_modal_title",
+        "label": "Login Popup Title",
+        "default": "LOGIN"
+      },
+      {
+        "type": "text",
+        "id": "login_modal_subtitle",
+        "label": "Login Popup Subtitle",
+        "default": "Login/Signup to use Loyalty points on this Purchase"
+      }
+    ]
+  }
 ]
