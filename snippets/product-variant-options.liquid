@@ -4,6 +4,7 @@
   @param {product_option} option - The product option whose values are rendered.
   @param {string} picker_type - The picker markup to render: `swatch`, `button`, `dropdown`, or `swatch_dropdown`.
   @param {block} [block] - The variant-picker block, required for swatch settings.
+  @param {object} [section] - The current product section context, supplied implicitly when rendered from that section and used to namespace option inputs.
 
   @example
   {% render 'product-variant-options', option: option, block: block, picker_type: 'button' %}
