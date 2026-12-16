@@ -13,6 +13,7 @@
   @param {boolean} [xr_button] - Whether to show the Shopify XR button for 3D models. Defaults to false.
   @param {boolean} [constrain_to_viewport] - Whether to constrain the media height to the viewport. Defaults to false.
   @param {boolean} [lazy_load] - Whether to lazy-load the preview image. Defaults to true.
+  @param {object} [section] - The current product section context, supplied implicitly when rendered from that section and used for its image zoom setting.
 
   @example
   {% render 'product-thumbnail', media: media, media_count: product.media.size, position: forloop.index, desktop_layout: 'stacked', mobile_layout: 'hide', loop: false, modal_id: section.id, xr_button: true, media_width: 0.55, media_fit: 'contain', constrain_to_viewport: true %}
