@@ -3,6 +3,7 @@
 
   @param {block} block - The section block that provides the button label and Shopify attributes.
   @param {string} share_link - The URL shown in the share input and copied by the customer.
+  @param {object} [section] - The current section context, supplied implicitly when rendered from a section and used to namespace share controls.
 
   @example
   {% render 'share-button', block: block, share_link: share_url %}
