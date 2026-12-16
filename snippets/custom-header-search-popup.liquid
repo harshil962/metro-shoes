@@ -165,6 +165,15 @@
                   <div class="search-popup__category-media">
                     {%- if cat_img != blank -%}
                       {{ cat_img | image_url: width: 160 | image_tag: alt: cat_title, loading: 'lazy', width: 64, height: 46 }}
+                    {%- else -%}
+                      {%- case forloop.index -%}
+                        {%- when 1 -%}
+                          <img src="{{ '1_234567892.png' | file_img_url: '160x' }}" alt="{{ cat_title }}" loading="lazy" width="64" height="46">
+                        {%- when 2 -%}
+                          <img src="{{ 'image_186.png' | file_img_url: '160x' }}" alt="{{ cat_title }}" loading="lazy" width="64" height="46">
+                        {%- when 3 -%}
+                          <img src="{{ 'image_185.png' | file_img_url: '160x' }}" alt="{{ cat_title }}" loading="lazy" width="64" height="46">
+                      {%- endcase -%}
                     {%- endif -%}
                   </div>
                   <span class="search-popup__category-name">{{ cat_title }}</span>
