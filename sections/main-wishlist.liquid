@@ -78,6 +78,7 @@
     const emptyState = section.querySelector('[data-wishlist-empty]');
     const rootUrl = (section.dataset.rootUrl || '/').replace(/\/$/, '') + '/';
     const currencySymbol = section.dataset.currencySymbol || '₹';
+    let wishlistLoadToken = 0;
 
     function formatPrice(cents) {
       if (cents == null) return '';
@@ -104,6 +105,7 @@
     }
 
     async function loadWishlist() {
+      const requestToken = ++wishlistLoadToken;
       if (!window.MetroWishlist) return;
 
       const items = window.MetroWishlist.getWishlist();
@@ -130,6 +132,7 @@
       });
 
       const results = await Promise.all(fetchPromises);
+      if (requestToken !== wishlistLoadToken) return;
       const validProducts = results.filter((p) => p !== null);
 
       if (validProducts.length === 0) {
