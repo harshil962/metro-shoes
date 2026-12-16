@@ -596,48 +596,73 @@
     triggerSendRecentlyViewedApi();
   }
 
-  // 2. Fetch Recently Viewed Products via Supabase RPC
+  // 2. Fetch Recently Viewed Products from the same Django API used by the product-page tracker
   async function getRecentlyViewedProducts() {
-    const fingerprint = getDeviceFingerprint();
-    if (!fingerprint) return [];
+    const visitorId = getDeviceFingerprint();
+    if (!visitorId) return [];
 
     try {
       const response = await fetch(
-        'https://aczyvggbnxrvbyyximtn.supabase.co/rest/v1/rpc/get_recently_viewed_products',
+        'https://django-api-rest-shopify.onrender.com/api/recently-viewed/' + encodeURIComponent(visitorId) + '/',
         {
-          method: 'POST',
-          headers: {
-            apikey: 'sb_publishable_3eTYbpYnYnt6XcbdpOa4Ug_9l9mG3HT',
-            Authorization: 'Bearer sb_publishable_3eTYbpYnYnt6XcbdpOa4Ug_9l9mG3HT',
-            'Content-Type': 'application/json',
-            Prefer: 'return=representation',
-          },
-          body: JSON.stringify({
-            p_device_fingerprint: fingerprint,
-          }),
+          headers: { Accept: 'application/json' },
         }
       );
 
       if (!response.ok) {
-        console.warn(`[Recently Viewed] Supabase GET RPC HTTP error: ${response.status}`);
-        return [];
+        throw new Error(`Django recently viewed API returned HTTP ${response.status}`);
       }
 
       const result = await response.json();
+      const products = Array.isArray(result.products) ? result.products : [];
 
-      // First validate that result exists, result.status is true, and result.data is an array
-      if (!result || !result.status || !Array.isArray(result.data)) {
-        console.warn('[Recently Viewed] Invalid RPC response structure (missing status or data is not array):', result);
+      if (result.success === false) {
+        console.warn('[Recently Viewed] Django API reported an unsuccessful response:', result);
         return [];
       }
 
-      // Only after successful validation, log total record count and API data
-      console.log('Total records received:', result.data.length);
-      console.log('API response:', result.data);
+      // The Django endpoint returns a flat product list. Group it into the
+      // category structure expected by the existing homepage and category UI.
+      const categoryMap = new Map();
 
-      return result.data;
+      products.forEach((product) => {
+        if (!product) return;
+
+        const categoryTitle = String(product.category || product.product_viewed_category || 'Products').trim() || 'Products';
+        const categoryKey = categoryTitle.toLowerCase();
+        const productId = String(product.product_id || product.shopify_product_id || product.id || '').trim();
+        const handle = String(product.handle || product.product_handle || '').trim().toLowerCase();
+
+        if (!productId || !handle) return;
+
+        if (!categoryMap.has(categoryKey)) {
+          categoryMap.set(categoryKey, {
+            id: categoryKey,
+            title: categoryTitle,
+            image: product.image || product.product_image_url || '',
+            products: [],
+          });
+        }
+
+        const category = categoryMap.get(categoryKey);
+        const alreadyAdded = category.products.some((item) =>
+          item.id === productId || item.handle === handle
+        );
+
+        if (!alreadyAdded) {
+          category.products.push({
+            id: productId,
+            handle,
+            image: product.image || product.product_image_url || product.featured_image || '',
+          });
+        }
+      });
+
+      const groupedProducts = Array.from(categoryMap.values()).filter((category) => category.products.length);
+      console.log('[Recently Viewed] Django products received:', products.length);
+      return groupedProducts;
     } catch (error) {
-      console.error('Recently viewed API error:', error);
+      console.error('[Recently Viewed] Django API request failed:', error);
       return [];
     }
   }
