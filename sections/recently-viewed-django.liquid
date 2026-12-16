@@ -350,7 +350,7 @@
           thumb.addEventListener('click', () => { if (mainImage) mainImage.src = imageUrl; });
           gallery.appendChild(thumb);
         });
-        if (media && gallery.childElementCount) media.appendChild(gallery);
+        if (media && gallery.childElementCount) media.insertAdjacentElement('afterend', gallery);
 
         const variants = Array.isArray(product.variants) ? product.variants : [];
         if (extra && variants.length) {
