@@ -52,15 +52,43 @@
         "browse_collection": "",
         "browse_category_heading": "Browse by Category",
         "browse_categories": [],
-        "cat_1_title": "Shoes",
-        "cat_1_url": "",
-        "cat_2_title": "Brogue",
-        "cat_2_url": "",
-        "cat_3_title": "Monk",
-        "cat_3_url": "",
         "enable_login_modal": true,
         "auto_open_login_modal": true
-      }
+      },
+      "blocks": {
+        "search_category_shoes": {
+          "type": "search_category",
+          "settings": {
+            "title": "Shoes",
+            "image": "",
+            "url": "/search?q=Shoes",
+            "collection": ""
+          }
+        },
+        "search_category_brogue": {
+          "type": "search_category",
+          "settings": {
+            "title": "Brogue",
+            "image": "",
+            "url": "/search?q=Brogue",
+            "collection": ""
+          }
+        },
+        "search_category_monk": {
+          "type": "search_category",
+          "settings": {
+            "title": "Monk",
+            "image": "",
+            "url": "/search?q=Monk",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "search_category_shoes",
+        "search_category_brogue",
+        "search_category_monk"
+      ]
     },
     "custom_navigation_AbHBM4": {
       "type": "custom-navigation",
