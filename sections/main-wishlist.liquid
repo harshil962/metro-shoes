@@ -220,16 +220,9 @@
       loadWishlist();
     }
 
-    // Listen for wishlist updates (removal, addition)
-    window.addEventListener('wishlist:updated', (e) => {
-      const remaining = e.detail?.wishlist || [];
-      if (remaining.length === 0) {
-        if (grid) {
-          grid.innerHTML = '';
-          grid.hidden = true;
-        }
-        if (emptyState) emptyState.hidden = false;
-      }
+    // Keep the page in sync after any wishlist change, not only when it becomes empty.
+    window.addEventListener('wishlist:updated', () => {
+      loadWishlist();
     });
 
     document.addEventListener('shopify:section:load', (e) => {
