@@ -76,7 +76,7 @@
             {%- assign card_delivery_fallback = delivery_ts | date: '%a, %d %b' -%}
           {%- endif -%}
 
-          {% render 'custom-product-card',
+          {% render 'product-card',
             product: product,
             show_rating: section.settings.show_rating,
             delivery_text: card_delivery_fallback,
