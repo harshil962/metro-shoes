@@ -82,20 +82,12 @@
             "url": "/search?q=Monk",
             "collection": ""
           }
-        },
-        "login_popup_content": {
-          "type": "login_content",
-          "settings": {
-            "title": "LOGIN",
-            "subtitle": "Login/Signup to use Loyalty points on this Purchase"
-          }
         }
       },
       "block_order": [
         "search_category_shoes",
         "search_category_brogue",
-        "search_category_monk",
-        "login_popup_content"
+        "search_category_monk"
       ]
     },
     "custom_navigation_AbHBM4": {
