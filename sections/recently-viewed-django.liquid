@@ -331,6 +331,9 @@
         const extra = card.querySelector('[data-card-extra]');
         if (extra) {
           if (product.type) extra.appendChild(makeElement('p', 'rv-product__meta', 'Product type: ' + product.type));
+          if (Array.isArray(product.options) && product.options.length) {
+            extra.appendChild(makeElement('p', 'rv-product__meta', 'Options: ' + product.options.join(', ')));
+          }
           if (product.tags && product.tags.length) {
             extra.appendChild(makeElement('p', 'rv-product__meta', 'Tags: ' + product.tags.join(', ')));
           }
