@@ -70,16 +70,16 @@
             {%- if product_blocks.size > 0 -%}
               {%- for block in product_blocks limit: 3 -%}
                 {%- if block.settings.product != blank -%}
-                  {%- render 'custom-header-search-product-card', product: block.settings.product, index: forloop.index -%}
+                  {%- render 'product-card', product: block.settings.product, index: forloop.index -%}
                 {%- endif -%}
               {%- endfor -%}
             {%- elsif section.settings.browse_products != blank and section.settings.browse_products.count > 0 -%}
               {%- for prod in section.settings.browse_products limit: 3 -%}
-                {%- render 'custom-header-search-product-card', product: prod, index: forloop.index -%}
+                {%- render 'product-card', product: prod, index: forloop.index -%}
               {%- endfor -%}
             {%- elsif section.settings.browse_collection != blank and section.settings.browse_collection.products.size > 0 -%}
               {%- for prod in section.settings.browse_collection.products limit: 3 -%}
-                {%- render 'custom-header-search-product-card', product: prod, index: forloop.index -%}
+                {%- render 'product-card', product: prod, index: forloop.index -%}
               {%- endfor -%}
             {%- else -%}
               {%- comment -%} Defaults matching Figma {%- endcomment -%}
@@ -88,7 +88,7 @@
               {%- assign default_p3 = all_products['metro-men-s-shoes-2'] -%}
 
               {%- if default_p1 != blank -%}
-                {%- render 'custom-header-search-product-card', product: default_p1, index: 1 -%}
+                {%- render 'product-card', product: default_p1, index: 1 -%}
               {%- else -%}
                 <!-- Default 1 Fallback -->
                 <a href="/products/metro-men-s-shoes" class="search-popup__product-card">
@@ -107,7 +107,7 @@
               {%- endif -%}
 
               {%- if default_p2 != blank -%}
-                {%- render 'custom-header-search-product-card', product: default_p2, index: 2 -%}
+                {%- render 'product-card', product: default_p2, index: 2 -%}
               {%- else -%}
                 <!-- Default 2 Fallback -->
                 <a href="/products/metro-men-s-shoes-3" class="search-popup__product-card">
@@ -126,7 +126,7 @@
               {%- endif -%}
 
               {%- if default_p3 != blank -%}
-                {%- render 'custom-header-search-product-card', product: default_p3, index: 3 -%}
+                {%- render 'product-card', product: default_p3, index: 3 -%}
               {%- else -%}
                 <!-- Default 3 Fallback -->
                 <a href="/products/metro-men-s-shoes-2" class="search-popup__product-card">
