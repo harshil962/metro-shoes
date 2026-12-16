@@ -5,6 +5,7 @@
   @param {boolean} enable_filtering - Whether to show filtering controls.
   @param {boolean} enable_sorting - Whether to show sorting controls.
   @param {string} filter_type - The filter layout. Allowed values are `horizontal`, `vertical`, and `drawer`.
+  @param {object} [section] - The current section context, supplied implicitly when rendered from a section and used to namespace filter controls.
 
   @example
   {% render 'facets', results: collection, enable_filtering: true, enable_sorting: true, filter_type: 'vertical' %}
