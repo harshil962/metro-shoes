@@ -1,4 +1,3 @@
-{%- assign login_content_block = section.blocks | where: 'type', 'login_content' | first -%}
 {%- comment -%}
   Desktop Login Popup Modal
   Dynamic Shopify Liquid snippet with phone number, OTP verification, consent options, and brand styling.
@@ -33,7 +32,7 @@
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
         <span id="desktop-login-title" class="desktop-login-dialog__title">
-          {{ login_content_block.settings.title | default: 'LOGIN' }}
+          {{ settings.login_modal_title | default: 'LOGIN' }}
         </span>
       </div>
       <button
@@ -66,7 +65,7 @@
       {%- endif -%}
       <p class="desktop-login-dialog__subtitle">
         {{
-          login_content_block.settings.subtitle
+          settings.login_modal_subtitle
           | default: 'Login/Signup to use Loyalty points on this Purchase'
         }}
       </p>
