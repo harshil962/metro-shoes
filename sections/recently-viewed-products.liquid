@@ -910,8 +910,7 @@
           compare_at_price: compareAt,
           available: data.available !== false,
           variants: data.variants || [],
-          views: '+20k people viewed this month',
-          delivery: 'Get it by Thu, 03 Dec',
+          tags: Array.isArray(data.tags) ? data.tags : [],
           url: data.url || `${root}products/${data.handle || cleanHandle}`,
         };
 
@@ -1138,25 +1137,32 @@
         }
       });
 
-      // Rating badge (4.8 ★ | 780)
+      // Show ratings only when real rating data is available.
       const ratingEl = card.querySelector('[data-card-rating]');
       if (ratingEl) {
-        const ratingVal = product.rating || (product.metafields && product.metafields.reviews_rating) || '4.8';
-        const ratingCount = product.rating_count || (product.metafields && product.metafields.reviews_rating_count) || '780';
-        const valEl = ratingEl.querySelector('[data-card-rating-val]');
-        const countEl = ratingEl.querySelector('[data-card-rating-count]');
-        if (valEl) valEl.textContent = ratingVal;
-        if (countEl) countEl.textContent = ratingCount;
-        ratingEl.style.display = 'inline-flex';
+        const ratingVal = Number(product.rating);
+        const ratingCount = Number(product.rating_count);
+        if (Number.isFinite(ratingVal) && ratingVal > 0 && Number.isFinite(ratingCount) && ratingCount > 0) {
+          const valEl = ratingEl.querySelector('[data-card-rating-val]');
+          const countEl = ratingEl.querySelector('[data-card-rating-count]');
+          if (valEl) valEl.textContent = ratingVal.toFixed(1);
+          if (countEl) countEl.textContent = String(ratingCount);
+          ratingEl.style.display = 'inline-flex';
+        } else {
+          ratingEl.style.display = 'none';
+        }
       }
 
-      // Swatches count
+      // Show a swatch count only when the product has multiple actual variants.
       const swatchesContainer = card.querySelector('[data-card-swatches]');
       if (swatchesContainer) {
-        const variantCount = product.variants && product.variants.length > 1 ? product.variants.length : 2;
+        const variantCount = Array.isArray(product.variants) ? product.variants.length : 0;
         const countEl = swatchesContainer.querySelector('[data-card-swatch-count]');
-        if (countEl) {
-          countEl.textContent = `+${Math.max(1, variantCount - 1)}`;
+        if (variantCount > 1 && countEl) {
+          countEl.textContent = `+${variantCount - 1}`;
+          swatchesContainer.style.display = '';
+        } else {
+          swatchesContainer.style.display = 'none';
         }
       }
 
@@ -1218,36 +1224,51 @@
         if (discountEl) discountEl.style.display = 'none';
       }
 
-      // Views
+      // Do not invent popularity or delivery claims when the API has no such data.
       const viewsEl = card.querySelector('[data-card-views]');
       if (viewsEl) {
-        viewsEl.textContent = product.views || '+70k people viewed this month';
-        viewsEl.style.display = 'block';
+        if (product.views) {
+          viewsEl.textContent = product.views;
+          viewsEl.style.display = 'block';
+        } else {
+          viewsEl.style.display = 'none';
+        }
       }
 
-      // Delivery
       const deliveryWrap = card.querySelector('[data-card-delivery-wrap]');
       const deliveryEl = card.querySelector('[data-card-delivery]');
       if (deliveryEl) {
-        deliveryEl.textContent = product.delivery || 'Thu, 24 Sep';
-        if (deliveryWrap) deliveryWrap.style.display = 'block';
+        if (product.delivery) {
+          deliveryEl.textContent = product.delivery;
+          if (deliveryWrap) deliveryWrap.style.display = 'block';
+        } else if (deliveryWrap) {
+          deliveryWrap.style.display = 'none';
+        }
       }
 
-      // Badge (Price Drop on Card 1, New Arrival on Card 2, Best Seller on others)
+      // Display promotional badges only when the product has a matching Shopify tag.
       const badgeEl = card.querySelector('[data-card-badge]');
       if (badgeEl) {
-        badgeEl.className = 'favorite-card__badge';
-        if (index === 0) {
-          badgeEl.classList.add('favorite-card__badge--pricedrop');
-          badgeEl.textContent = 'Price Drop';
-        } else if (index === 1) {
-          badgeEl.classList.add('favorite-card__badge--newarrival');
-          badgeEl.textContent = 'New Arrival';
+        const badgeTags = [
+          { tag: 'price drop', className: 'favorite-card__badge--pricedrop', label: 'Price Drop' },
+          { tag: 'price-drop', className: 'favorite-card__badge--pricedrop', label: 'Price Drop' },
+          { tag: 'new arrival', className: 'favorite-card__badge--newarrival', label: 'New Arrival' },
+          { tag: 'new-arrival', className: 'favorite-card__badge--newarrival', label: 'New Arrival' },
+          { tag: 'best seller', className: 'favorite-card__badge--bestseller', label: 'Best Seller' },
+          { tag: 'best-seller', className: 'favorite-card__badge--bestseller', label: 'Best Seller' },
+          { tag: 'trending', className: 'favorite-card__badge--bestseller', label: 'Trending' }
+        ];
+        const normalizedTags = (Array.isArray(product.tags) ? product.tags : []).map((tag) =>
+          String(tag).trim().toLowerCase()
+        );
+        const matchedBadge = badgeTags.find((badge) => normalizedTags.includes(badge.tag));
+        if (matchedBadge) {
+          badgeEl.className = `favorite-card__badge ${matchedBadge.className}`;
+          badgeEl.textContent = matchedBadge.label;
+          badgeEl.style.display = 'inline-block';
         } else {
-          badgeEl.classList.add('favorite-card__badge--bestseller');
-          badgeEl.textContent = 'Best Seller';
+          badgeEl.style.display = 'none';
         }
-        badgeEl.style.display = 'inline-block';
       }
 
       // Detailed card click: navigate directly to product PDP
