@@ -3,7 +3,9 @@
 
   @param {string[]} variant_images - Image URLs for product images associated with a variant.
   @param {product} [product] - The product whose media is rendered. Uses the current product when omitted.
+  @param {object} [section] - The current product section context, supplied implicitly when rendered from that section and used for gallery IDs, behavior, and presentation.
   @param {number} [limit] - The maximum number of media items to render. Defaults to all media.
+  @param {model} [first_3d_model] - The first 3D model, used to render the gallery's Shopify XR button.
 
   @example
   {% render 'product-media-gallery', product: product, variant_images: variant_images, first_3d_model: first_3d_model, limit: 1 %}
