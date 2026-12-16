@@ -123,15 +123,30 @@
         >
       </a>
       <span class="favorite-card__rating" data-card-rating style="display: none;">
-        <span data-card-rating-val>4.8</span>
+        <span data-card-rating-val></span>
         <span class="favorite-card__star" aria-hidden="true">★</span>
         <span class="favorite-card__rating-sep">|</span>
-        <span class="favorite-card__rating-count" data-card-rating-count>780</span>
+        <span class="favorite-card__rating-count" data-card-rating-count></span>
       </span>
     </div>
 
     <div class="favorite-card__actions">
       <div class="favorite-card__swatches" data-card-swatches style="display: none;"></div>
+{% if wishlist_remove %}
+      <button
+        type="button"
+        class="wishlist-card__remove"
+        data-wishlist-remove
+        data-product-handle=""
+        data-product-id=""
+        aria-label="Remove product from wishlist"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      {% else %}
       <button
         type="button"
         class="favorite-card__wishlist"
@@ -155,6 +170,7 @@
           <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
         </svg>
       </button>
+      {% endif %}
     </div>
 
     <div class="favorite-card__details">
@@ -170,6 +186,9 @@
         Get it by <span class="favorite-card__delivery-date" data-card-delivery></span>
       </p>
       <span class="favorite-card__badge" data-card-badge style="display: none;"></span>
+      {% if wishlist_view_button %}
+        <a href="#" class="wishlist-card__btn" data-card-view-link>View Product</a>
+      {% endif %}
     </div>
   </article>
 {% else %}
