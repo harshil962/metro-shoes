@@ -12,12 +12,16 @@
   function updateCountdown(countdown) {
     const targetTime = Date.parse(countdown.dataset.target || '');
 
-    if (!Number.isFinite(targetTime)) {
+    const sectionContent = countdown.closest('.custom_inner');
+
+    if (!Number.isFinite(targetTime) || targetTime <= Date.now()) {
       countdown.hidden = true;
+      sectionContent?.classList.add('is-sale-expired');
       return false;
     }
 
     countdown.hidden = false;
+    sectionContent?.classList.remove('is-sale-expired');
     const secondsLeft = Math.max(0, Math.floor((targetTime - Date.now()) / 1000));
     const values = {
       days: Math.floor(secondsLeft / 86400),
@@ -31,7 +35,13 @@
       if (output) output.textContent = String(value).padStart(2, '0');
     });
 
-    return secondsLeft > 0;
+    if (secondsLeft <= 0) {
+      countdown.hidden = true;
+      sectionContent?.classList.add('is-sale-expired');
+      return false;
+    }
+
+    return true;
   }
 
   function updateStickyOffsets() {
