@@ -8,6 +8,9 @@
 {%- endif -%}
 
 <header class="custom-header custom-container">
+  <button class="custom-header__mobile-menu-toggle" type="button" data-mobile-nav-toggle aria-controls="CustomMobileNavigation" aria-expanded="false" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
   <a
     class="header-logo"
     href="{{ section.settings.header_logo_link | default: routes.root_url }}"
