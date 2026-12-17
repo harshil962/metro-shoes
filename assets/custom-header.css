@@ -1402,3 +1402,29 @@
     height: 42px; padding-inline: 12px; border: 1px solid #e8e8e8; background: #fff;
   }
 }
+
+
+/* Mobile hamburger control */
+@media screen and (max-width: 749px) {
+  .custom-header {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-areas: "mobile-menu logo actions" "delivery delivery delivery" "search search search";
+    column-gap: 10px;
+  }
+  .custom-header__mobile-menu-toggle {
+    grid-area: mobile-menu;
+    display: grid;
+    width: 28px;
+    height: 36px;
+    padding: 3px;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #1e1e1e;
+    cursor: pointer;
+  }
+  .custom-header__mobile-menu-toggle svg { display: block; width: 22px; height: 22px; }
+}
+@media screen and (min-width: 750px) {
+  .custom-header__mobile-menu-toggle { display: none; }
+}
