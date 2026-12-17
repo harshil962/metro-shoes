@@ -1091,3 +1091,12 @@ body.custom-nav-scroll-locked {
   .custom-navigation .navigation-inner,
   .custom-navigation__mobile-backdrop { transition: none; }
 }
+
+/* Keep the open mobile drawer above the separate sticky header section.
+   The header section has z-index: 8, while navigation normally sits at 7.
+   Raise only the navigation section while its mobile drawer is open. */
+@media screen and (max-width: 749px) {
+  .shopify-section-group-header-group[data-custom-sticky-section='navigation']:has(.custom-navigation.is-mobile-open) {
+    z-index: 10;
+  }
+}
