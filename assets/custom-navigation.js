@@ -315,6 +315,41 @@
       if (nav.dataset.customNavInit === 'true') return;
       nav.dataset.customNavInit = 'true';
 
+      const mobileNavToggle = document.querySelector('[data-mobile-nav-toggle]');
+      function setMobileNavigationOpen(isOpen) {
+        if (!window.matchMedia('(max-width: 749px)').matches) return;
+        nav.classList.toggle('is-mobile-open', isOpen);
+        if (mobileNavToggle) {
+          mobileNavToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          mobileNavToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        }
+        if (isOpen) lockBodyScroll();
+        else {
+          closeAllItems(nav, null, false);
+          unlockBodyScroll();
+        }
+      }
+      if (mobileNavToggle && mobileNavToggle.dataset.mobileNavBound !== 'true') {
+        mobileNavToggle.dataset.mobileNavBound = 'true';
+        mobileNavToggle.addEventListener('click', function () {
+          setMobileNavigationOpen(!nav.classList.contains('is-mobile-open'));
+        });
+      }
+      nav.querySelectorAll('[data-mobile-nav-close]').forEach(function (closeControl) {
+        closeControl.addEventListener('click', function () { setMobileNavigationOpen(false); });
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && nav.classList.contains('is-mobile-open')) {
+          setMobileNavigationOpen(false);
+        }
+      });
+      nav.addEventListener('click', function (event) {
+        if (event.target.closest('.custom-navigation__mega-menu a')) {
+          setMobileNavigationOpen(false);
+        }
+      });
+
+
       let lastPointerType = '';
 
       nav.addEventListener('pointerdown', function (event) {
