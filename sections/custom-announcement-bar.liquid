@@ -4,19 +4,15 @@
 
 <div
   class="custom-announcement-bar custom-container"
+  role="region"
+  aria-label="Store announcement"
   style="background-color:{{ section.settings.bg_ann_color }}; color:{{ section.settings.text_ann_color }};"
 >
   <div class="custom_inner">
     <div class="announcement-promo">
-      <span class="left-btn-arrow" aria-hidden="true">
-        <svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5.5 0.5L0.5 5.5L5.5 10.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-        </svg>
-      </span>
-
       <div class="ann-content">
         <div class="cont-1-left">
-          <p>{{ section.settings.ann_left_text | upcase }}</p>
+          <p>{{ section.settings.ann_left_text | escape | upcase }}</p>
         </div>
 
         <div class="cont-2-middel">
@@ -46,21 +42,28 @@
         </div>
 
         <div class="cont-3-right">
-          <a href="{{ section.settings.ann_right_link }}">{{ section.settings.ann_right_text | upcase }}</a>
+          {%- if section.settings.ann_right_link != blank -%}
+            <a href="{{ section.settings.ann_right_link }}">{{ section.settings.ann_right_text | escape | upcase }}</a>
+          {%- else -%}
+            <span>{{ section.settings.ann_right_text | escape | upcase }}</span>
+          {%- endif -%}
         </div>
       </div>
 
-      <span class="right-btn-arrow" aria-hidden="true">
-        <svg width="6" height="11" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0.5 0.5L5.5 5.5L0.5 10.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-        </svg>
-      </span>
     </div>
 
     <div class="ann-text display-flex">
-      <a href="{{ section.settings.store_locater_link }}">{{ section.settings.store_locater_text }}</a>
-      <span>|</span>
-      <a href="{{ section.settings.help_link }}">{{ section.settings.help_text }}</a>
+      {%- if section.settings.store_locater_link != blank -%}
+        <a href="{{ section.settings.store_locater_link }}">{{ section.settings.store_locater_text | escape }}</a>
+      {%- else -%}
+        <span>{{ section.settings.store_locater_text | escape }}</span>
+      {%- endif -%}
+      <span class="ann-text__separator" aria-hidden="true">|</span>
+      {%- if section.settings.help_link != blank -%}
+        <a href="{{ section.settings.help_link }}">{{ section.settings.help_text | escape }}</a>
+      {%- else -%}
+        <span>{{ section.settings.help_text | escape }}</span>
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -111,24 +114,24 @@
     {
       "type": "text",
       "id": "ann_right_text",
-      "label": "Shope now Text",
-      "default": "shope now"
+      "label": "Shop now text",
+      "default": "shop now"
     },
     {
       "type": "url",
       "id": "ann_right_link",
-      "label": "Shope now link"
+      "label": "Shop now link"
     },
     {
       "type": "text",
       "id": "store_locater_text",
-      "label": "Store Locater Text",
+      "label": "Store locator text",
       "default": "Store Locater"
     },
     {
       "type": "url",
       "id": "store_locater_link",
-      "label": "Store Locater link"
+      "label": "Store locator link"
     },
     {
       "type": "text",
