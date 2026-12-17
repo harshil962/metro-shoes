@@ -1428,3 +1428,32 @@
 @media screen and (min-width: 750px) {
   .custom-header__mobile-menu-toggle { display: none; }
 }
+
+/* Mobile spacing: keep delivery selector and search control clearly separated. */
+@media screen and (max-width: 749px) {
+  .custom-header {
+    row-gap: 12px;
+  }
+
+  .custom-header .header-delivery {
+    margin: 0;
+  }
+
+  .custom-header .custom-header__search {
+    margin: 0;
+  }
+
+  .custom-header .header-search {
+    gap: 8px;
+  }
+
+  .custom-header .header-search__submit {
+    width: 22px;
+    flex: 0 0 22px;
+  }
+
+  .custom-header .header-search__input {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+}
