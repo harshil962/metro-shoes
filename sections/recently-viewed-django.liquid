@@ -7,7 +7,7 @@
 
 <section
   id="RecentlyViewedDjango-{{ section.id }}"
-  class="recently-viewed-django page-width"
+  class="recently-viewed-django custom-container page-width"
   data-is-dedicated="{% if template.name == 'page' and template.suffix == 'recently-viewed-django' %}true{% else %}false{% endif %}"
   data-currency="{{ cart.currency.iso_code | default: shop.currency | escape }}"
   data-page-url="{{ pages['recently-viewed-django'].url | default: '/pages/recently-viewed' }}"
