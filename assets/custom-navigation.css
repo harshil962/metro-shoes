@@ -946,3 +946,18 @@ body.custom-nav-scroll-locked {
     transition: none;
   }
 }
+
+/* Keep mobile navigation on one swipeable row instead of wrapping */
+@media screen and (max-width: 749px) {
+  .custom-navigation.custom-container { padding: 0 16px; overflow: hidden; }
+  .custom-navigation .navigation-inner { display: block; width: 100%; overflow: hidden; }
+  .custom-navigation__menu {
+    display: flex; flex-wrap: nowrap; width: 100%; gap: 0 20px;
+    overflow-x: auto; overflow-y: hidden; padding: 7px 0 9px;
+    white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .custom-navigation__menu::-webkit-scrollbar { display: none; }
+  .custom-navigation__item { flex: 0 0 auto; }
+  .custom-navigation__link { min-height: 30px; font-size: 11px; }
+  .custom-navigation__toggle { width: 20px; height: 30px; }
+}
