@@ -382,3 +382,32 @@
   .hero-pagination-item { width: 16px; }
   .hero-pagination-item.active { width: 28px; }
 }
+
+/* Mobile hero: portrait composition and readable left-side copy */
+@media screen and (max-width: 749px) {
+  .custom-hero-banner {
+    width: 100%; aspect-ratio: 0.535 / 1; min-height: 0; height: auto;
+  }
+  .custom-hero-banner--mobile-small,
+  .custom-hero-banner--mobile-medium,
+  .custom-hero-banner--mobile-large {
+    aspect-ratio: 0.535 / 1; min-height: 0;
+  }
+  .hero-banner-picture, .hero-banner-img { width: 100%; height: 100%; }
+  .hero-banner-img {
+    object-fit: cover;
+    object-position: var(--hero-mobile-image-position, center center);
+  }
+  .custom-banner_content {
+    top: 25%; left: 6%; right: auto; width: 46%; max-width: 46%;
+  }
+  .banner-logo { width: clamp(76px, 27vw, 100px); margin-bottom: 14px; }
+  .banner-heading { max-width: 100%; }
+  .banner-heading h2 { font-size: clamp(23px, 7vw, 29px); line-height: 1.08; }
+  .banner-desc { margin-top: 10px; max-width: 100%; }
+  .banner-desc p { font-size: 12px; line-height: 1.3; }
+  .banner-button { margin-top: 28px; }
+  .banner-button a {
+    min-width: 112px; min-height: 38px; padding: 0 14px; font-size: 11px;
+  }
+}
