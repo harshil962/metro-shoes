@@ -92,7 +92,19 @@ class CartNotification extends HTMLElement {
   }
 
   getSectionInnerHTML(html, selector = '.shopify-section') {
-    return new DOMParser().parseFromString(html, 'text/html').querySelector(selector).innerHTML;
+    const parsedDocument = new DOMParser().parseFromString(html || '', 'text/html');
+    const selectedElement = selector ? parsedDocument.querySelector(selector) : null;
+
+    if (selectedElement) return selectedElement.innerHTML;
+
+    // Multi-item bundle additions can return section markup where the requested
+    // line-item key is not present. Fall back to the first rendered cart item
+    // instead of dereferencing null and aborting the cart notification update.
+    const firstCartItem = parsedDocument.querySelector('.cart-item');
+    if (firstCartItem) return firstCartItem.outerHTML;
+
+    const sectionElement = parsedDocument.querySelector('.shopify-section');
+    return sectionElement ? sectionElement.innerHTML : '';
   }
 
   handleBodyClick(evt) {
