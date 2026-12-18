@@ -75,29 +75,33 @@
 
   function handleScrollLockWheel(event) {
     if (!isScrollLocked) return;
+
     const megaMenu = event.target.closest('.custom-navigation__mega-menu');
-    if (megaMenu) {
-      const canScroll = megaMenu.scrollHeight > megaMenu.clientHeight;
-      if (canScroll) {
-        const delta = event.deltaY || 0;
-        const atTop = megaMenu.scrollTop <= 0 && delta < 0;
-        const atBottom = megaMenu.scrollTop + megaMenu.clientHeight >= megaMenu.scrollHeight - 1 && delta > 0;
-        if (atTop || atBottom) {
-          event.preventDefault();
-        }
-        return;
-      }
+    const drawer = event.target.closest('.custom-navigation.is-mobile-open .navigation-inner');
+    const scrollAreas = [megaMenu, drawer].filter(Boolean);
+    const delta = event.deltaY || 0;
+
+    for (const area of scrollAreas) {
+      if (area.scrollHeight <= area.clientHeight + 1) continue;
+      const atTop = area.scrollTop <= 0 && delta < 0;
+      const atBottom = area.scrollTop + area.clientHeight >= area.scrollHeight - 1 && delta > 0;
+      if (atTop || atBottom) event.preventDefault();
+      return;
     }
+
     event.preventDefault();
   }
 
   function handleScrollLockTouchMove(event) {
     if (!isScrollLocked) return;
-    const megaMenu = event.target.closest('.custom-navigation__mega-menu');
-    if (megaMenu) {
-      const canScroll = megaMenu.scrollHeight > megaMenu.clientHeight;
-      if (canScroll) return;
-    }
+
+    // Permit native touch scrolling inside the open drawer. Its submenu panels
+    // have their own bounded scroll area; overscroll is contained by CSS.
+    const scrollArea = event.target.closest(
+      '.custom-navigation.is-mobile-open .custom-navigation__mega-menu, .custom-navigation.is-mobile-open .navigation-inner'
+    );
+    if (scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight + 1) return;
+
     event.preventDefault();
   }
 
