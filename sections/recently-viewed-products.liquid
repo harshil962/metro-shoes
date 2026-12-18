@@ -1191,19 +1191,16 @@
         }
       }
 
-      // Wishlist button
+      // Wishlist state is managed centrally by assets/wishlist.js.
+      // Do not attach a local click handler here: stopping propagation prevents
+      // the global handler from saving the product and updating the header count.
       const wishlistBtn = card.querySelector('[data-card-wishlist]');
       if (wishlistBtn) {
         wishlistBtn.dataset.productId = String(product.productId || '');
         wishlistBtn.dataset.productHandle = product.handle || '';
         wishlistBtn.dataset.productTitle = product.title || '';
         wishlistBtn.setAttribute('aria-label', `Add ${product.title || 'Product'} to wishlist`);
-        wishlistBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isPressed = wishlistBtn.getAttribute('aria-pressed') === 'true';
-          wishlistBtn.setAttribute('aria-pressed', isPressed ? 'false' : 'true');
-          wishlistBtn.classList.toggle('is-active', !isPressed);
-        });
+        window.MetroWishlist?.sync(card);
       }
 
       // Vendor | Category line
