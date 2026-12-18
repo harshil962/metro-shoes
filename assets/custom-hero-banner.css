@@ -437,6 +437,12 @@
 }
 
 
+
+/* The hidden attribute must always hide inactive slides, including on mobile. */
+.custom-hero-banner[hidden] {
+  display: none !important;
+}
+
 /* Final responsive hero layout: fluid banner dimensions and compact mobile content. */
 @media screen and (min-width: 750px) and (max-width: 1024px) {
   .custom-hero-banner {
