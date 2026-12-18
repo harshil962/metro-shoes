@@ -10,17 +10,27 @@ function initCategorySliders() {
     slider.dataset.initialized = "true";
 
     function update() {
-      const max = track.scrollWidth - track.clientWidth;
-      const hasOverflow = max > 2;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const currentScroll = Math.max(0, track.scrollLeft);
+      const hasOverflow = maxScroll > 2;
 
-      if (prev) prev.hidden = !hasOverflow || track.scrollLeft <= 2;
-      if (next) next.hidden = !hasOverflow || track.scrollLeft >= max - 2;
+      if (prev) {
+        prev.hidden = !hasOverflow;
+        prev.disabled = !hasOverflow || currentScroll <= 2;
+      }
+
+      if (next) {
+        next.hidden = !hasOverflow;
+        next.disabled = !hasOverflow || currentScroll >= maxScroll - 2;
+      }
     }
 
     function scrollPage(direction) {
       track.scrollBy({
-        left: direction * track.clientWidth * 0.9,
-        behavior: "smooth",
+        left: direction * Math.max(track.clientWidth * 0.8, 160),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
       });
     }
 
@@ -30,16 +40,27 @@ function initCategorySliders() {
     track.addEventListener("scroll", update, { passive: true });
 
     if ("ResizeObserver" in window) {
-      new ResizeObserver(update).observe(track);
+      const resizeObserver = new ResizeObserver(update);
+      resizeObserver.observe(track);
     } else {
       window.addEventListener("resize", update);
     }
 
-    // Images load lazily and can change the scroll width
-    window.addEventListener("load", update);
+    track.querySelectorAll("img").forEach((image) => {
+      if (!image.complete) {
+        image.addEventListener("load", update, { once: true });
+        image.addEventListener("error", update, { once: true });
+      }
+    });
+
     update();
   });
 }
 
-document.addEventListener("DOMContentLoaded", initCategorySliders);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initCategorySliders, { once: true });
+} else {
+  initCategorySliders();
+}
+
 document.addEventListener("shopify:section:load", initCategorySliders);
