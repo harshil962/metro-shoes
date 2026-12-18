@@ -1,0 +1,45 @@
+{%- liquid
+  assign media_mod = index | default: 1 | modulo: 3
+  case media_mod
+    when 1
+      assign media_variant = 'tan'
+    when 2
+      assign media_variant = 'white'
+    else
+      assign media_variant = 'sand'
+  endcase
+
+  assign current_price = product.price | default: 0
+  assign compare_price = product.compare_at_price_max | default: product.compare_at_price | default: 0
+  assign discount_percent = 0
+  if compare_price > current_price and compare_price > 0
+    assign discount_diff = compare_price | minus: current_price | times: 100.0
+    assign discount_percent = discount_diff | divided_by: compare_price | round
+  endif
+  assign card_alt = product.featured_image.alt | default: product.title | default: 'Product image'
+-%}
+<a href="{{ product.url }}" class="search-popup__product-card">
+  <div class="search-popup__product-media search-popup__product-media--{{ media_variant }}">
+    {%- if product.featured_image != blank -%}
+      {{
+        product.featured_image
+        | image_url: width: 320
+        | image_tag: alt: card_alt, loading: 'lazy', width: 160, height: 112
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'search-popup__product-placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="search-popup__product-info">
+    <span class="search-popup__product-title">{{ product.title | escape }}</span>
+    <div class="search-popup__price-row">
+      <span class="search-popup__price">{{ current_price | money_without_trailing_zeros }}</span>
+      {%- if compare_price > current_price and current_price > 0 -%}
+        <span class="search-popup__compare-price">MRP: {{ compare_price | money_without_trailing_zeros }}</span>
+      {%- endif -%}
+    </div>
+    {%- if discount_percent > 0 -%}
+      <span class="search-popup__discount">{{ discount_percent }}% OFF</span>
+    {%- endif -%}
+  </div>
+</a>
