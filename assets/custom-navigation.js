@@ -331,9 +331,12 @@
           mobileNavToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
           mobileNavToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
         }
-        if (isOpen) lockBodyScroll();
-        else {
-          closeAllItems(nav, null, false);
+        if (isOpen) {
+          // Every drawer opening starts with all submenu levels collapsed.
+          closeAllItems(nav, null, true);
+          lockBodyScroll();
+        } else {
+          closeAllItems(nav, null, true);
           unlockBodyScroll();
         }
       }
