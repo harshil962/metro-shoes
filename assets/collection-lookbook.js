@@ -18,7 +18,7 @@
       const total = slides.length;
       const maxBehind = 4;
 
-      const syncProduct = (slide) => {
+      const syncProduct = (slide, shouldScroll = false) => {
         const handle = slide.getAttribute("data-product-handle");
         const cards = Array.from(list.querySelectorAll(".clb__card"));
         cards.forEach((card) => card.classList.remove("is-highlight"));
@@ -29,6 +29,7 @@
 
         target.classList.add("is-highlight");
         if (window.matchMedia("(max-width: 749px)").matches) {
+          if (!shouldScroll) return;
           list.scrollTo({
             left:
               target.offsetLeft -
@@ -47,7 +48,7 @@
         }
       };
 
-      const render = () => {
+      const render = (shouldScrollProduct = false) => {
         slides.forEach((slide, index) => {
           // Circular depth: 0 is active, 1 is 1st behind, 2 is 2nd behind, etc.
           const depth = (index - active + total) % total;
@@ -67,12 +68,12 @@
         previous.disabled = false;
         next.disabled = false;
 
-        syncProduct(slides[active]);
+        syncProduct(slides[active], shouldScrollProduct);
       };
 
-      const go = (index) => {
+      const go = (index, shouldScrollProduct = true) => {
         active = ((index % total) + total) % total;
-        render();
+        render(shouldScrollProduct);
       };
 
       previous.addEventListener("click", () => go(active - 1));
@@ -106,7 +107,7 @@
         if (index >= 0) go(index);
       });
 
-      go(0);
+      go(0, false);
     });
   };
 
