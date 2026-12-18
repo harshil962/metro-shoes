@@ -1,0 +1,30 @@
+.page-industries-grid-template {
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+
+}
+
+.page-industries-image-template img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.page-industries-stats-template {
+
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+
+}
+
+.page-industries-stat-template {
+
+    display: flex;
+    flex-direction: column;
+
+}
