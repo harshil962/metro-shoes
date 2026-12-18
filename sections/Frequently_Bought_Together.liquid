@@ -95,7 +95,7 @@
 
               <div class="frequently-card__price-row">
                 <span class="frequently-card__selling-price selling-price">
-                  ₹ {{ current_variant.price | divided_by: 100 }}
+                  ₹ {{ current_variant.price | divided_by: 100.0 | round }}
                 </span>
 
                 {% assign has_compare = false %}
@@ -109,7 +109,7 @@
                     style="display: none;"
                   {% endunless %}
                 >
-                  MRP: ₹ {{ current_variant.compare_at_price | divided_by: 100 }}
+                  MRP: ₹ {{ current_variant.compare_at_price | divided_by: 100.0 | round }}
                 </span>
 
                 {% assign discount = current_variant.compare_at_price | minus: current_variant.price %}
@@ -309,7 +309,7 @@
 
             <div class="frequently-card__price-row">
               <span class="frequently-card__selling-price selling-price">
-                ₹ {{ rec_variant.price | divided_by: 100 }}
+                ₹ {{ rec_variant.price | divided_by: 100.0 | round }}
               </span>
 
               {% assign rec_has_compare = false %}
@@ -323,7 +323,7 @@
                   style="display: none;"
                 {% endunless %}
               >
-                MRP: ₹ {{ rec_variant.compare_at_price | divided_by: 100 }}
+                MRP: ₹ {{ rec_variant.compare_at_price | divided_by: 100.0 | round }}
               </span>
 
               {% assign discount = rec_variant.compare_at_price | minus: rec_variant.price %}
@@ -470,7 +470,7 @@
             <span class="frequently-summary-label">
               Total MRP <span id="total-mrp-count" class="frequently-summary-count">({{ initial_count }}items)</span>
             </span>
-            <span id="total-price" class="frequently-summary-val">₹ {{ initial_total | divided_by: 100 }}</span>
+            <span id="total-price" class="frequently-summary-val">₹ {{ initial_total | divided_by: 100.0 | round }}</span>
           </div>
 
           <div class="frequently-summary-row">
@@ -482,7 +482,7 @@
 
           <div class="frequently-summary-row frequently-summary-final">
             <span class="frequently-summary-label-bold">You Pay Only</span>
-            <strong id="pay-price" class="frequently-summary-val-bold">₹ {{ initial_pay | divided_by: 100 }}</strong>
+            <strong id="pay-price" class="frequently-summary-val-bold">₹ {{ initial_pay | divided_by: 100.0 | round }}</strong>
           </div>
 
           <button
