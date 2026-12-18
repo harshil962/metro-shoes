@@ -911,13 +911,24 @@
       "settings": {
         "include_margins": true
       }
+    },
+    "about_us_AkQMj3": {
+      "type": "about-us",
+      "name": "About us",
+      "settings": {
+        "heading": "About us",
+        "text": "<p>Founded in 1994, Page has spent over three decades bringing the world’s most trusted brands to millions.</p>",
+        "button_label": "Read more",
+        "button_link": ""
+      }
     }
   },
   "order": [
     "featured_collection",
-    "category_slider_CkfFFb",
     "custom_hero_banner_B7jpkn",
+    "category_slider_CkfFFb",
     "custom_offer_section_tia8xE",
+    "about_us_AkQMj3",
     "custom_product_section_1_UiFE4r",
     "recently_viewed_products_LRTrUJ",
     "shoe_type_collections_iLyhfz",
