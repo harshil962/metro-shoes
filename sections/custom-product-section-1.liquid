@@ -39,12 +39,6 @@
         aria-label="{{ section.settings.heading | default: 'Customer favorites' | escape }}"
       >
         {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
-          {%- assign color_option = product.options_by_name.Color | default: product.options_by_name.Colour -%}
-          {%- assign card_alt = product.featured_image.alt | default: product.title -%}
-          {%- assign rating = product.metafields.reviews.rating.value -%}
-          {%- assign rating_count = product.metafields.reviews.rating_count.value -%}
-          {%- assign subtitle = product.metafields.custom.subtitle.value -%}
-          {%- assign monthly_views = product.metafields.custom.monthly_views.value -%}
           {%- assign delivery_text = product.metafields.custom.delivery_estimate.value -%}
 
           {%- assign badge_text = '' -%}
@@ -82,7 +76,7 @@
             {%- assign card_delivery_fallback = delivery_ts | date: '%a, %d %b' -%}
           {%- endif -%}
 
-          {% render 'custom-product-card',
+          {% render 'product-card',
             product: product,
             show_rating: section.settings.show_rating,
             delivery_text: card_delivery_fallback,

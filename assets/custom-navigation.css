@@ -946,3 +946,157 @@ body.custom-nav-scroll-locked {
     transition: none;
   }
 }
+
+/* Keep mobile navigation on one swipeable row instead of wrapping */
+@media screen and (max-width: 749px) {
+  .custom-navigation.custom-container { padding: 0 16px; overflow: hidden; }
+  .custom-navigation .navigation-inner { display: block; width: 100%; overflow: hidden; }
+  .custom-navigation__menu {
+    display: flex; flex-wrap: nowrap; width: 100%; gap: 0 20px;
+    overflow-x: auto; overflow-y: hidden; padding: 7px 0 9px;
+    white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .custom-navigation__menu::-webkit-scrollbar { display: none; }
+  .custom-navigation__item { flex: 0 0 auto; }
+  .custom-navigation__link { min-height: 30px; font-size: 11px; }
+  .custom-navigation__toggle { width: 20px; height: 30px; }
+}
+
+
+/* Mobile navigation opens as a drawer from the header hamburger */
+.custom-navigation__mobile-backdrop,
+.custom-navigation__mobile-heading { display: none; }
+
+@media screen and (max-width: 749px) {
+  .custom-navigation.custom-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: block;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    visibility: hidden;
+    pointer-events: none;
+    transform: none;
+  }
+  .custom-navigation.is-mobile-open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .custom-navigation__mobile-backdrop {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgb(0 0 0 / 42%);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .custom-navigation.is-mobile-open .custom-navigation__mobile-backdrop { opacity: 1; }
+  .custom-navigation .navigation-inner {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: min(340px, 88vw);
+    height: 100%;
+    padding: 0 18px 28px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: 8px 0 28px rgb(0 0 0 / 12%);
+    transform: translateX(-105%);
+    transition: transform 220ms ease;
+    -webkit-overflow-scrolling: touch;
+  }
+  .custom-navigation.is-mobile-open .navigation-inner { transform: translateX(0); }
+  .custom-navigation__mobile-heading {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ededed;
+    background: #fff;
+    color: #222;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+  }
+  .custom-navigation__mobile-heading button {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: #222;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .custom-navigation .navigation-inner .custom-navigation__menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    padding: 8px 0 24px;
+    overflow: visible;
+    white-space: normal;
+  }
+  .custom-navigation .custom-navigation__item {
+    width: 100%;
+    border-bottom: 1px solid #ededed;
+  }
+  .custom-navigation .custom-navigation__item-head {
+    min-height: 48px;
+    justify-content: space-between;
+  }
+  .custom-navigation .custom-navigation__link {
+    min-height: 48px;
+    flex: 1 1 auto;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .custom-navigation .custom-navigation__toggle {
+    width: 40px;
+    height: 44px;
+  }
+  .custom-navigation .custom-navigation__toggle svg { width: 12px; height: 8px; }
+  .custom-navigation .custom-navigation__mega-menu {
+    position: static;
+    width: 100%;
+    max-height: none;
+    margin: 0 0 12px;
+    padding: 12px;
+    overflow: visible;
+    border: 1px solid #ededed;
+    border-radius: 8px;
+    box-shadow: none;
+    transform: none;
+  }
+  .custom-navigation .custom-navigation__backdrop { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .custom-navigation .navigation-inner,
+  .custom-navigation__mobile-backdrop { transition: none; }
+}
+
+/* Keep the open mobile drawer above the separate sticky header section.
+   The header section has z-index: 8, while navigation normally sits at 7.
+   Raise only the navigation section while its mobile drawer is open. */
+@media screen and (max-width: 749px) {
+  .shopify-section-group-header-group[data-custom-sticky-section='navigation']:has(.custom-navigation.is-mobile-open) {
+    z-index: 10;
+  }
+}

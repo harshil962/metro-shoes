@@ -7,7 +7,7 @@
 
 <section
   id="RecentlyViewedDjango-{{ section.id }}"
-  class="recently-viewed-django page-width"
+  class="recently-viewed-django custom-container page-width"
   data-is-dedicated="{% if template.name == 'page' and template.suffix == 'recently-viewed-django' %}true{% else %}false{% endif %}"
   data-currency="{{ cart.currency.iso_code | default: shop.currency | escape }}"
   data-page-url="{{ pages['recently-viewed-django'].url | default: '/pages/recently-viewed' }}"
@@ -28,6 +28,9 @@
     <h2 class="recently-viewed-django__details-heading" data-rv-details-heading></h2>
     <div class="recently-viewed-django__products" data-rv-products></div>
   </div>
+  <template data-rv-product-card-template>
+    {% render 'product-card', is_template: true, class: 'recently-viewed-django__product', wishlist_view_button: true, show_rating: false %}
+  </template>
 </section>
 
 <style>
@@ -175,6 +178,7 @@
     const detailsEl = root.querySelector('[data-rv-details]');
     const detailsHeading = root.querySelector('[data-rv-details-heading]');
     const productsEl = root.querySelector('[data-rv-products]');
+    const productCardTemplate = root.querySelector('[data-rv-product-card-template]');
     const pageUrl = root.dataset.pageUrl || '/pages/recently-viewed';
     const currency = root.dataset.currency || 'INR';
     let categoryGroups = [];
@@ -269,47 +273,90 @@
     }
 
     function makeProductCard(historyProduct) {
-      const card = makeElement('article', 'recently-viewed-django__product');
-      card.appendChild(makeElement('p', 'rv-product__loading', 'Loading full product details from Shopify...'));
+      const loadingCard = makeElement('article', 'recently-viewed-django__product');
+      loadingCard.appendChild(makeElement('p', 'rv-product__loading', 'Loading full product details from Shopify...'));
 
       fetchShopifyProduct(historyProduct).then(product => {
-        card.replaceChildren();
-        const productUrl = '/products/' + encodeURIComponent(product.handle);
-        const mainImage = makeElement('img', 'rv-product__main-image');
-        mainImage.src = product.featured_image || (product.images && product.images[0]) || historyProduct.image || '';
-        mainImage.alt = product.title || historyProduct.title || '';
-        mainImage.loading = 'lazy';
-        card.appendChild(mainImage);
+        if (!productCardTemplate) throw new Error('Shared product-card template is missing');
 
+        const fragment = productCardTemplate.content.cloneNode(true);
+        const card = fragment.querySelector('[data-product-card]');
+        if (!card) throw new Error('Shared product-card markup is missing');
+
+        const productUrl = '/products/' + encodeURIComponent(product.handle);
+        const mainImage = card.querySelector('[data-card-image]');
+        const imageUrl = product.featured_image || (product.images && product.images[0]) || historyProduct.image || '';
+        card.dataset.productId = String(product.id || historyProduct.product_id || '');
+        card.dataset.productHandle = product.handle || historyProduct.handle || '';
+
+        card.querySelectorAll('[data-card-link], [data-card-view-link]').forEach(link => {
+          link.href = productUrl;
+        });
+
+        if (mainImage) {
+          mainImage.src = imageUrl;
+          mainImage.alt = product.title || historyProduct.title || '';
+        }
+
+        const title = card.querySelector('[data-card-title]');
+        if (title) title.textContent = product.title || historyProduct.title || 'Product';
+
+        const vendor = card.querySelector('[data-card-vendor]');
+        if (vendor) {
+          vendor.textContent = product.vendor || '';
+          vendor.hidden = !product.vendor;
+        }
+
+        const price = card.querySelector('[data-card-current-price]');
+        if (price) price.textContent = money(Number(product.price || 0) / 100, currency);
+
+        const comparePrice = card.querySelector('[data-card-compare-price]');
+        const discount = card.querySelector('[data-card-discount]');
+        const updatePrice = (variant) => {
+          const current = Number(variant ? variant.price : product.price) || 0;
+          const compare = Number(variant ? variant.compare_at_price : product.compare_at_price) || 0;
+          if (price) price.textContent = money(current / 100, currency);
+          if (comparePrice) {
+            comparePrice.textContent = compare > current ? 'MRP: ' + money(compare / 100, currency) : '';
+            comparePrice.style.display = compare > current ? '' : 'none';
+          }
+          if (discount) {
+            const percent = compare > current ? Math.round(((compare - current) / compare) * 100) : 0;
+            discount.textContent = percent ? percent + '% OFF' : '';
+            discount.style.display = percent ? '' : 'none';
+          }
+        };
+        updatePrice(null);
+
+        const extra = card.querySelector('[data-card-extra]');
+        if (extra) {
+          if (product.type) extra.appendChild(makeElement('p', 'rv-product__meta', 'Product type: ' + product.type));
+          if (Array.isArray(product.options) && product.options.length) {
+            extra.appendChild(makeElement('p', 'rv-product__meta', 'Options: ' + product.options.join(', ')));
+          }
+          if (product.tags && product.tags.length) {
+            extra.appendChild(makeElement('p', 'rv-product__meta', 'Tags: ' + product.tags.join(', ')));
+          }
+          if (product.description) {
+            const descriptionText = String(product.description).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+            extra.appendChild(makeElement('p', 'rv-product__description', descriptionText));
+          }
+        }
+
+        const media = card.querySelector('.favorite-card__media');
         const gallery = makeElement('div', 'rv-product__gallery');
         (product.images || []).forEach((imageUrl, index) => {
           const thumb = makeElement('img', 'rv-product__thumb');
           thumb.src = imageUrl;
           thumb.alt = (product.title || 'Product') + ' image ' + (index + 1);
           thumb.loading = 'lazy';
-          thumb.addEventListener('click', () => { mainImage.src = imageUrl; });
+          thumb.addEventListener('click', () => { if (mainImage) mainImage.src = imageUrl; });
           gallery.appendChild(thumb);
         });
-        if (gallery.childElementCount) card.appendChild(gallery);
-
-        card.appendChild(makeElement('h3', 'recently-viewed-django__product-title', product.title || historyProduct.title || 'Product'));
-        if (product.vendor) card.appendChild(makeElement('p', 'rv-product__meta', 'Brand: ' + product.vendor));
-        if (product.type) card.appendChild(makeElement('p', 'rv-product__meta', 'Product type: ' + product.type));
-
-        const price = makeElement('p', 'recently-viewed-django__product-price', money(product.price / 100, currency));
-        card.appendChild(price);
-        if (product.compare_at_price && product.compare_at_price > product.price) {
-          card.appendChild(makeElement('p', 'rv-product__meta', 'Compare at: ' + money(product.compare_at_price / 100, currency)));
-        }
-
-        const options = Array.isArray(product.options) ? product.options : [];
-        if (options.length) {
-          card.appendChild(makeElement('p', 'rv-product__meta',
-            'Options: ' + options.map(option => option.name + ' (' + option.values.join(', ') + ')').join(' · ')));
-        }
+        if (media && gallery.childElementCount) media.insertAdjacentElement('afterend', gallery);
 
         const variants = Array.isArray(product.variants) ? product.variants : [];
-        if (variants.length) {
+        if (extra && variants.length) {
           const selector = makeElement('select', 'rv-product__variant-select');
           selector.setAttribute('aria-label', 'Choose product variant');
           variants.forEach((variant, index) => {
@@ -317,45 +364,45 @@
             option.value = String(index);
             option.textContent = variant.title + ' — ' + money(variant.price / 100, currency) +
               (variant.available ? ' · In stock' : ' · Sold out');
+            if (variant.id === product.selected_or_first_available_variant_id) option.selected = true;
             selector.appendChild(option);
           });
           const variantInfo = makeElement('p', 'rv-product__variant-info');
-          function updateVariant() {
+          const updateVariant = () => {
             const variant = variants[Number(selector.value)];
             if (!variant) return;
             variantInfo.textContent = 'Variant ID: ' + variant.id +
               (variant.sku ? ' · SKU: ' + variant.sku : '') +
               ' · ' + (variant.available ? 'Available' : 'Sold out');
-            price.textContent = money(variant.price / 100, currency);
-            if (variant.featured_image && variant.featured_image.src) mainImage.src = variant.featured_image.src;
-          }
+            updatePrice(variant);
+            if (variant.featured_image && variant.featured_image.src && mainImage) {
+              mainImage.src = variant.featured_image.src;
+            }
+          };
           selector.addEventListener('change', updateVariant);
-          card.appendChild(selector);
-          card.appendChild(variantInfo);
+          extra.appendChild(selector);
+          extra.appendChild(variantInfo);
+          const availableIndex = variants.findIndex(variant => variant.available);
+          if (availableIndex >= 0 && !variants.some(variant => variant.id === product.selected_or_first_available_variant_id)) {
+            selector.value = String(availableIndex);
+          }
           updateVariant();
         }
 
-        if (product.tags && product.tags.length) {
-          card.appendChild(makeElement('p', 'rv-product__meta', 'Tags: ' + product.tags.join(', ')));
-        }
-        if (product.description) {
-          const descriptionText = String(product.description).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-          card.appendChild(makeElement('p', 'rv-product__description', descriptionText));
-        }
-        const viewLink = makeElement('a', 'rv-product__view-link', 'View product on Shopify');
-        viewLink.href = productUrl;
-        card.appendChild(viewLink);
+        const viewLink = card.querySelector('[data-card-view-link]');
+        if (viewLink) viewLink.textContent = 'View product on Shopify';
+        loadingCard.replaceWith(card);
       }).catch(error => {
         console.error('[Recently Viewed Django] Shopify product fetch failed:', error);
-        card.replaceChildren(
+        loadingCard.replaceChildren(
           makeElement('p', 'recently-viewed-django__product-title', historyProduct.title || 'Product'),
           makeElement('p', 'rv-product__meta', 'Live Shopify details could not be loaded.')
         );
         const link = makeElement('a', 'rv-product__view-link', 'Open product');
         link.href = historyProduct.product_url || '/products/' + encodeURIComponent(historyProduct.handle || '');
-        card.appendChild(link);
+        loadingCard.appendChild(link);
       });
-      return card;
+      return loadingCard;
     }
 
     function selectCategory(group, selectedCard) {

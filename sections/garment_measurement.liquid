@@ -5,7 +5,7 @@
 {% assign inch_measurements = product.metafields.custom.garment_measurements_inches.value %}
 
 {% if cm_measurements != blank or inch_measurements != blank %}
-  <section class="garment-measurement page-width">
+  <section class="garment-measurement custom-container page-width">
     <h2 class="garment-measurement__heading">
       {{ section.settings.heading | escape }}
     </h2>

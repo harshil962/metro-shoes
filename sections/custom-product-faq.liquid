@@ -18,7 +18,7 @@
 {% assign faq_content = product.metafields.custom.faq_content.value %}
 
 {% if faq_content != blank %}
-  <div class="custom-product-faq page-width section-{{ section.id }}-padding">
+  <div class="custom-product-faq custom-container page-width section-{{ section.id }}-padding">
     {% if faq_title != blank %}
       <h2 class="faq-heading">{{ faq_title }}</h2>
     {% endif %}
@@ -52,7 +52,7 @@
     </div>
   </div>
 {% elsif request.design_mode %}
-  <div class="custom-product-faq page-width section-{{ section.id }}-padding">
+  <div class="custom-product-faq custom-container page-width section-{{ section.id }}-padding">
     {% if faq_title != blank %}
       <h2 class="faq-heading">{{ faq_title }}</h2>
     {% endif %}

@@ -32,7 +32,7 @@
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
         <span id="desktop-login-title" class="desktop-login-dialog__title">
-          {{ section.settings.login_modal_title | default: 'LOGIN' }}
+          {{ settings.login_modal_title | default: 'LOGIN' }}
         </span>
       </div>
       <button
@@ -65,7 +65,7 @@
       {%- endif -%}
       <p class="desktop-login-dialog__subtitle">
         {{
-          section.settings.login_modal_subtitle
+          settings.login_modal_subtitle
           | default: 'Login/Signup to use Loyalty points on this Purchase'
         }}
       </p>

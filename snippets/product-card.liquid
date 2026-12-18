@@ -1,0 +1,353 @@
+{%- comment -%}
+  Renders the shared Metro product card used across product-listing surfaces.
+
+  Accepts:
+  - product: {Object} Shopify Product drop (optional)
+  - card_product: {Object} Alias for product (optional)
+  - is_template: {Boolean} If true, outputs template structure with data hooks for JS cloning (optional)
+  - id: {String|Number} Product ID override (optional)
+  - handle: {String} Product handle override (optional)
+  - url: {String} Product URL override (optional)
+  - image: {String|Object} Featured image drop or URL override (optional)
+  - alt: {String} Image alt text override (optional)
+  - vendor: {String} Vendor override (optional)
+  - category: {String} Category or product type override (optional)
+  - title: {String} Product title override (optional)
+  - subtitle: {String} Subtitle override (optional)
+  - price: {Number} Price in cents or store currency format (optional)
+  - compare_at_price: {Number} Compare at / MRP in cents (optional)
+  - rating: {Number} Rating value, e.g. 4.8 (optional)
+  - rating_count: {Number} Review count, e.g. 780 (optional)
+  - monthly_views: {String} E.g. "+70k people viewed this month" (optional)
+  - delivery_text: {String} E.g. "Thu, 24 Sep" (optional)
+  - badge_text: {String} E.g. "Best Seller", "Price Drop", "New Arrival", "Trending" (optional)
+  - badge_type: {String} E.g. "bestseller", "pricedrop", "newarrival", "trending" (optional)
+  - badge_background: {String} Custom badge background color (optional)
+  - badge_color: {String} Custom badge text color (optional)
+  - show_rating: {Boolean} Whether to show rating (default: true)
+  - active_border: {Boolean} Whether card has active selection border (default: false)
+  - class: {String} Extra CSS classes (optional)
+{%- endcomment -%}
+
+{%- liquid
+  assign target_product = card_product | default: product
+  assign is_tmpl = is_template | default: false
+
+  if is_tmpl == false
+    assign card_id = id | default: target_product.id
+    assign card_handle = handle | default: target_product.handle
+    assign card_url = url | default: target_product.url
+
+    assign card_image = image | default: target_product.featured_image
+    assign card_alt = alt | default: card_image.alt | default: target_product.title | default: title | default: 'Product image'
+
+    assign card_vendor = vendor | default: target_product.vendor | default: shop.name
+    assign card_category = category | default: target_product.type
+
+    assign card_title = title | default: target_product.title
+    assign card_subtitle = subtitle | default: target_product.metafields.custom.subtitle.value
+
+    assign show_card_rating = true
+    if show_rating == false
+      assign show_card_rating = false
+    endif
+
+    assign rating_obj = target_product.metafields.reviews.rating.value
+    assign card_rating = rating | default: rating_obj.rating | default: rating_obj
+    assign card_rating_count = rating_count | default: target_product.metafields.reviews.rating_count.value
+
+    assign card_price = price | default: target_product.price | default: 0
+    assign card_compare_price = compare_at_price | default: target_product.compare_at_price_max | default: target_product.compare_at_price | default: 0
+
+    assign discount_percent = 0
+    if card_compare_price > card_price and card_compare_price > 0
+      assign discount_diff = card_compare_price | minus: card_price | times: 100.0
+      assign discount_percent = discount_diff | divided_by: card_compare_price | round
+    endif
+
+    assign card_views = monthly_views | default: target_product.metafields.custom.monthly_views.value
+    assign card_delivery = delivery_text | default: target_product.metafields.custom.delivery_estimate.value
+
+    assign card_badge = badge_text
+    assign card_badge_bg = badge_background
+    assign card_badge_fg = badge_color
+    assign card_badge_cls = ''
+
+    if card_badge == blank and target_product != blank
+      for tag in target_product.tags
+        assign normalized_tag = tag | downcase
+        if normalized_tag == 'best seller' or normalized_tag == 'best-seller'
+          assign card_badge = 'Best Seller'
+          assign card_badge_cls = 'favorite-card__badge--bestseller'
+          break
+        elsif normalized_tag == 'price drop' or normalized_tag == 'price-drop'
+          assign card_badge = 'Price Drop'
+          assign card_badge_cls = 'favorite-card__badge--pricedrop'
+          break
+        elsif normalized_tag == 'new arrival' or normalized_tag == 'new-arrival'
+          assign card_badge = 'New Arrival'
+          assign card_badge_cls = 'favorite-card__badge--newarrival'
+          break
+        elsif normalized_tag == 'trending'
+          assign card_badge = 'Trending'
+          assign card_badge_cls = 'favorite-card__badge--trending'
+          break
+        endif
+      endfor
+    endif
+
+    if badge_type != blank
+      assign card_badge_cls = 'favorite-card__badge--' | append: badge_type
+    endif
+
+    assign color_option = target_product.options_by_name.Color | default: target_product.options_by_name.Colour
+  endif
+-%}
+
+{% if is_tmpl %}
+  <article
+    class="favorite-card{% if class != blank %} {{ class }}{% endif %}"
+    data-product-card
+    data-product-id=""
+    data-product-handle=""
+  >
+    <div class="favorite-card__media">
+      <a class="favorite-card__image-link" href="#" data-card-link data-card-url aria-label="Product image">
+        <img
+          class="favorite-card__image"
+          data-card-image
+          alt=""
+          loading="lazy"
+          width="342"
+          height="328"
+        >
+      </a>
+      <span class="favorite-card__rating" data-card-rating style="display: none;">
+        <span data-card-rating-val></span>
+        <span class="favorite-card__star" aria-hidden="true">★</span>
+        <span class="favorite-card__rating-sep">|</span>
+        <span class="favorite-card__rating-count" data-card-rating-count></span>
+      </span>
+    </div>
+
+    <div class="favorite-card__actions">
+      <div class="favorite-card__swatches" data-card-swatches style="display: none;"></div>
+{% if wishlist_remove %}
+      <button
+        type="button"
+        class="wishlist-card__remove"
+        data-wishlist-remove
+        data-product-handle=""
+        data-product-id=""
+        aria-label="Remove product from wishlist"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      {% else %}
+      <button
+        type="button"
+        class="favorite-card__wishlist"
+        data-card-wishlist
+        data-wishlist-button
+        data-wishlist-toggle
+        aria-label="Add to wishlist"
+        aria-pressed="false"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+        </svg>
+      </button>
+      {% endif %}
+    </div>
+
+    <div class="favorite-card__details">
+      <p class="favorite-card__vendor" data-card-vendor>METRO | SHOES</p>
+      <a class="favorite-card__title" href="#" data-card-link data-card-url data-card-title>Product Title</a>
+      <div class="favorite-card__price">
+        <span class="favorite-card__current-price" data-card-current-price></span>
+        <s class="favorite-card__compare-price" data-card-compare-price style="display: none;"></s>
+        <span class="favorite-card__discount" data-card-discount style="display: none;"></span>
+      </div>
+      <p class="favorite-card__meta favorite-card__views" data-card-views style="display: none;"></p>
+      <p class="favorite-card__meta favorite-card__delivery" data-card-delivery-wrap style="display: none;">
+        Get it by <span class="favorite-card__delivery-date" data-card-delivery></span>
+      </p>
+      <div data-card-extra></div>
+      <span class="favorite-card__badge" data-card-badge style="display: none;"></span>
+      {% if wishlist_view_button %}
+        <a href="#" class="wishlist-card__btn" data-card-view-link>View Product</a>
+      {% endif %}
+    </div>
+  </article>
+{% else %}
+  <article
+    class="favorite-card{% if active_border %} is-active-selected{% endif %}{% if class != blank %} {{ class }}{% endif %}"
+    data-product-id="{{ card_id }}"
+    data-product-handle="{{ card_handle }}"
+  >
+    <div class="favorite-card__media">
+      <a class="favorite-card__image-link" href="{{ card_url }}" aria-label="{{ card_title | escape }}">
+        {% if card_image != blank %}
+          {% if card_image.width != blank %}
+            {{
+              card_image
+              | image_url: width: 720
+              | image_tag:
+                class: 'favorite-card__image',
+                loading: 'lazy',
+                widths: '240, 360, 540, 720',
+                sizes: '(min-width: 990px) 22vw, (min-width: 750px) 30vw, 70vw',
+                alt: card_alt
+            }}
+          {% else %}
+            <img
+              class="favorite-card__image"
+              src="{{ card_image }}"
+              alt="{{ card_alt | escape }}"
+              loading="lazy"
+              width="342"
+              height="328"
+            >
+          {% endif %}
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'favorite-card__image favorite-card__placeholder' }}
+        {% endif %}
+      </a>
+
+      {% if show_card_rating and card_rating != blank %}
+        <span class="favorite-card__rating">
+          <span>{{ card_rating | round: 1 }}</span>
+          <span class="favorite-card__star" aria-hidden="true">★</span>
+          {% if card_rating_count != blank %}
+            <span class="favorite-card__rating-sep">|</span>
+            <span class="favorite-card__rating-count">{{ card_rating_count }}</span>
+          {% endif %}
+        </span>
+      {% endif %}
+    </div>
+
+    <div class="favorite-card__actions">
+      {% if color_option != blank and color_option.values.size > 0 %}
+        <div class="favorite-card__swatches" aria-label="Available colors">
+          {% for color_value in color_option.values limit: 3 %}
+            {%- assign color_name = color_value | append: '' -%}
+            {%- assign color_variant = blank -%}
+            {%- case color_option.position -%}
+              {%- when 1 -%}
+                {%- assign color_variant = target_product.variants | where: 'option1', color_name | first -%}
+              {%- when 2 -%}
+                {%- assign color_variant = target_product.variants | where: 'option2', color_name | first -%}
+              {%- when 3 -%}
+                {%- assign color_variant = target_product.variants | where: 'option3', color_name | first -%}
+            {%- endcase -%}
+            <a
+              class="favorite-card__swatch{% if forloop.first %} is-active{% endif %}"
+              href="{{ card_url }}{% if color_variant != blank %}?variant={{ color_variant.id }}{% endif %}"
+              aria-label="{{ color_name | escape }}"
+            >
+              {% if color_variant.featured_image != blank %}
+                {{
+                  color_variant.featured_image
+                  | image_url: width: 100
+                  | image_tag: loading: 'lazy', alt: color_name
+                }}
+              {% elsif color_value.swatch.color != blank %}
+                <span style="background-color: {{ color_value.swatch.color }};"></span>
+              {% else %}
+                <span class="favorite-card__swatch-fallback"></span>
+              {% endif %}
+            </a>
+          {% endfor %}
+          {% if color_option.values.size > 3 %}
+            <span class="favorite-card__swatch-count">+{{ color_option.values.size | minus: 3 }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <button
+        type="button"
+        class="favorite-card__wishlist"
+        data-wishlist-button
+        data-wishlist-toggle
+        data-product-id="{{ card_id }}"
+        data-product-handle="{{ card_handle }}"
+        data-product-title="{{ card_title | escape }}"
+        aria-pressed="false"
+        aria-label="Add {{ card_title | escape }} to wishlist"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="favorite-card__details">
+      <p class="favorite-card__vendor">
+        {%- if card_vendor != blank -%}{{- card_vendor | escape -}}{%- else -%}{{- shop.name | escape -}}{%- endif -%}
+        {%- if card_category != blank %} | {{ card_category | escape }}{%- endif -%}
+      </p>
+
+      <a class="favorite-card__title" href="{{ card_url }}">
+        {%- if card_subtitle != blank -%}{{- card_subtitle | escape -}}{%- else -%}{{- card_title | escape -}}{%- endif -%}
+      </a>
+
+      <div class="favorite-card__price">
+        <span class="favorite-card__current-price">{{ card_price | money_without_trailing_zeros }}</span>
+        {% if card_compare_price > card_price and card_price > 0 %}
+          <s class="favorite-card__compare-price">MRP: {{ card_compare_price | money_without_trailing_zeros }}</s>
+          <span class="favorite-card__discount">{{ discount_percent }}% OFF</span>
+        {% endif %}
+      </div>
+
+      {% if card_views != blank %}
+        <p class="favorite-card__meta favorite-card__views">
+          {% if card_views contains 'people viewed' %}
+            {{ card_views | escape }}
+          {% else %}
+            {{ card_views | escape }} people viewed this month
+          {% endif %}
+        </p>
+      {% endif %}
+
+      {% if card_delivery != blank %}
+        <p class="favorite-card__meta favorite-card__delivery">
+          Get it by <span class="favorite-card__delivery-date">{{ card_delivery | escape }}</span>
+        </p>
+      {% endif %}
+
+      {% if card_badge != blank %}
+        <span
+          class="favorite-card__badge{% if card_badge_cls != blank %} {{ card_badge_cls }}{% endif %}"
+          {% if card_badge_bg != blank or card_badge_fg != blank %}
+            style="{% if card_badge_bg != blank %}--badge-background: {{ card_badge_bg }};{% endif %}{% if card_badge_fg != blank %}--badge-color: {{ card_badge_fg }};{% endif %}"
+          {% endif %}
+        >
+          {{ card_badge | escape }}
+        </span>
+      {% endif %}
+    </div>
+  </article>
+{% endif %}

@@ -15,7 +15,7 @@
 {%- endstyle -%}
 
 <div
-  class="main-wishlist page-width custom-container section-{{ section.id }}-padding"
+  class="main-wishlist custom-container page-width custom-container section-{{ section.id }}-padding"
   data-wishlist-section="{{ section.id }}"
   data-currency-symbol="{{ cart.currency.symbol | default: '₹' }}"
   data-root-url="{{ routes.root_url }}"
@@ -34,6 +34,9 @@
   <div class="main-wishlist__grid" data-wishlist-grid aria-live="polite">
     <!-- Populated by JavaScript -->
   </div>
+  <template data-wishlist-card-template>
+    {% render 'product-card', is_template: true, class: 'wishlist-card', wishlist_remove: true, wishlist_view_button: true, show_rating: false %}
+  </template>
 
   <!-- Empty Wishlist State -->
   <div class="main-wishlist__empty" data-wishlist-empty hidden>
@@ -76,8 +79,10 @@
 
     const grid = section.querySelector('[data-wishlist-grid]');
     const emptyState = section.querySelector('[data-wishlist-empty]');
+    const cardTemplate = section.querySelector('[data-wishlist-card-template]');
     const rootUrl = (section.dataset.rootUrl || '/').replace(/\/$/, '') + '/';
     const currencySymbol = section.dataset.currencySymbol || '₹';
+    let wishlistLoadToken = 0;
 
     function formatPrice(cents) {
       if (cents == null) return '';
@@ -104,6 +109,7 @@
     }
 
     async function loadWishlist() {
+      const requestToken = ++wishlistLoadToken;
       if (!window.MetroWishlist) return;
 
       const items = window.MetroWishlist.getWishlist();
@@ -130,6 +136,7 @@
       });
 
       const results = await Promise.all(fetchPromises);
+      if (requestToken !== wishlistLoadToken) return;
       const validProducts = results.filter((p) => p !== null);
 
       if (validProducts.length === 0) {
@@ -144,62 +151,67 @@
       if (emptyState) emptyState.hidden = true;
       if (grid) {
         grid.hidden = false;
-        grid.innerHTML = validProducts
-          .map((product) => {
-            const featuredImage = product.featured_image || (product.images && product.images[0]) || '';
-            const priceHtml = formatPrice(product.price);
-            const comparePriceHtml =
-              product.compare_at_price > product.price
-                ? `<span class="wishlist-card__price--compare">${formatPrice(product.compare_at_price)}</span>`
-                : '';
+        grid.innerHTML = '';
 
-            return `
-              <article class="wishlist-card" data-wishlist-card data-product-handle="${
-                product.handle
-              }" data-product-id="${product.id}">
-                <div class="wishlist-card__media-wrapper">
-                  <a href="${product.url}" aria-label="${escapeHtml(product.title)}">
-                    ${
-                      featuredImage
-                        ? `<img src="${featuredImage}" alt="${escapeHtml(
-                            product.title
-                          )}" loading="lazy" width="400" height="400">`
-                        : `<div style="width:100%;height:100%;background:#f0f0f0;"></div>`
-                    }
-                  </a>
-                  <button
-                    type="button"
-                    class="wishlist-card__remove"
-                    data-wishlist-remove
-                    data-product-handle="${product.handle}"
-                    data-product-id="${product.id}"
-                    aria-label="Remove ${escapeHtml(product.title)} from wishlist"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="18" y1="6" x2="6" y2="18"></line>
-                      <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                  </button>
-                </div>
-                <div class="wishlist-card__content">
-                  ${product.vendor ? `<div class="wishlist-card__vendor">${escapeHtml(product.vendor)}</div>` : ''}
-                  <h3 class="wishlist-card__title">
-                    <a href="${product.url}">${escapeHtml(product.title)}</a>
-                  </h3>
-                  <div class="wishlist-card__price-wrapper">
-                    <span class="wishlist-card__price">${priceHtml}</span>
-                    ${comparePriceHtml}
-                  </div>
-                  <div class="wishlist-card__action">
-                    <a href="${product.url}" class="wishlist-card__btn">
-                      ${product.available ? 'View Product' : 'Sold Out'}
-                    </a>
-                  </div>
-                </div>
-              </article>
-            `;
-          })
-          .join('');
+        validProducts.forEach((product) => {
+          const fragment = cardTemplate.content.cloneNode(true);
+          const card = fragment.querySelector('[data-product-card]');
+          if (!card) return;
+
+          const productUrl = product.url || (rootUrl + 'products/' + encodeURIComponent(product.handle));
+          const imageUrl = product.featured_image || (product.images && product.images[0]) || '';
+          card.dataset.productId = String(product.id || '');
+          card.dataset.productHandle = product.handle || '';
+
+          card.querySelectorAll('[data-card-link], [data-card-view-link]').forEach((link) => {
+            link.href = productUrl;
+          });
+
+          const image = card.querySelector('[data-card-image]');
+          if (image) {
+            image.src = imageUrl;
+            image.alt = product.title || '';
+            image.hidden = !imageUrl;
+          }
+
+          const title = card.querySelector('[data-card-title]');
+          if (title) title.textContent = product.title || 'Product';
+
+          const vendor = card.querySelector('[data-card-vendor]');
+          if (vendor) {
+            vendor.textContent = product.vendor || '';
+            vendor.hidden = !product.vendor;
+          }
+
+          const currentPrice = card.querySelector('[data-card-current-price]');
+          if (currentPrice) currentPrice.textContent = formatPrice(product.price);
+
+          const comparePrice = card.querySelector('[data-card-compare-price]');
+          const discount = card.querySelector('[data-card-discount]');
+          if (Number(product.compare_at_price) > Number(product.price)) {
+            if (comparePrice) {
+              comparePrice.textContent = 'MRP: ' + formatPrice(product.compare_at_price);
+              comparePrice.style.display = '';
+            }
+            if (discount) {
+              const percent = Math.round(((product.compare_at_price - product.price) / product.compare_at_price) * 100);
+              discount.textContent = percent + '% OFF';
+              discount.style.display = '';
+            }
+          }
+
+          const removeButton = card.querySelector('[data-wishlist-remove]');
+          if (removeButton) {
+            removeButton.dataset.productHandle = product.handle || '';
+            removeButton.dataset.productId = String(product.id || '');
+            removeButton.setAttribute('aria-label', 'Remove ' + (product.title || 'product') + ' from wishlist');
+          }
+
+          const viewLink = card.querySelector('[data-card-view-link]');
+          if (viewLink) viewLink.textContent = product.available ? 'View Product' : 'Sold Out';
+
+          grid.appendChild(fragment);
+        });
       }
     }
 
@@ -220,16 +232,9 @@
       loadWishlist();
     }
 
-    // Listen for wishlist updates (removal, addition)
-    window.addEventListener('wishlist:updated', (e) => {
-      const remaining = e.detail?.wishlist || [];
-      if (remaining.length === 0) {
-        if (grid) {
-          grid.innerHTML = '';
-          grid.hidden = true;
-        }
-        if (emptyState) emptyState.hidden = false;
-      }
+    // Keep the page in sync after any wishlist change, not only when it becomes empty.
+    window.addEventListener('wishlist:updated', () => {
+      loadWishlist();
     });
 
     document.addEventListener('shopify:section:load', (e) => {

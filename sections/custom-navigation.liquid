@@ -6,11 +6,17 @@
 -%}
 
 <nav
+  id="CustomMobileNavigation"
   class="custom-navigation custom-container"
   aria-label="Main navigation"
   style="--nav-highlight-color: {{ section.settings.highlight_color | default: '#b0282f' }}; --nav-accent-color: {{ section.settings.accent_color | default: '#b0282f' }};"
 >
+  <button class="custom-navigation__mobile-backdrop" type="button" data-mobile-nav-close aria-label="Close menu"></button>
   <div class="navigation-inner">
+    <div class="custom-navigation__mobile-heading">
+      <span>MENU</span>
+      <button type="button" data-mobile-nav-close aria-label="Close menu">×</button>
+    </div>
     <ul class="custom-navigation__menu">
       {% for link in section.settings.menu.links %}
         {%- liquid
