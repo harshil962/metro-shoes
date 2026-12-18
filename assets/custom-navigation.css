@@ -1101,6 +1101,18 @@ body.custom-nav-scroll-locked {
   }
 }
 
+
+/* Mobile submenus start collapsed and open only after their own toggle is activated. */
+@media screen and (max-width: 749px) {
+  .custom-navigation .custom-navigation__item--has-children > .custom-navigation__mega-menu {
+    display: none !important;
+  }
+
+  .custom-navigation .custom-navigation__item--has-children.is-open:not(.is-closed) > .custom-navigation__mega-menu {
+    display: block !important;
+  }
+}
+
 /* Mobile drawer and expanded submenu scrolling */
 @media screen and (max-width: 749px) {
   .custom-navigation.is-mobile-open .navigation-inner {
