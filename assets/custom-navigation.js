@@ -97,10 +97,14 @@
 
     // Permit native touch scrolling inside the open drawer. Its submenu panels
     // have their own bounded scroll area; overscroll is contained by CSS.
-    const scrollArea = event.target.closest(
-      '.custom-navigation.is-mobile-open .custom-navigation__mega-menu, .custom-navigation.is-mobile-open .navigation-inner'
-    );
-    if (scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight + 1) return;
+    const nav = event.target.closest('.custom-navigation.is-mobile-open');
+    if (nav) {
+      const scrollAreas = [
+        event.target.closest('.custom-navigation__mega-menu'),
+        nav.querySelector('.navigation-inner')
+      ].filter(Boolean);
+      if (scrollAreas.some((area) => area.scrollHeight > area.clientHeight + 1)) return;
+    }
 
     event.preventDefault();
   }
