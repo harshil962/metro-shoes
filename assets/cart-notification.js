@@ -66,10 +66,14 @@ class CartNotification extends HTMLElement {
   renderContents(parsedState) {
     this.cartItemKey = parsedState.key;
     this.getSectionsToRender().forEach((section) => {
-      document.getElementById(section.id).innerHTML = this.getSectionInnerHTML(
-        parsedState.sections[section.id],
-        section.selector
-      );
+      const target = document.getElementById(section.id);
+      const sectionHTML = parsedState.sections?.[section.id];
+
+      // The custom header uses its own cart-count element instead of Dawn's
+      // #cart-icon-bubble. Skip section targets that are not rendered on this page.
+      if (!target || typeof sectionHTML !== 'string') return;
+
+      target.innerHTML = this.getSectionInnerHTML(sectionHTML, section.selector);
     });
 
     if (this.header) this.header.reveal();
