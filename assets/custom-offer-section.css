@@ -76,3 +76,33 @@
     width: 12px;
   }
 }
+
+/* Mobile homepage refinement: inset the offer banner and separate it from categories. */
+@media screen and (max-width: 749px) {
+  .custom-offer-container {
+    margin-top: 12px;
+    padding: 0 16px;
+  }
+
+  .offer-content {
+    border-radius: 6px;
+  }
+
+  .offer-image {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 690 / 182;
+  }
+
+  .offer-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+
+  .offer-slider-controls {
+    margin-top: 9px;
+  }
+}
