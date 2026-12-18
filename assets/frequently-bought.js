@@ -48,7 +48,7 @@ function initFrequentlyBought() {
       const discount = Math.max(0, totalPrice - youPay);
 
       if (countElement) {
-        countElement.textContent = `(${checkedCount}items)`;
+        countElement.textContent = `(${checkedCount} items)`;
       }
 
       if (totalPriceElement) {
@@ -205,10 +205,82 @@ function initFrequentlyBought() {
           return;
         }
 
-        const option = select.querySelector(`option[data-variant-id="${variant.id}"]`);
-        if (option && select.value !== String(variant.id)) {
-          select.value = String(variant.id);
-          select.dispatchEvent(new Event('change', { bubbles: true }));
+        // Re-map every size to the selected PDP colour/style combination before syncing.
+        // The Liquid-rendered size options initially reflect only the page's first variant.
+        let productVariants = [];
+        try {
+          productVariants = JSON.parse(currentProductCard.dataset.variants || '[]');
+        } catch (error) {
+          console.error('FBT: Could not read current product variants.', error);
+        }
+
+        const sizeOptionIndex = Number(currentProductCard.dataset.sizeOptionPosition || 0) - 1;
+        const selectedOptions = variant.options || [variant.option1, variant.option2, variant.option3];
+
+        if (Array.isArray(productVariants) && sizeOptionIndex >= 0) {
+          Array.from(select.options).forEach((sizeOption) => {
+            const sizeValue = sizeOption.dataset.sizeValue;
+            const matchingVariant = productVariants.find((candidate) => {
+              const candidateOptions = candidate.options || [
+                candidate.option1,
+                candidate.option2,
+                candidate.option3
+              ];
+              return (
+                candidateOptions[sizeOptionIndex] === sizeValue &&
+                candidateOptions.every((value, index) => index === sizeOptionIndex || value === selectedOptions[index])
+              );
+            });
+
+            const fallbackVariant = productVariants.find((candidate) => {
+              const candidateOptions = candidate.options || [
+                candidate.option1,
+                candidate.option2,
+                candidate.option3
+              ];
+              return candidateOptions[sizeOptionIndex] === sizeValue;
+            });
+            const mappedVariant = matchingVariant || fallbackVariant;
+
+            if (!mappedVariant) {
+              sizeOption.disabled = true;
+              sizeOption.dataset.available = 'false';
+              sizeOption.textContent = `Size : ${sizeValue} (Unavailable)`;
+              return;
+            }
+
+            const available = matchingVariant ? mappedVariant.available === true : false;
+            const candidateOptions = mappedVariant.options || [
+              mappedVariant.option1,
+              mappedVariant.option2,
+              mappedVariant.option3
+            ];
+
+            sizeOption.value = String(mappedVariant.id);
+            sizeOption.dataset.variantId = String(mappedVariant.id);
+            sizeOption.dataset.price = mappedVariant.price;
+            sizeOption.dataset.comparePrice = mappedVariant.compare_at_price || mappedVariant.price;
+            sizeOption.dataset.available = available ? 'true' : 'false';
+            sizeOption.disabled = !matchingVariant;
+            sizeOption.textContent = `Size : ${sizeValue}${available ? '' : matchingVariant ? ' (Sold Out)' : ' (Unavailable)'}`;
+
+            const image = mappedVariant.featured_image;
+            if (image && image.src) {
+              sizeOption.dataset.image = image.src;
+            } else {
+              delete sizeOption.dataset.image;
+            }
+          });
+
+          const selectedSize = selectedOptions[sizeOptionIndex];
+          const selectedSizeOption = Array.from(select.options).find(
+            (sizeOption) => sizeOption.dataset.sizeValue === selectedSize
+          );
+
+          if (selectedSizeOption) {
+            select.value = selectedSizeOption.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+          }
         }
       });
     }
