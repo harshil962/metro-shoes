@@ -250,12 +250,6 @@ function initFrequentlyBought() {
             }
 
             const available = matchingVariant ? mappedVariant.available === true : false;
-            const candidateOptions = mappedVariant.options || [
-              mappedVariant.option1,
-              mappedVariant.option2,
-              mappedVariant.option3
-            ];
-
             sizeOption.value = String(mappedVariant.id);
             sizeOption.dataset.variantId = String(mappedVariant.id);
             sizeOption.dataset.price = mappedVariant.price;
