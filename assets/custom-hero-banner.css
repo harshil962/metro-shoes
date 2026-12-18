@@ -411,3 +411,27 @@
     min-width: 112px; min-height: 38px; padding: 0 14px; font-size: 11px;
   }
 }
+
+
+/* Mobile homepage refinement: keep the hero compact and give sections room to breathe. */
+@media screen and (max-width: 749px) {
+  .custom-hero-banner {
+    width: 100%;
+    height: clamp(132px, 39vw, 168px);
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .custom-hero-banner--mobile-small,
+  .custom-hero-banner--mobile-medium,
+  .custom-hero-banner--mobile-large {
+    height: clamp(132px, 39vw, 168px);
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .hero-slider-controls {
+    padding-top: 12px;
+    padding-bottom: 4px;
+  }
+}
