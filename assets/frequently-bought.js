@@ -162,7 +162,48 @@ function initFrequentlyBought() {
         if (!currentProductCard) return;
 
         const select = currentProductCard.querySelector('.frequently-card__size-select');
-        if (!select) return;
+
+        // Products without a size selector still need to follow the PDP's selected variant.
+        if (!select) {
+          const checkbox = currentProductCard.querySelector('.product-checkbox');
+          const price = Number(variant.price || 0);
+          const comparePrice = Number(variant.compare_at_price || price);
+          const isAvailable = variant.available === true;
+
+          if (checkbox) {
+            checkbox.dataset.variantId = variant.id;
+            checkbox.dataset.price = price;
+            checkbox.dataset.comparePrice = comparePrice;
+            checkbox.style.display = isAvailable ? '' : 'none';
+            checkbox.checked = isAvailable;
+          }
+
+          const sellingPriceEl = currentProductCard.querySelector('.selling-price');
+          const comparePriceEl = currentProductCard.querySelector('.compare-price');
+          const discountBadgeEl = currentProductCard.querySelector('.discount-badge');
+          const soldOutBadgeEl = currentProductCard.querySelector('.sold-out-badge');
+
+          if (sellingPriceEl) sellingPriceEl.textContent = formatCardPrice(price);
+
+          if (isAvailable && comparePrice > price) {
+            if (comparePriceEl) {
+              comparePriceEl.textContent = `MRP: ${formatCardPrice(comparePrice)}`;
+              comparePriceEl.style.display = '';
+            }
+            if (discountBadgeEl) {
+              const discountPercent = Math.round(((comparePrice - price) * 100) / comparePrice);
+              discountBadgeEl.textContent = `${discountPercent}% OFF`;
+              discountBadgeEl.style.display = '';
+            }
+          } else {
+            if (comparePriceEl) comparePriceEl.style.display = 'none';
+            if (discountBadgeEl) discountBadgeEl.style.display = 'none';
+          }
+
+          if (soldOutBadgeEl) soldOutBadgeEl.style.display = isAvailable ? 'none' : '';
+          updateTotal();
+          return;
+        }
 
         const option = select.querySelector(`option[data-variant-id="${variant.id}"]`);
         if (option && select.value !== String(variant.id)) {
