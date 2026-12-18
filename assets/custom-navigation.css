@@ -221,41 +221,41 @@ body.custom-nav-scroll-locked {
     transform: none;
   }
 
-  .custom-navigation__item--has-children:focus-within>.custom-navigation__item-head .custom-navigation__link {
+  .custom-navigation__item--has-children:not(.is-closed):focus-within>.custom-navigation__item-head .custom-navigation__link {
     color: var(--nav-accent-color, #b0282f);
     font-weight: 500;
   }
 
-  .custom-navigation__item--has-children:focus-within>.custom-navigation__item-head .custom-navigation__link::after {
+  .custom-navigation__item--has-children:not(.is-closed):focus-within>.custom-navigation__item-head .custom-navigation__link::after {
     opacity: 1;
   }
 
-  .custom-navigation__item--has-children:focus-within>.custom-navigation__backdrop {
+  .custom-navigation__item--has-children:not(.is-closed):focus-within>.custom-navigation__backdrop {
     visibility: visible;
     opacity: 1;
   }
 
-  .custom-navigation__item--has-children:focus-within>.custom-navigation__mega-menu {
+  .custom-navigation__item--has-children:not(.is-closed):focus-within>.custom-navigation__mega-menu {
     display: block;
   }
 }
 
 @media screen and (min-width: 750px) and (hover: hover) {
-  .custom-navigation__item--has-children:hover>.custom-navigation__item-head .custom-navigation__link {
+  .custom-navigation__item--has-children:not(.is-closed):hover>.custom-navigation__item-head .custom-navigation__link {
     color: var(--nav-accent-color, #b0282f);
     font-weight: 500;
   }
 
-  .custom-navigation__item--has-children:hover>.custom-navigation__item-head .custom-navigation__link::after {
+  .custom-navigation__item--has-children:not(.is-closed):hover>.custom-navigation__item-head .custom-navigation__link::after {
     opacity: 1;
   }
 
-  .custom-navigation__item--has-children:hover>.custom-navigation__backdrop {
+  .custom-navigation__item--has-children:not(.is-closed):hover>.custom-navigation__backdrop {
     visibility: visible;
     opacity: 1;
   }
 
-  .custom-navigation__item--has-children:hover>.custom-navigation__mega-menu {
+  .custom-navigation__item--has-children:not(.is-closed):hover>.custom-navigation__mega-menu {
     display: block;
   }
 }
