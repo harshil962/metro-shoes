@@ -153,8 +153,8 @@ function initFrequentlyBought() {
     });
 
     // Sync with Dawn's main product variant change (if customer picks a size in main product form above)
-    if (window.PUB_SUB_EVENTS?.variantChange && typeof window.subscribe === 'function') {
-      window.subscribe(window.PUB_SUB_EVENTS.variantChange, function (event) {
+    if (typeof PUB_SUB_EVENTS !== 'undefined' && PUB_SUB_EVENTS.variantChange && typeof subscribe === 'function') {
+      subscribe(PUB_SUB_EVENTS.variantChange, function (event) {
         const variant = event?.data?.variant;
         if (!variant) return;
 
@@ -306,12 +306,15 @@ function initFrequentlyBought() {
         buyButton.disabled = true;
 
         const cartDrawer = document.querySelector('cart-drawer');
+        const cartNotification = document.querySelector('cart-notification');
+        const cartUI = cartDrawer || cartNotification;
         const sectionsToRender =
-          cartDrawer && typeof cartDrawer.getSectionsToRender === 'function'
-            ? cartDrawer.getSectionsToRender().map((s) => s.id)
+          cartUI && typeof cartUI.getSectionsToRender === 'function'
+            ? cartUI.getSectionsToRender().map((section) => section.id)
             : [];
 
         const cartAddUrl = (window.routes && window.routes.cart_add_url) || '/cart/add.js';
+        const cartUrl = (window.routes && window.routes.cart_url) || '/cart';
 
         try {
           const response = await fetch(cartAddUrl, {
@@ -334,18 +337,31 @@ function initFrequentlyBought() {
             throw new Error(data.description || data.message || 'Failed to add bundle to cart');
           }
 
-          // Update cart drawer if available
+          const cartResponse = await fetch(cartUrl + '.js');
+          if (!cartResponse.ok) throw new Error('Items were added, but the updated cart could not be loaded.');
+          const cartData = await cartResponse.json();
+
           if (cartDrawer && typeof cartDrawer.renderContents === 'function' && data.sections) {
             cartDrawer.renderContents(data);
+          } else if (cartNotification && typeof cartNotification.renderContents === 'function' && data.sections) {
+            // Multi-item /cart/add.js responses do not consistently include a top-level line-item key.
+            // The notification section contains all cart lines, so use the final cart line's key.
+            const lastCartItem = cartData.items && cartData.items[cartData.items.length - 1];
+            if (lastCartItem) {
+              cartNotification.renderContents({ ...data, key: lastCartItem.key });
+            } else {
+              window.location.href = cartUrl;
+            }
           } else {
-            window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+            window.location.href = cartUrl;
           }
 
-          // Notify subscribers (e.g., custom header cart badge)
-          if (window.PUB_SUB_EVENTS && typeof window.publish === 'function') {
-            const cartRes = await fetch(((window.routes && window.routes.cart_url) || '/cart') + '.js');
-            const cartData = await cartRes.json();
-            window.publish(window.PUB_SUB_EVENTS.cartUpdate, { source: 'frequently-bought', cartData: cartData });
+          // Notify theme subscribers, including the custom header cart badge.
+          if (typeof PUB_SUB_EVENTS !== 'undefined' && typeof publish === 'function') {
+            publish(PUB_SUB_EVENTS.cartUpdate, {
+              source: 'frequently-bought',
+              cartData: cartData
+            });
           }
         } catch (error) {
           console.error('Bundle Add Error:', error);
