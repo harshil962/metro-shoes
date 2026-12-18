@@ -6,6 +6,9 @@
   'use strict';
 
   const STORAGE_KEY = 'metro_wishlist';
+  const WISHLIST_BTN_SELECTOR =
+    '[data-wishlist-button], [data-wishlist-toggle], .card__wishlist-button, .favorite-card__wishlist, .product-form__wishlist';
+  const CARD_SELECTOR = '[data-product-handle], [data-product-id], .card, .favorite-card, .product';
 
   /**
    * Safe read from localStorage
@@ -17,7 +20,7 @@
       if (!data) return [];
       const parsed = JSON.parse(data);
       if (Array.isArray(parsed)) {
-        return parsed.map((item) => String(item).trim()).filter(Boolean);
+        return Array.from(new Set(parsed.map((item) => String(item).trim()).filter(Boolean)));
       }
       return [];
     } catch (e) {
@@ -152,26 +155,27 @@
     const list = readStorage();
 
     // Standard card buttons, product detail buttons, and favorite-section buttons
-    const buttons = scope.querySelectorAll(
-      '[data-wishlist-button], [data-wishlist-toggle], .card__wishlist-button, .favorite-card__wishlist, .product-form__wishlist'
-    );
+    const buttons = [];
+    if (scope instanceof Element && scope.matches(WISHLIST_BTN_SELECTOR)) {
+      buttons.push(scope);
+    }
+    buttons.push(...scope.querySelectorAll(WISHLIST_BTN_SELECTOR));
 
     buttons.forEach((btn) => {
       // Find handle & id from button or enclosing card/container
-      const card = btn.closest('[data-product-handle], [data-product-id], .card, .favorite-card, .product');
-      const handle =
-        btn.dataset.productHandle ||
-        (card && card.dataset.productHandle) ||
-        '';
-      const id =
-        btn.dataset.productId ||
-        (card && card.dataset.productId) ||
-        '';
+      const card = btn.closest(CARD_SELECTOR);
+      const handle = String(
+        btn.dataset.productHandle || (card && card.dataset.productHandle) || ''
+      ).trim();
+      const id = String(
+        btn.dataset.productId || (card && card.dataset.productId) || ''
+      ).trim();
 
       // Prefer the unique product handle; use the ID only as a fallback.
       const isSaved = handle !== '' ? list.includes(handle) : id !== '' && list.includes(id);
 
       btn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+      btn.classList.toggle('is-active', isSaved);
 
       // Update text label if present
       const label = btn.querySelector('[data-wishlist-text]');
@@ -210,22 +214,20 @@
    * @param {Event} e
    */
   function handleWishlistClick(e) {
-    const btn = e.target.closest('[data-wishlist-button], [data-wishlist-toggle], .card__wishlist-button, .favorite-card__wishlist, .product-form__wishlist');
+    const btn = e.target.closest(WISHLIST_BTN_SELECTOR);
     if (!btn) return;
 
     // Prevent navigation if button is inside an anchor tag
     e.preventDefault();
     e.stopPropagation();
 
-    const card = btn.closest('[data-product-handle], [data-product-id], .card, .favorite-card, .product');
-    const handle =
-      btn.dataset.productHandle ||
-      (card && card.dataset.productHandle) ||
-      '';
-    const id =
-      btn.dataset.productId ||
-      (card && card.dataset.productId) ||
-      '';
+    const card = btn.closest(CARD_SELECTOR);
+    const handle = String(
+      btn.dataset.productHandle || (card && card.dataset.productHandle) || ''
+    ).trim();
+    const id = String(
+      btn.dataset.productId || (card && card.dataset.productId) || ''
+    ).trim();
 
     if (!handle && !id) {
       console.warn('[MetroWishlist] No product handle or ID found on button:', btn);
@@ -292,6 +294,39 @@
     // Sync immediately if DOM is already ready
     if (document.readyState === 'interactive' || document.readyState === 'complete') {
       syncUI();
+    }
+
+    // Observe dynamically added product cards (recommendations, facets, recently viewed, etc.)
+    if ('MutationObserver' in window) {
+      let mutationQueued = false;
+      const observer = new MutationObserver((mutations) => {
+        if (mutationQueued) return;
+        const hasWishlistNode = mutations.some((mutation) =>
+          Array.from(mutation.addedNodes).some(
+            (node) =>
+              node instanceof Element &&
+              (node.matches(WISHLIST_BTN_SELECTOR) || node.querySelector(WISHLIST_BTN_SELECTOR))
+          )
+        );
+        if (!hasWishlistNode) return;
+        mutationQueued = true;
+        window.requestAnimationFrame(() => {
+          mutationQueued = false;
+          updateButtons();
+        });
+      });
+
+      const startObserver = () => {
+        if (document.body) {
+          observer.observe(document.body, { childList: true, subtree: true });
+        }
+      };
+
+      if (document.body) {
+        startObserver();
+      } else {
+        document.addEventListener('DOMContentLoaded', startObserver, { once: true });
+      }
     }
   }
 

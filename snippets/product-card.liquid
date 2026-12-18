@@ -35,7 +35,7 @@
 
   if is_tmpl == false
     assign card_id = id | default: target_product.id
-    assign card_handle = handle | default: target_product.handle
+    assign card_handle = target_product.handle
     assign card_url = url | default: target_product.url
 
     assign card_image = image | default: target_product.featured_image
@@ -277,31 +277,33 @@
         </div>
       {% endif %}
 
-      <button
-        type="button"
-        class="favorite-card__wishlist"
-        data-wishlist-button
-        data-wishlist-toggle
-        data-product-id="{{ card_id }}"
-        data-product-handle="{{ card_handle }}"
-        data-product-title="{{ card_title | escape }}"
-        aria-pressed="false"
-        aria-label="Add {{ card_title | escape }} to wishlist"
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+      {% if card_handle != blank or card_id != blank %}
+        <button
+          type="button"
+          class="favorite-card__wishlist"
+          data-wishlist-button
+          data-wishlist-toggle
+          data-product-id="{{ card_id }}"
+          data-product-handle="{{ card_handle }}"
+          data-product-title="{{ card_title | escape }}"
+          aria-pressed="false"
+          aria-label="Add {{ card_title | escape }} to wishlist"
         >
-          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
-        </svg>
-      </button>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+          </svg>
+        </button>
+      {% endif %}
     </div>
 
     <div class="favorite-card__details">

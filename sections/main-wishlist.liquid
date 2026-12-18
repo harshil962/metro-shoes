@@ -15,7 +15,7 @@
 {%- endstyle -%}
 
 <div
-  class="main-wishlist custom-container page-width custom-container section-{{ section.id }}-padding"
+  class="main-wishlist custom-container page-width section-{{ section.id }}-padding"
   data-wishlist-section="{{ section.id }}"
   data-currency-symbol="{{ cart.currency.symbol | default: '₹' }}"
   data-root-url="{{ routes.root_url }}"
@@ -225,15 +225,54 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Initialize
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', loadWishlist);
-    } else {
+    // Initialize after deferred scripts (wishlist.js) are guaranteed ready
+    if (document.readyState === 'complete' || (document.readyState === 'interactive' && window.MetroWishlist)) {
       loadWishlist();
+    } else {
+      document.addEventListener('DOMContentLoaded', loadWishlist);
     }
 
-    // Keep the page in sync after any wishlist change, not only when it becomes empty.
-    window.addEventListener('wishlist:updated', () => {
+    // Keep the page in sync without re-fetching all cards on single-item removal
+    window.addEventListener('wishlist:updated', (event) => {
+      const updatedItems = (event.detail && Array.isArray(event.detail.wishlist))
+        ? event.detail.wishlist
+        : (window.MetroWishlist ? window.MetroWishlist.getWishlist() : []);
+
+      if (updatedItems.length === 0) {
+        if (grid) {
+          grid.innerHTML = '';
+          grid.hidden = true;
+        }
+        if (emptyState) emptyState.hidden = false;
+        return;
+      }
+
+      if (grid && !grid.hidden) {
+        const existingCards = Array.from(grid.querySelectorAll('[data-product-card]'));
+        if (existingCards.length > 0) {
+          existingCards.forEach((card) => {
+            const handle = card.dataset.productHandle || '';
+            const id = card.dataset.productId || '';
+            const stillSaved = handle ? updatedItems.includes(handle) : (id && updatedItems.includes(id));
+            if (!stillSaved) card.remove();
+          });
+
+          const remainingHandles = new Set(
+            Array.from(grid.querySelectorAll('[data-product-card]'))
+              .map((card) => card.dataset.productHandle || card.dataset.productId || '')
+              .filter(Boolean)
+          );
+          const hasUnrenderedItems = updatedItems.some((key) => !remainingHandles.has(key));
+          if (!hasUnrenderedItems) {
+            if (grid.children.length === 0) {
+              grid.hidden = true;
+              if (emptyState) emptyState.hidden = false;
+            }
+            return;
+          }
+        }
+      }
+
       loadWishlist();
     });
 
