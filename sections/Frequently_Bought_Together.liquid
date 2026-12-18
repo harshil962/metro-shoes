@@ -56,7 +56,7 @@
             {%- endcase -%}
           {%- endif -%}
 
-          <div class="frequently-card current-product__card" data-product-id="{{ product.id }}">
+          <div class="frequently-card current-product__card" data-product-id="{{ product.id }}" data-size-option-position="{{ product_size_option.position | default: 0 }}" data-variants="{{ product.variants | json | escape }}">
             <div class="frequently-card__media">
               <input
                 type="checkbox"
@@ -204,6 +204,7 @@
 
                       <option
                         value="{{ variant_for_data.id }}"
+                        data-size-value="{{ val_clean | escape }}"
                         data-variant-id="{{ variant_for_data.id }}"
                         data-price="{{ variant_for_data.price | default: product.price }}"
                         data-compare-price="{{ variant_for_data.compare_at_price | default: variant_for_data.price | default: product.price }}"
