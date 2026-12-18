@@ -55,10 +55,9 @@
     const cleanHandle = handle ? String(handle).trim() : '';
     const cleanId = id != null ? String(id).trim() : '';
 
-    return (
-      (cleanHandle !== '' && list.includes(cleanHandle)) ||
-      (cleanId !== '' && list.includes(cleanId))
-    );
+    // Product handles are unique and take priority. Only fall back to IDs
+    // for buttons that do not provide a handle.
+    return cleanHandle !== '' ? list.includes(cleanHandle) : cleanId !== '' && list.includes(cleanId);
   }
 
   /**
@@ -91,9 +90,11 @@
     const cleanHandle = handle ? String(handle).trim() : '';
     const cleanId = id != null ? String(id).trim() : '';
 
+    // When a handle is available, remove only that product's handle.
+    // Avoid removing unrelated products that may share a fallback ID.
     list = list.filter((item) => {
-      if (cleanHandle && item === cleanHandle) return false;
-      if (cleanId && item === cleanId) return false;
+      if (cleanHandle) return item !== cleanHandle;
+      if (cleanId) return item !== cleanId;
       return true;
     });
 
@@ -167,9 +168,8 @@
         (card && card.dataset.productId) ||
         '';
 
-      const isSaved =
-        (handle !== '' && list.includes(handle)) ||
-        (id !== '' && list.includes(id));
+      // Prefer the unique product handle; use the ID only as a fallback.
+      const isSaved = handle !== '' ? list.includes(handle) : id !== '' && list.includes(id);
 
       btn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
 
