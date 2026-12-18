@@ -435,3 +435,196 @@
     padding-bottom: 4px;
   }
 }
+
+
+/* Final responsive hero layout: fluid banner dimensions and compact mobile content. */
+@media screen and (min-width: 750px) and (max-width: 1024px) {
+  .custom-hero-banner {
+    width: 100%;
+    height: clamp(280px, 43vw, 420px);
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .custom-banner_content {
+    top: 12%;
+    left: 5%;
+    max-width: 38%;
+  }
+
+  .banner-heading {
+    max-width: 100%;
+  }
+
+  .banner-heading h2 {
+    font-size: clamp(26px, 3.4vw, 40px);
+  }
+
+  .banner-desc p {
+    white-space: normal;
+    font-size: clamp(12px, 1.25vw, 14px);
+  }
+
+  .product-quality {
+    top: auto;
+    bottom: 12%;
+    left: 58%;
+    max-width: 36%;
+  }
+
+  .company-name p {
+    font-size: clamp(12px, 1.6vw, 17px);
+    white-space: normal;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .custom-hero-banner,
+  .custom-hero-banner--mobile-small,
+  .custom-hero-banner--mobile-medium,
+  .custom-hero-banner--mobile-large {
+    display: block;
+    width: 100%;
+    height: clamp(118px, 35vw, 165px);
+    min-height: 0;
+    max-height: 165px;
+    aspect-ratio: auto;
+  }
+
+  .hero-banner-picture,
+  .hero-banner-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-banner-img {
+    object-fit: cover;
+    object-position: var(--hero-mobile-image-position, center center);
+  }
+
+  .custom-banner_content {
+    top: 50%;
+    left: 5%;
+    right: auto;
+    width: 42%;
+    max-width: 42%;
+    transform: translateY(-50%);
+  }
+
+  .banner-logo {
+    width: clamp(42px, 13vw, 58px);
+    margin-bottom: 5px;
+  }
+
+  .banner-heading {
+    max-width: 100%;
+  }
+
+  .banner-heading h2 {
+    font-size: clamp(13px, 4vw, 18px);
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+
+  .banner-desc {
+    margin-top: 4px;
+    max-width: 100%;
+  }
+
+  .banner-desc p {
+    font-size: clamp(8px, 2.5vw, 10px);
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .banner-button {
+    margin-top: 6px;
+  }
+
+  .banner-button a {
+    min-width: 62px;
+    min-height: 23px;
+    padding: 0 8px;
+    border-radius: 4px;
+    font-size: 8px;
+  }
+
+  .product-quality {
+    top: auto;
+    right: 5%;
+    bottom: 12%;
+    left: auto;
+    max-width: 40%;
+  }
+
+  .type {
+    gap: 3px;
+    justify-content: flex-start;
+    margin-bottom: 3px;
+    font-size: clamp(6px, 1.8vw, 8px);
+  }
+
+  .company-name p {
+    font-size: clamp(8px, 2.5vw, 11px);
+    letter-spacing: .12em;
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .hero-slider-controls {
+    padding: 10px 0 4px;
+    gap: 8px;
+  }
+
+  .hero-prev,
+  .hero-next {
+    width: 24px;
+    height: 24px;
+    font-size: 17px;
+  }
+
+  .hero-pagination {
+    gap: 6px;
+  }
+
+  .hero-pagination-item {
+    width: 14px;
+    height: 3px;
+  }
+
+  .hero-pagination-item.active {
+    width: 26px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .custom-banner_content {
+    width: 44%;
+    max-width: 44%;
+  }
+
+  .banner-logo {
+    width: 42px;
+  }
+
+  .banner-heading h2 {
+    font-size: 13px;
+  }
+
+  .banner-desc p {
+    font-size: 8px;
+  }
+
+  .product-quality {
+    max-width: 38%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-enter,
+  .hero-slide-exit {
+    animation: none;
+  }
+}
