@@ -468,3 +468,237 @@
     transition: none;
   }
 }
+
+
+/* Responsive refinement: Explore Our Collection */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .clb {
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+
+  .clb__title {
+    margin-bottom: 18px;
+    font-size: 19px;
+  }
+
+  .clb__left {
+    padding: 36px 24px 28px;
+  }
+
+  .clb__kicker {
+    font-size: 19px;
+  }
+
+  .clb__script {
+    font-size: clamp(28px, 4vw, 36px);
+  }
+
+  .clb__desc {
+    max-width: 220px;
+    font-size: 13px;
+  }
+
+  .clb__slide.is-active {
+    width: clamp(180px, 25vw, 230px);
+    height: clamp(185px, 25.5vw, 235px);
+    left: auto;
+    right: 20px;
+    bottom: 58px;
+  }
+
+  .clb__slide.is-depth-1 {
+    width: clamp(110px, 16vw, 145px);
+    height: clamp(112px, 16.2vw, 148px);
+    left: auto;
+    right: 34%;
+    bottom: 92px;
+  }
+
+  .clb__slide.is-depth-2 {
+    width: 88px;
+    height: 90px;
+    left: 18px;
+    bottom: 145px;
+  }
+
+  .clb__footer {
+    left: 24px;
+    bottom: 22px;
+    gap: 12px;
+  }
+
+  .clb__label {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+  }
+
+  .clb__card {
+    height: 300px;
+    padding: 16px 12px 12px;
+  }
+
+  .clb__card-img img {
+    max-height: 210px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .clb {
+    padding: 24px 16px 28px;
+  }
+
+  .clb__title {
+    margin: 0 0 16px;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .clb__wrap {
+    gap: 0;
+    border-radius: 10px;
+  }
+
+  .clb__left {
+    height: clamp(350px, 105vw, 410px);
+    min-height: 0;
+    padding: 24px 18px 20px;
+  }
+
+  .clb__intro {
+    max-width: 72%;
+  }
+
+  .clb__kicker {
+    font-size: clamp(15px, 4.5vw, 18px);
+    line-height: 1.2;
+  }
+
+  .clb__script {
+    margin: 4px 0 8px;
+    font-size: clamp(25px, 7.4vw, 31px);
+    line-height: 1.08;
+  }
+
+  .clb__desc {
+    max-width: 220px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .clb__slide {
+    border-radius: 12px;
+  }
+
+  .clb__slide img {
+    height: 125%;
+    max-width: 125%;
+  }
+
+  .clb__slide.is-active {
+    width: min(52vw, 190px);
+    height: min(52vw, 190px);
+    right: 16px;
+    bottom: 58px;
+    border-radius: 12px;
+  }
+
+  .clb__slide.is-depth-1 {
+    width: min(32vw, 116px);
+    height: min(32vw, 116px);
+    right: min(51vw, 186px);
+    bottom: 88px;
+  }
+
+  .clb__slide.is-depth-2 {
+    width: min(21vw, 76px);
+    height: min(21vw, 76px);
+    right: min(72vw, 260px);
+    bottom: 122px;
+  }
+
+  .clb__footer {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .clb__label {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  .clb__sub {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+
+  .clb__arrows {
+    gap: 7px;
+  }
+
+  .clb__btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .clb__right {
+    gap: 10px;
+    padding: 14px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+  }
+
+  .clb__card {
+    flex: 0 0 min(68vw, 220px);
+    width: min(68vw, 220px);
+    height: clamp(205px, 62vw, 235px);
+    padding: 12px 12px 10px;
+    border-radius: 8px;
+    scroll-snap-align: start;
+  }
+
+  .clb__card-img {
+    min-height: 0;
+  }
+
+  .clb__card-img img {
+    max-width: 100%;
+    max-height: 150px;
+    width: auto;
+    height: auto;
+  }
+
+  .clb__card-title {
+    margin-top: 8px;
+    padding-top: 9px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .clb {
+    padding-inline: 12px;
+  }
+
+  .clb__left {
+    padding-inline: 14px;
+  }
+
+  .clb__slide.is-active {
+    right: 12px;
+  }
+
+  .clb__footer {
+    left: 14px;
+    right: 14px;
+  }
+
+  .clb__right {
+    padding-inline: 10px;
+  }
+}
