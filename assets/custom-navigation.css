@@ -1100,3 +1100,37 @@ body.custom-nav-scroll-locked {
     z-index: 10;
   }
 }
+
+/* Mobile drawer and expanded submenu scrolling */
+@media screen and (max-width: 749px) {
+  .custom-navigation.is-mobile-open .navigation-inner {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .custom-navigation.is-mobile-open .custom-navigation__mega-menu {
+    display: block;
+    max-height: min(58dvh, 520px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #b8b8b8 transparent;
+  }
+
+  .custom-navigation.is-mobile-open .custom-navigation__mega-menu::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-navigation.is-mobile-open .custom-navigation__mega-menu::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: #b8b8b8;
+  }
+}
