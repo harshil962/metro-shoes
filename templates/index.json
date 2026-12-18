@@ -245,7 +245,9 @@
         "heading": "About us",
         "text": "<p>Founded in 1994, Page has spent over three decades bringing the world’s most trusted brands to millions. As the exclusive licensee for Jockey and Speedo, we build brands people trust and live with.<br/><br/>Over the years, we have worked to grow both brands with the same commitment and consistency - building them not just as products, but as part of how people live.<br/><br/>We continue to manufacture at scale, market with intent, and build with care.<br/><br/></p>",
         "button_label": "Read more",
-        "button_link": ""
+        "button_link": "",
+        "image": "shopify://shop_images/Banner-Desktop_2b6d3a97-9e0b-4782-ac49-ad514e5cc230.webp",
+        "mobile_image": "shopify://shop_images/Banner-Moblie_75c9aaf8-8bb8-4714-9708-4249c48448e5.webp"
       }
     },
     "custom_product_section_1_UiFE4r": {
