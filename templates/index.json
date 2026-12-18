@@ -202,6 +202,52 @@
       "name": "Offer Slider",
       "settings": {}
     },
+    "about_us_AkQMj3": {
+      "type": "about-us",
+      "blocks": {
+        "stat_AFNifd": {
+          "type": "stat",
+          "settings": {
+            "number": "30+",
+            "label": "Years in India"
+          }
+        },
+        "stat_qyt8eT": {
+          "type": "stat",
+          "settings": {
+            "number": "120K+",
+            "label": "Retail touchpoints"
+          }
+        },
+        "stat_G8KiLa": {
+          "type": "stat",
+          "settings": {
+            "number": "16",
+            "label": "Manufacturing facilities"
+          }
+        },
+        "stat_zthbMr": {
+          "type": "stat",
+          "settings": {
+            "number": "23k+",
+            "label": "Skilled workforce"
+          }
+        }
+      },
+      "block_order": [
+        "stat_AFNifd",
+        "stat_qyt8eT",
+        "stat_G8KiLa",
+        "stat_zthbMr"
+      ],
+      "name": "About us",
+      "settings": {
+        "heading": "About us",
+        "text": "<p>Founded in 1994, Page has spent over three decades bringing the world’s most trusted brands to millions. As the exclusive licensee for Jockey and Speedo, we build brands people trust and live with.<br/><br/>Over the years, we have worked to grow both brands with the same commitment and consistency - building them not just as products, but as part of how people live.<br/><br/>We continue to manufacture at scale, market with intent, and build with care.<br/><br/></p>",
+        "button_label": "Read more",
+        "button_link": ""
+      }
+    },
     "custom_product_section_1_UiFE4r": {
       "type": "custom-product-section-1",
       "name": "Customer favorites",
@@ -910,16 +956,6 @@
       ],
       "settings": {
         "include_margins": true
-      }
-    },
-    "about_us_AkQMj3": {
-      "type": "about-us",
-      "name": "About us",
-      "settings": {
-        "heading": "About us",
-        "text": "<p>Founded in 1994, Page has spent over three decades bringing the world’s most trusted brands to millions.</p>",
-        "button_label": "Read more",
-        "button_link": ""
       }
     }
   },
