@@ -329,6 +329,18 @@
           {% endif %}
         </li>
       {% endfor %}
+      {%- if shop.customer_accounts_enabled -%}
+        <li class="custom-navigation__item custom-navigation__account-item">
+          <div class="custom-navigation__account-links">
+            {%- if customer -%}
+              <a href="{{ routes.account_url }}">My account</a>
+              <a href="{{ routes.account_logout_url }}" rel="nofollow">Sign out</a>
+            {%- else -%}
+              <a href="{{ routes.storefront_login_url }}" rel="nofollow">Sign in / Create account</a>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endif -%}
     </ul>
   </div>
 </nav>
