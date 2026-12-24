@@ -3,6 +3,10 @@
 }
 
 .cart-notification-wrapper .cart-notification {
+  /* Keep the notification opaque and above page content while it is open. */
+  background: var(--gradient-background, rgb(var(--color-background)));
+  color: rgb(var(--color-foreground));
+  z-index: 5;
   display: block;
 }
 
