@@ -3,14 +3,14 @@
 }
 
 .cart-notification-wrapper .cart-notification {
-  /* Keep the notification opaque and above page content while it is open. */
-  background: var(--gradient-background, rgb(var(--color-background)));
-  color: rgb(var(--color-foreground));
-  z-index: 5;
   display: block;
 }
 
 .cart-notification {
+  /* Keep the notification opaque and above page content while it is open. */
+  background: var(--gradient-background, rgb(var(--color-background)));
+  color: rgb(var(--color-foreground));
+  z-index: 5;
   border-bottom-right-radius: var(--popup-corner-radius);
   border-bottom-left-radius: var(--popup-corner-radius);
   border-color: rgba(var(--color-foreground), var(--popup-border-opacity));
