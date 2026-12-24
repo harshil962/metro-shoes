@@ -380,6 +380,42 @@
       return fallbackCol;
     }
 
+    function syncPdpSizeSelection(sizeLabel) {
+      if (sizeOptionIndex < 0 || !sizeLabel) return;
+
+      const variantPicker =
+        document.querySelector('product-info variant-selects') ||
+        document.querySelector('variant-selects');
+      if (!variantPicker) return;
+
+      const optionGroups = Array.from(
+        variantPicker.querySelectorAll('fieldset, .product-form__input--dropdown')
+      );
+      const sizeGroup = optionGroups[sizeOptionIndex];
+      if (!sizeGroup) return;
+
+      const targetSize = String(sizeLabel).trim().toLowerCase();
+      const pdpSelect = sizeGroup.querySelector('select');
+      if (pdpSelect) {
+        const matchingOption = Array.from(pdpSelect.options).find(
+          (option) => String(option.value).trim().toLowerCase() === targetSize
+        );
+        if (!matchingOption || pdpSelect.value === matchingOption.value) return;
+
+        pdpSelect.value = matchingOption.value;
+        pdpSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+
+      const matchingRadio = Array.from(sizeGroup.querySelectorAll('input[type="radio"]')).find(
+        (input) => String(input.value).trim().toLowerCase() === targetSize
+      );
+      if (!matchingRadio || matchingRadio.checked) return;
+
+      matchingRadio.checked = true;
+      matchingRadio.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
     function updateFromSelection() {
       if (!select || select.selectedIndex < 0) return;
 
@@ -446,7 +482,11 @@
     }
 
     if (select) {
-      select.addEventListener('change', updateFromSelection);
+      select.addEventListener('change', () => {
+        updateFromSelection();
+        const selectedOption = select.options[select.selectedIndex];
+        syncPdpSizeSelection(selectedOption?.dataset.sizeLabel || selectedOption?.value);
+      });
       updateFromSelection();
     }
 
@@ -467,12 +507,14 @@
             );
             if (optIdx >= 0) {
               select.selectedIndex = optIdx;
-              updateFromSelection();
+              select.dispatchEvent(new Event('change', { bubbles: true }));
             }
             return;
           }
-          if (colIndex < select.options.length && select.selectedIndex !== colIndex) {
+          if (colIndex < select.options.length) {
             select.selectedIndex = colIndex;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            return;
           }
         }
         updateFromSelection();
