@@ -9,7 +9,7 @@
 .size_guide_main {
   width: 100%;
   max-width: 950px;
-  padding: 40px 0;
+  padding: 24px 0 16px;
   background: #fff;
   color: #000;
   font-family: Helvetica, Arial, sans-serif;
@@ -60,29 +60,74 @@
 /* grey picture box */
 .size_guide_main .size_guide_image {
   position: relative;
-  width: 254px;
-  height: 380px;
-  margin: 0 auto 28px;
+  width: 280px;
+  max-width: 100%;
+  height: 360px;
+  margin: 0 auto 24px;
   background: #d6d6d6;
 }
 
+.size_guide_main .size_guide_image--no-media {
+  height: 250px;
+}
+
+.size_guide_main .size_guide_image--no-media .tag_sleeve {
+  top: 36px;
+}
+
+.size_guide_main .size_guide_image--no-media .line_sleeve {
+  top: 52px;
+}
+
+.size_guide_main .size_guide_image--no-media .tag_chest {
+  top: 94px;
+}
+
+.size_guide_main .size_guide_image--no-media .line_chest {
+  top: 98px;
+}
+
+.size_guide_main .size_guide_image--no-media .line_length {
+  top: 44px;
+  height: 140px;
+}
+
 .size_guide_main .size_guide_image img {
-  width: 254px;
-  height: 380px;
+  width: 100%;
+  height: 100%;
   display: block;
   object-fit: contain;
 }
 
+.size_guide_main .size_guide_badge {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 8px 16px;
+  background: #fff;
+  color: #000;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
 /* text under the picture: left aligned with the grey box */
 .size_guide_main .size_guide_desc {
-  width: 254px;
+  width: 280px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
 .size_guide_main .size_guide_desc p {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
+  color: #333;
   text-align: left;
 }
 
@@ -91,44 +136,47 @@
   position: absolute;
   z-index: 2;
   background: #fff;
-  padding: 6px 8px;
-  text-align: left;
+  padding: 6px 10px;
+  text-align: center;
   text-transform: uppercase;
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1.3;
   letter-spacing: 0.06em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 .size_guide_main .tag_name {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
   font-weight: 700;
 }
 
 .size_guide_main .tag_value {
   display: block;
-  margin-top: 3px;
-  font-size: 8px;
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 500;
   text-transform: none;
-  color: #333;
+  color: #222;
 }
 
-/* label positions */
+/* label positions matching Figma */
+.size_guide_main .tag_sleeve {
+  top: 56px;
+  right: 10px;
+  min-width: 78px;
+}
 .size_guide_main .tag_chest {
-  top: 152px;
-  left: 64px;
-  min-width: 108px;
+  top: 114px;
+  right: 14px;
+  min-width: 78px;
 }
 .size_guide_main .tag_length {
-  top: 273px;
-  left: 6px;
-  min-width: 74px;
-}
-.size_guide_main .tag_sleeve {
-  top: 60px;
-  right: 20px;
-  min-width: 74px;
+  bottom: 62px;
+  left: 10px;
+  min-width: 82px;
 }
 
 /* dashed white measuring lines */
@@ -137,23 +185,23 @@
   z-index: 1;
   border: 0 dashed #fff;
 }
+.size_guide_main .line_sleeve {
+  left: 50px;
+  top: 72px;
+  width: 142px;
+  border-top-width: 1.5px;
+}
 .size_guide_main .line_chest {
-  left: 35px;
-  top: 187px;
-  width: 150px;
-  border-top-width: 2px;
+  left: 42px;
+  top: 118px;
+  width: 148px;
+  border-top-width: 1.5px;
 }
 .size_guide_main .line_length {
-  left: 20px;
-  top: 120px;
-  height: 166px;
-  border-left-width: 2px;
-}
-.size_guide_main .line_sleeve {
-  right: 30px;
-  top: 112px;
-  height: 120px;
-  border-left-width: 2px;
+  left: 24px;
+  top: 66px;
+  height: 192px;
+  border-left-width: 1.5px;
 }
 
 /* ---------- block 2 (right) ---------- */
@@ -222,6 +270,12 @@
   cursor: not-allowed;
 }
 
+.size_guide_main .size_guide_atc_status {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #b91c1c;
+}
+
 /* ---------- hidden radios ---------- */
 .size_guide_main .hidden_radio {
   position: absolute;
@@ -261,21 +315,37 @@
   background: #000;
 }
 
+.size_guide_main .js-unit-cm:focus-visible ~ .unit_switch label:nth-child(1),
+.size_guide_main .js-unit-in:focus-visible ~ .unit_switch label:nth-child(2),
+.size_guide_main .js-tab-guide:focus-visible ~ .tabs label:nth-child(1),
+.size_guide_main .js-tab-how:focus-visible ~ .tabs label:nth-child(2),
+.size-guide-trigger:focus-visible,
+.size-guide-drawer__close:focus-visible,
+.size-guide-drawer__nav-btn:focus-visible,
+.size_guide_main .size_select:focus-visible,
+.size_guide_main .add_to_cart:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
 /* show cm or inches */
 .size_guide_main .in {
   display: none;
 }
-.size_guide_main .js-unit-in:checked ~ .panel .cm {
+.size_guide_main .js-unit-in:checked ~ .panel .cm,
+.size_guide_main.is-unit-inches .cm {
   display: none;
 }
-.size_guide_main .js-unit-in:checked ~ .panel .in {
+.size_guide_main .js-unit-in:checked ~ .panel .in,
+.size_guide_main.is-unit-inches .in {
   display: inline;
 }
 
 /* ---------- tabs ---------- */
 .size_guide_main .tabs {
   display: flex;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .size_guide_main .tabs label {
@@ -291,19 +361,21 @@
 .size_guide_main .tabs label::after {
   content: "";
   display: block;
-  margin: 8px auto 0;
-  height: 1px;
+  margin: 10px auto -1px;
+  height: 2px;
   background: transparent;
 }
 
 .size_guide_main .js-tab-guide:checked ~ .tabs label:nth-child(1),
 .size_guide_main .js-tab-how:checked ~ .tabs label:nth-child(2) {
   color: #000;
+  font-weight: 500;
 }
 
 .size_guide_main .js-tab-guide:checked ~ .tabs label:nth-child(1)::after,
 .size_guide_main .js-tab-how:checked ~ .tabs label:nth-child(2)::after {
-  width: 112px;
+  width: 130px;
+  max-width: 100%;
   background: #000;
 }
 
@@ -330,10 +402,18 @@
   margin-top: 34px;
 }
 
+.size_guide_main .size_table_wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+
 .size_guide_main .size_table {
   border-collapse: separate;
   border-spacing: 0;
   font-size: 10px;
+  min-width: 100%;
 }
 
 /* zebra rows: 1st, 3rd, 5th are grey */
@@ -343,11 +423,16 @@
 }
 
 .size_guide_main .size_table th {
-  width: 108px;
-  height: 31px;
-  padding: 0 10px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+  width: 116px;
+  min-width: 116px;
+  height: 36px;
+  padding: 0 12px;
   text-align: left;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -355,11 +440,25 @@
 }
 
 .size_guide_main .size_table td {
-  min-width: 47px;
-  height: 31px;
-  padding: 0 4px;
+  min-width: 52px;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 12px;
   text-align: center;
   white-space: nowrap;
+}
+
+.size_guide_main .size_table td[data-col] {
+  cursor: pointer;
+}
+
+.size_guide_main .size_table td[data-col]:hover {
+  background: #eaeaea;
+}
+
+.size_guide_main .size_table td[data-col]:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: -2px;
 }
 
 /* highlighted column = the size chosen in the dropdown */
@@ -399,43 +498,94 @@
 
 /* ---------- how to measure ---------- */
 .size_guide_main .measure_list {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   text-align: left;
 }
 
 .size_guide_main .measure_list dt {
-  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.size_guide_main .measure_list dd {
-  margin: 0 0 20px;
-  font-size: 10px;
-  line-height: 1.4;
+.size_guide_main .measure_list dt .dot {
+  margin-right: 0;
+  flex: none;
 }
 
-/* ---------- small screens ---------- */
-@media (max-width: 800px) {
+.size_guide_main .measure_list dd {
+  margin: 0 0 22px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* ---------- tablet & mobile stacked layout matching Figma ---------- */
+@media (max-width: 989px) {
   .size_guide_main {
-    padding: 24px 0;
+    padding: 8px 0 16px;
   }
   .size_guide_main .page_container {
     flex-direction: column;
-    gap: 32px;
+    gap: 0;
   }
-  .size_guide_main .size_guide_container {
-    flex: none;
-    width: 100%;
-    padding: 0 20px 32px;
-    border-right: 0;
-    border-bottom: 1px solid #000;
-  }
+  .size_guide_main .size_guide_container,
   .size_guide_main .size_guide_measurement_column {
+    display: contents;
+  }
+  .size_guide_main .product_name,
+  .size_guide_main .product_price {
+    display: none;
+  }
+  .size_guide_main .model_fit {
+    order: 1;
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: #222;
+  }
+  .size_guide_main .size_select {
+    order: 2;
+    height: 44px;
+    font-size: 12px;
+  }
+  .size_guide_main .add_to_cart {
+    order: 3;
+    height: 44px;
+    font-size: 11px;
+  }
+  .size_guide_main .size_guide_atc_status {
+    order: 3;
+  }
+  .size_guide_main .unit_switch {
+    order: 4;
+    margin: 18px 0;
+  }
+  .size_guide_main .size_guide_image {
+    order: 5;
+    width: min(290px, 100%);
+    height: 360px;
+    margin: 0 auto 20px;
+  }
+  .size_guide_main .size_guide_mesur {
+    order: 6;
+    margin-bottom: 20px;
+  }
+  .size_guide_main .tabs {
+    order: 7;
+    margin-bottom: 22px;
+  }
+  .size_guide_main .panel {
+    order: 8;
+  }
+  .size_guide_main .size_guide_desc {
+    order: 9;
     width: 100%;
-    padding: 0 20px;
-    overflow-x: auto;
+    margin: 20px 0 0;
   }
 }
 
@@ -468,9 +618,10 @@
   top: 0;
   right: 0;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
   width: min(900px, 100%);
   height: 100%;
-  overflow-y: auto;
   background: #fff;
   transform: translateX(100%);
   transition: transform 0.3s ease;
@@ -483,30 +634,71 @@
 .size-guide-drawer__header {
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
+  padding: 14px 24px;
   background: #fff;
   border-bottom: 1px solid #e5e5e5;
 }
 
 .size-guide-drawer__header h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .size-guide-drawer__close {
   padding: 4px 10px;
   border: 0;
   background: transparent;
-  font-size: 32px;
+  font-size: 28px;
+  line-height: 1;
   cursor: pointer;
 }
 
 .size-guide-drawer__content {
-  padding: 24px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+}
+
+.size-guide-drawer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+}
+
+.size-guide-drawer__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+
+.size-guide-drawer__nav-btn[hidden] {
+  display: none;
+}
+
+.size-guide-drawer__nav-btn--next {
+  text-align: right;
+  margin-left: auto;
 }
 
 @media screen and (max-width: 749px) {
@@ -514,8 +706,16 @@
     width: 100%;
   }
 
+  .size-guide-drawer__header {
+    padding: 12px 16px;
+  }
+
   .size-guide-drawer__content {
-    padding: 16px;
+    padding: 12px 16px 20px;
+  }
+
+  .size-guide-drawer__footer {
+    padding: 12px 16px;
   }
 }
 

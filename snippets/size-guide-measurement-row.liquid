@@ -1,0 +1,108 @@
+{%- comment -%}
+  Renders a single garment measurement row inside snippets/size-guide-content.liquid.
+
+  Accepts:
+  - title: {String} Measurement row title
+  - letter: {String} Row badge letter (e.g. A, B, C)
+  - row_index: {Number} 0-based row index
+  - sizes: {Array} Product size option values
+  - size_index: {Number} 0-based index of the Size option (-1 if none)
+  - variants: {Array} Product variants array
+  - current_variant: {Object} Currently selected product variant
+  - cm_row: {String} Legacy comma-separated cm values (optional)
+  - in_row: {String} Legacy comma-separated inch values (optional)
+  - legacy_sizes: {Array} Legacy conversion size labels for index mapping (optional)
+{%- endcomment -%}
+
+{%- liquid
+  assign title_lower = title | downcase
+  assign m_key = 'length'
+  if title_lower contains 'chest' or title_lower contains 'hip' or title_lower contains 'bust' or row_index == 1
+    assign m_key = 'chest'
+  endif
+  if title_lower contains 'sleeve' or title_lower contains 'waist' or row_index == 2
+    assign m_key = 'sleeve'
+  endif
+  if title_lower contains 'length'
+    assign m_key = 'length'
+  endif
+
+  assign cm_vals = cm_row | split: ','
+  assign in_vals = in_row | split: ','
+-%}
+
+<tr data-measurement-row="{{ m_key }}">
+  <th scope="row">
+    <i class="dot" aria-hidden="true">{{ letter }}</i>
+    {{ title | escape }}
+  </th>
+
+  {%- for size in sizes -%}
+    {%- assign c = forloop.index0 -%}
+    {%- assign size_str = size | append: '' | strip | downcase -%}
+    {%- assign col_variant = blank -%}
+    {%- assign col_fallback = blank -%}
+
+    {%- if size_index >= 0 -%}
+      {%- for variant in variants -%}
+        {%- assign v_size = variant.options[size_index] | append: '' | strip | downcase -%}
+        {%- if v_size == size_str -%}
+          {%- assign matches_non_size = true -%}
+          {%- for opt_val in variant.options -%}
+            {%- assign opt_i = forloop.index0 -%}
+            {%- if opt_i != size_index and opt_val != current_variant.options[opt_i] -%}
+              {%- assign matches_non_size = false -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if matches_non_size -%}
+            {%- assign col_variant = variant -%}
+            {%- break -%}
+          {%- endif -%}
+          {%- if col_fallback == blank -%}
+            {%- assign col_fallback = variant -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if col_variant == blank -%}
+        {%- assign col_variant = col_fallback -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- assign cell_cm = col_variant.metafields.custom[m_key].value -%}
+    {%- if cell_cm != blank -%}
+      {%- assign cell_in = cell_cm | divided_by: 2.54 | round: 1 -%}
+    {%- else -%}
+      {%- assign legacy_c = c -%}
+      {%- if legacy_sizes.size > 0 -%}
+        {%- for ls in legacy_sizes -%}
+          {%- assign ls_lower = ls | append: '' | strip | downcase -%}
+          {%- if ls_lower == size_str -%}
+            {%- assign legacy_c = forloop.index0 -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- assign cell_cm = cm_vals[legacy_c] | strip -%}
+      {%- assign cell_in = in_vals[legacy_c] | strip -%}
+    {%- endif -%}
+
+    <td
+      data-col="{{ c }}"
+      {% if forloop.first %}
+        class="is-active"
+      {% endif %}
+    >
+      <span class="cm">
+        {%- if cell_cm != blank -%}
+          {{ cell_cm | escape }} cm
+        {%- endif -%}
+      </span>
+      <span class="in">
+        {%- if cell_in != blank -%}
+          {{ cell_in | escape }} in
+        {%- endif -%}
+      </span>
+    </td>
+  {%- endfor -%}
+</tr>
