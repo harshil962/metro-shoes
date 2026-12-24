@@ -361,44 +361,19 @@
               <table class="size_table">
                 <tbody>
                   {%- if eu_vals.size > 0 -%}
-                    <tr>
-                      <th scope="row">EU/France</th>
-                      {%- for size in eu_vals -%}
-                        <td data-col="{{ forloop.index0 }}" {% if forloop.first %}class="is-active"{% endif %}>{{ size | escape }}</td>
-                      {%- endfor -%}
-                    </tr>
+                    {% render 'size-guide-conversion-row', label: 'EU/France', row_values: eu_vals, sizes: sizes %}
                   {%- endif -%}
                   {%- if germany_vals.size > 0 -%}
-                    <tr>
-                      <th scope="row">Germany</th>
-                      {%- for size in germany_vals -%}
-                        <td data-col="{{ forloop.index0 }}" {% if forloop.first %}class="is-active"{% endif %}>{{ size | escape }}</td>
-                      {%- endfor -%}
-                    </tr>
+                    {% render 'size-guide-conversion-row', label: 'Germany', row_values: germany_vals, sizes: sizes %}
                   {%- endif -%}
                   {%- if italy_vals.size > 0 -%}
-                    <tr>
-                      <th scope="row">Italy</th>
-                      {%- for size in italy_vals -%}
-                        <td data-col="{{ forloop.index0 }}" {% if forloop.first %}class="is-active"{% endif %}>{{ size | escape }}</td>
-                      {%- endfor -%}
-                    </tr>
+                    {% render 'size-guide-conversion-row', label: 'Italy', row_values: italy_vals, sizes: sizes %}
                   {%- endif -%}
                   {%- if uk_vals.size > 0 -%}
-                    <tr>
-                      <th scope="row">UK/Ireland</th>
-                      {%- for size in uk_vals -%}
-                        <td data-col="{{ forloop.index0 }}" {% if forloop.first %}class="is-active"{% endif %}>{{ size | escape }}</td>
-                      {%- endfor -%}
-                    </tr>
+                    {% render 'size-guide-conversion-row', label: 'UK/Ireland', row_values: uk_vals, sizes: sizes %}
                   {%- endif -%}
                   {%- if us_vals.size > 0 -%}
-                    <tr>
-                      <th scope="row">US</th>
-                      {%- for size in us_vals -%}
-                        <td data-col="{{ forloop.index0 }}" {% if forloop.first %}class="is-active"{% endif %}>{{ size | escape }}</td>
-                      {%- endfor -%}
-                    </tr>
+                    {% render 'size-guide-conversion-row', label: 'US', row_values: us_vals, sizes: sizes %}
                   {%- endif -%}
                 </tbody>
               </table>
