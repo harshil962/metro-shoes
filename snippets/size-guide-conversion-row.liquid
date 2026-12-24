@@ -1,0 +1,25 @@
+{%- comment -%}
+  Renders one international conversion row using only the product's available size labels.
+  Matching is case-insensitive and output columns follow the product Size option order.
+  Accepts: label, row_values, sizes
+{%- endcomment -%}
+
+<tr>
+  <th scope="row">{{ label | escape }}</th>
+  {%- for product_size in sizes -%}
+    {%- assign product_size_key = product_size | append: '' | strip | downcase -%}
+    {%- assign matched_conversion_size = blank -%}
+    {%- for conversion_size in row_values -%}
+      {%- assign conversion_size_key = conversion_size | append: '' | strip | downcase -%}
+      {%- if conversion_size_key == product_size_key -%}
+        {%- assign matched_conversion_size = conversion_size -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <td data-col="{{ forloop.index0 }}" {% if forloop.first %}class="is-active"{% endif %}>
+      {%- if matched_conversion_size != blank -%}
+        {{ matched_conversion_size | escape }}
+      {%- endif -%}
+    </td>
+  {%- endfor -%}
+</tr>

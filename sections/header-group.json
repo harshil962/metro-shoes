@@ -52,9 +52,7 @@
         "browse_products": [],
         "browse_collection": "",
         "browse_category_heading": "Browse by Category",
-        "browse_categories": [],
-        "enable_login_modal": true,
-        "auto_open_login_modal": true
+        "browse_categories": []
       },
       "blocks": {
         "search_category_shoes": {

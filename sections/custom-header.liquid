@@ -1,7 +1,5 @@
 {{ 'custom-header.css' | asset_url | stylesheet_tag }}
-{{ 'desktop-login-modal.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'custom-header.js' | asset_url }}" defer="defer"></script>
-<script src="{{ 'desktop-login-modal.js' | asset_url }}" defer="defer"></script>
 {%- if settings.cart_type == 'notification' -%}
   {{ 'component-cart-notification.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
@@ -176,14 +174,7 @@
               {{ customer.default_address.city }} - {{ customer.default_address.zip }}
             </a>
           {% else %}
-            <a
-              href="{{ routes.account_login_url }}"
-              {% if section.settings.enable_login_modal != false %}
-                data-login-open
-                aria-haspopup="dialog"
-                aria-controls="Desktop_login_dialog"
-              {% endif %}
-            >
+            <a href="{{ routes.storefront_login_url }}">
               <svg viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M9 2h5v12H9M2 8h8m-3-3 3 3-3 3" />
               </svg>
@@ -402,27 +393,38 @@
   {%- endif -%}
 
   <nav class="header-actions" aria-label="Account and shopping">
-    {%- if customer -%}
-      <a href="{{ routes.account_url }}" aria-label="{{ 'customer.account.title' | t }}">
+    {%- if shop.customer_accounts_enabled -%}
+      {%- if customer -%}
+      <a href="{{ routes.account_url }}" aria-label="{{ 'customer.account.title' | t }}" title="{{ 'customer.account.title' | t }}">
         <svg width="13" height="15" viewBox="0 0 13 15" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M4.8291 0.323242C5.6191 0.00205179 6.48849 -0.082673 7.32715 0.0810547C8.16583 0.244801 8.93636 0.649665 9.54102 1.24316C10.1455 1.83662 10.5578 2.59293 10.7246 3.41602C10.8913 4.23892 10.8055 5.09201 10.4785 5.86719C10.1513 6.64263 9.59674 7.30615 8.88574 7.77246C8.38261 8.10241 7.81635 8.32081 7.22559 8.42188C8.67231 8.56731 10.0294 9.13021 11.0693 10.0322C12.285 11.0867 12.9688 12.5166 12.9707 14.0078C12.9707 14.1734 12.8947 14.3321 12.7598 14.4492C12.6246 14.5664 12.4411 14.6328 12.25 14.6328C12.0589 14.6328 11.8754 14.5664 11.7402 14.4492C11.6053 14.3321 11.5293 14.1734 11.5293 14.0078C11.5293 12.8475 10.9977 11.7345 10.0518 10.9141C9.10583 10.0937 7.82303 9.63283 6.48535 9.63281C5.14768 9.63281 3.86488 10.0937 2.91895 10.9141C1.97299 11.7345 1.44141 12.8475 1.44141 14.0078C1.44137 14.1734 1.36532 14.3321 1.23047 14.4492C1.09536 14.5664 0.911774 14.6328 0.720703 14.6328C0.529591 14.6328 0.346074 14.5664 0.210938 14.4492C0.0760046 14.3321 3.56377e-05 14.1734 0 14.0078C0.00190717 12.5166 0.685692 11.0867 1.90137 10.0322C2.94021 9.13119 4.29528 8.56806 5.74023 8.42188C4.87015 8.27201 4.06081 7.86454 3.42773 7.24316C2.61716 6.44755 2.1613 5.36833 2.16016 4.24316C2.16023 3.40396 2.41367 2.58352 2.88867 1.88574C3.36371 1.18792 4.03916 0.644449 4.8291 0.323242ZM6.4834 1.41406C5.71905 1.41414 4.98579 1.71266 4.44531 2.24316C3.90498 2.77363 3.60167 3.49305 3.60156 4.24316C3.60156 4.80271 3.77021 5.35018 4.08691 5.81543C4.40363 6.28068 4.85418 6.64329 5.38086 6.85742C5.90744 7.07147 6.48689 7.12767 7.0459 7.01855C7.60493 6.90941 8.11841 6.6397 8.52148 6.24414C8.92449 5.84857 9.19928 5.34454 9.31055 4.7959C9.42175 4.24715 9.36458 3.67805 9.14648 3.16113C8.92835 2.64422 8.5589 2.20247 8.08496 1.8916C7.61096 1.58073 7.05347 1.41406 6.4834 1.41406Z" fill="#1E1E1E"/>
         </svg>
       </a>
+      <a
+        class="header-action-signout"
+        href="{{ routes.account_logout_url }}"
+        aria-label="Sign out"
+        title="Sign out"
+        rel="nofollow"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 17l5-5-5-5M15 12H3"/>
+          <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+        </svg>
+      </a>
     {%- else -%}
       <a
-        href="{{ routes.account_login_url }}"
+        href="{{ routes.storefront_login_url }}"
         class="header-action-account"
-        aria-label="{{ 'customer.log_in' | t }}"
-        {% if section.settings.enable_login_modal != false %}
-          data-login-open
-          aria-haspopup="dialog"
-          aria-controls="Desktop_login_dialog"
-        {% endif %}
+        aria-label="Sign in or create account"
+        title="Sign in or create account"
+        rel="nofollow"
       >
         <svg width="13" height="15" viewBox="0 0 13 15" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M4.8291 0.323242C5.6191 0.00205179 6.48849 -0.082673 7.32715 0.0810547C8.16583 0.244801 8.93636 0.649665 9.54102 1.24316C10.1455 1.83662 10.5578 2.59293 10.7246 3.41602C10.8913 4.23892 10.8055 5.09201 10.4785 5.86719C10.1513 6.64263 9.59674 7.30615 8.88574 7.77246C8.38261 8.10241 7.81635 8.32081 7.22559 8.42188C8.67231 8.56731 10.0294 9.13021 11.0693 10.0322C12.285 11.0867 12.9688 12.5166 12.9707 14.0078C12.9707 14.1734 12.8947 14.3321 12.7598 14.4492C12.6246 14.5664 12.4411 14.6328 12.25 14.6328C12.0589 14.6328 11.8754 14.5664 11.7402 14.4492C11.6053 14.3321 11.5293 14.1734 11.5293 14.0078C11.5293 12.8475 10.9977 11.7345 10.0518 10.9141C9.10583 10.0937 7.82303 9.63283 6.48535 9.63281C5.14768 9.63281 3.86488 10.0937 2.91895 10.9141C1.97299 11.7345 1.44141 12.8475 1.44141 14.0078C1.44137 14.1734 1.36532 14.3321 1.23047 14.4492C1.09536 14.5664 0.911774 14.6328 0.720703 14.6328C0.529591 14.6328 0.346074 14.5664 0.210938 14.4492C0.0760046 14.3321 3.56377e-05 14.1734 0 14.0078C0.00190717 12.5166 0.685692 11.0867 1.90137 10.0322C2.94021 9.13119 4.29528 8.56806 5.74023 8.42188C4.87015 8.27201 4.06081 7.86454 3.42773 7.24316C2.61716 6.44755 2.1613 5.36833 2.16016 4.24316C2.16023 3.40396 2.41367 2.58352 2.88867 1.88574C3.36371 1.18792 4.03916 0.644449 4.8291 0.323242ZM6.4834 1.41406C5.71905 1.41414 4.98579 1.71266 4.44531 2.24316C3.90498 2.77363 3.60167 3.49305 3.60156 4.24316C3.60156 4.80271 3.77021 5.35018 4.08691 5.81543C4.40363 6.28068 4.85418 6.64329 5.38086 6.85742C5.90744 7.07147 6.48689 7.12767 7.0459 7.01855C7.60493 6.90941 8.11841 6.6397 8.52148 6.24414C8.92449 5.84857 9.19928 5.34454 9.31055 4.7959C9.42175 4.24715 9.36458 3.67805 9.14648 3.16113C8.92835 2.64422 8.5589 2.20247 8.08496 1.8916C7.61096 1.58073 7.05347 1.41406 6.4834 1.41406Z" fill="#1E1E1E"/>
         </svg>
       </a>
+      {%- endif -%}
     {%- endif -%}
     <a class="header-wishlist" href="{{ routes.root_url }}pages/wishlist" aria-label="Wishlist">
       <svg width="17" height="15" viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -448,9 +450,6 @@
     </a>
   </nav>
 
-  {%- if section.settings.enable_login_modal != false and customer == nil -%}
-    {%- render 'desktop-login-modal', section: section -%}
-  {%- endif -%}
 </header>
 
 {%- if settings.cart_type == 'notification' -%}
@@ -658,83 +657,6 @@
       "label": "Select Categories (Collections)",
       "limit": 6,
       "info": "If left empty, the category settings below will be used."
-    },
-    {
-      "type": "header",
-      "content": "Desktop Login Popup"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_login_modal",
-      "label": "Enable Desktop Login Popup",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "auto_open_login_modal",
-      "label": "Auto-open popup after page load",
-      "default": true
-    },
-    {
-      "type": "range",
-      "id": "login_modal_delay",
-      "label": "Delay after page load (seconds)",
-      "min": 0,
-      "max": 5,
-      "step": 0.5,
-      "default": 1,
-      "unit": "s"
-    },
-    {
-      "type": "image_picker",
-      "id": "login_modal_logo",
-      "label": "Login Popup Custom Logo"
-    },
-    {
-      "type": "text",
-      "id": "login_modal_country_code",
-      "label": "Default Country Code",
-      "default": "+91"
-    },
-    {
-      "type": "text",
-      "id": "login_modal_phone_placeholder",
-      "label": "Phone Input Placeholder",
-      "default": "Mobile Number*"
-    },
-    {
-      "type": "text",
-      "id": "login_modal_phone_error",
-      "label": "Invalid Phone Error Message",
-      "default": "Please enter a valid mobile number"
-    },
-    {
-      "type": "text",
-      "id": "login_modal_button_text",
-      "label": "Button Text",
-      "default": "GET OTP"
-    },
-    {
-      "type": "textarea",
-      "id": "login_marketing_consent_text",
-      "label": "Marketing Consent Text",
-      "default": "I would like to receive marketing communications from Metroshoes and its businesses about its products, services, offers, and special occasion promotions."
-    },
-    {
-      "type": "textarea",
-      "id": "login_personal_data_consent_text",
-      "label": "Personal Data Consent Text",
-      "default": "I consent to the use of my personal data to provide personalized recommendations, offers, and experiences based on my preferences and interactions."
-    },
-    {
-      "type": "url",
-      "id": "login_terms_url",
-      "label": "Terms of Service Link"
-    },
-    {
-      "type": "url",
-      "id": "login_privacy_url",
-      "label": "Privacy Policy Link"
     }
   ],
   "blocks": [

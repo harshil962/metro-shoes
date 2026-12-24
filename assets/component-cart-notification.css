@@ -7,6 +7,10 @@
 }
 
 .cart-notification {
+  /* Keep the notification opaque and above page content while it is open. */
+  background: var(--gradient-background, rgb(var(--color-background)));
+  color: rgb(var(--color-foreground));
+  z-index: 5;
   border-bottom-right-radius: var(--popup-corner-radius);
   border-bottom-left-radius: var(--popup-corner-radius);
   border-color: rgba(var(--color-foreground), var(--popup-border-opacity));
@@ -20,7 +24,7 @@
   width: 100%;
   box-shadow: var(--popup-shadow-horizontal-offset) var(--popup-shadow-vertical-offset) var(--popup-shadow-blur-radius)
     rgba(var(--color-shadow), var(--popup-shadow-opacity));
-  z-index: -1;
+  z-index: 5;
 }
 
 .cart-notification.focused {

@@ -1463,3 +1463,10 @@
     padding-left: 6px;
   }
 }
+
+
+@media screen and (max-width: 749px) {
+  .custom-header .header-action-signout {
+    display: none;
+  }
+}

@@ -1,10 +1,32 @@
 {%- liquid
   assign drawer_id = 'SizeGuideDrawer-' | append: block.id
   assign trigger_label = block.settings.accordion_title | default: 'Size guide'
+
+  assign mf = product.metafields.custom
+  assign sg_meta = mf.size_guide.value
+  assign cat_guide = mf.size_guide_category.value | default: mf.size_guide_template.value
+
+  assign sg_image = sg_meta.size_guide_image.value | default: mf.size_guide_image.value | default: cat_guide.size_guide_image.value
+  assign sg_titles = sg_meta.garment_measurements_titles.value | default: mf.garment_measurements_titles.value | default: cat_guide.garment_measurements_titles.value
+  assign sg_cm_rows = mf.garment_measurements_values_cm.value | default: cat_guide.garment_measurements_values_cm.value
+  assign sg_in_rows = mf.garment_measurements_values_inch.value | default: cat_guide.garment_measurements_values_inch.value
+  assign sg_how_titles = sg_meta.how_to_measure_titles.value | default: mf.how_to_take_measurements_titles.value | default: cat_guide.how_to_take_measurements_titles.value
+  assign sg_us = sg_meta.us_sizes.value | default: mf.us.value | default: cat_guide.us.value
+  assign sg_uk = sg_meta.uk_ireland_sizes.value | default: mf.uk_ireland.value | default: cat_guide.uk_ireland.value
+  assign sg_italy = sg_meta.italy_sizes.value | default: mf.italy.value | default: cat_guide.italy.value
+  assign sg_germany = sg_meta.germany_sizes.value | default: mf.germany.value | default: cat_guide.germany.value
+  assign sg_eu = mf.eu_france.value | default: cat_guide.eu_france.value
+
+  assign has_size_guide_data = false
+  if sg_meta != blank or sg_titles != blank or sg_cm_rows.size > 0 or sg_in_rows.size > 0 or sg_how_titles != blank or sg_image != blank or sg_us != blank or sg_uk != blank or sg_italy != blank or sg_germany != blank or sg_eu != blank
+    assign has_size_guide_data = true
+  endif
 -%}
 
-{{ 'size-guide.css' | asset_url | stylesheet_tag }}
-{% comment %} {%- if product.metafields.custom.garment_measurements_titles.value != blank -%} {% endcomment %}
+{%- if has_size_guide_data -%}
+  {{ 'size-guide.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'size-guide.js' | asset_url }}" defer="defer"></script>
+
   <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
     <button
       type="button"
@@ -12,8 +34,9 @@
       aria-haspopup="dialog"
       aria-controls="{{ drawer_id }}"
       aria-expanded="false"
-      data-size-guide-open="{{ drawer_id }}">
-      <h2 class="accordion__title inline-richtext h4">{{ trigger_label }}</h2>
+      data-size-guide-open="{{ drawer_id }}"
+    >
+      <h2 class="accordion__title inline-richtext h4">{{ trigger_label | escape }}</h2>
       <span class="svg-wrapper size-guide-trigger__icon">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
     </button>
   </div>
@@ -29,7 +52,7 @@
     <div class="size-guide-drawer__overlay" data-size-guide-close></div>
     <div class="size-guide-drawer__panel">
       <div class="size-guide-drawer__header">
-        <h2>{{ trigger_label }}</h2>
+        <h2>{{ trigger_label | escape }}</h2>
         <button type="button" class="size-guide-drawer__close" aria-label="Close" data-size-guide-close>&times;</button>
       </div>
       <div class="size-guide-drawer__content">
@@ -41,48 +64,34 @@
           footer_text: block.settings.footer_text
         %}
       </div>
+
+      {%- if block.settings.prev_link_label != blank or block.settings.next_link_label != blank -%}
+        <div class="size-guide-drawer__footer">
+          {%- if block.settings.prev_link_label != blank -%}
+            <button
+              type="button"
+              class="size-guide-drawer__nav-btn size-guide-drawer__nav-btn--prev"
+              data-size-guide-nav="{{ block.settings.prev_link_target | default: block.settings.prev_link_label | escape }}"
+            >
+              <span aria-hidden="true">&larr;</span>
+              <span>{{ block.settings.prev_link_label | escape }}</span>
+            </button>
+          {%- else -%}
+            <span></span>
+          {%- endif -%}
+
+          {%- if block.settings.next_link_label != blank -%}
+            <button
+              type="button"
+              class="size-guide-drawer__nav-btn size-guide-drawer__nav-btn--next"
+              data-size-guide-nav="{{ block.settings.next_link_target | default: block.settings.next_link_label | escape }}"
+            >
+              <span>{{ block.settings.next_link_label | escape }}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
-
-<script>
-  (function () {
-    var drawer = document.getElementById('{{ drawer_id }}');
-    if (!drawer) return;
-
-    // Move the drawer to <body> so no parent (sticky/transform) can break position: fixed
-    var old = document.body.querySelectorAll('[id="{{ drawer_id }}"]');
-    old.forEach(function (el) {
-      if (el !== drawer && el.parentNode === document.body) el.remove();
-    });
-    document.body.appendChild(drawer);
-
-    var trigger = document.querySelector('[data-size-guide-open="{{ drawer_id }}"]');
-    var panel = drawer.querySelector('.size-guide-drawer__panel');
-    var closeButton = drawer.querySelector('.size-guide-drawer__close');
-
-    function open() {
-      drawer.classList.add('is-open');
-      document.body.classList.add('size-guide-open');
-      if (trigger) trigger.setAttribute('aria-expanded', 'true');
-      if (closeButton) closeButton.focus();
-    }
-    function close() {
-      drawer.classList.remove('is-open');
-      document.body.classList.remove('size-guide-open');
-      if (trigger) {
-        trigger.setAttribute('aria-expanded', 'false');
-        trigger.focus();
-      }
-    }
-    if (trigger) trigger.addEventListener('click', open);
-    drawer.addEventListener('click', function (event) {
-      if (panel && !panel.contains(event.target)) close();
-    });
-    if (closeButton) closeButton.addEventListener('click', close);
-    document.addEventListener('keydown', function (e) {
-      if (!drawer.isConnected) return;
-      if (e.key === 'Escape' && drawer.classList.contains('is-open')) close();
-    });
-  })();
-</script>
-{% comment %} {%- endif -%} {% endcomment %}
+{%- endif -%}

@@ -99,6 +99,7 @@
           "type": "category",
           "settings": {
             "collection": "summer-collection",
+            "image": "shopify://shop_images/image_187_40438bb5-f930-41c9-82db-f177c030bae0.png",
             "title": ""
           }
         },
@@ -106,6 +107,7 @@
           "type": "category",
           "settings": {
             "collection": "summer-collection",
+            "image": "shopify://shop_images/image_186.png",
             "title": ""
           }
         },
@@ -113,6 +115,7 @@
           "type": "category",
           "settings": {
             "collection": "summer-collection",
+            "image": "shopify://shop_images/image_185.png",
             "title": ""
           }
         },
@@ -120,6 +123,7 @@
           "type": "category",
           "settings": {
             "collection": "summer-collection",
+            "image": "shopify://shop_images/img_6.png",
             "title": ""
           }
         },
@@ -127,6 +131,7 @@
           "type": "category",
           "settings": {
             "collection": "summer-collection",
+            "image": "shopify://shop_images/image_227.png",
             "title": ""
           }
         },
@@ -134,6 +139,7 @@
           "type": "category",
           "settings": {
             "collection": "summer-collection",
+            "image": "shopify://shop_images/image_226.png",
             "title": ""
           }
         },
@@ -141,6 +147,7 @@
           "type": "category",
           "settings": {
             "collection": "summer-collection",
+            "image": "shopify://shop_images/1_234567892.png",
             "title": ""
           }
         },
@@ -148,13 +155,7 @@
           "type": "category",
           "settings": {
             "collection": "summer-collection",
-            "title": ""
-          }
-        },
-        "category_Hrcg9A": {
-          "type": "category",
-          "settings": {
-            "collection": "summer-collection",
+            "image": "shopify://shop_images/image_228.png",
             "title": ""
           }
         }
@@ -167,8 +168,7 @@
         "category_TyCFJQ",
         "category_dVgeKw",
         "category_4C4YJm",
-        "category_RqEnpx",
-        "category_Hrcg9A"
+        "category_RqEnpx"
       ],
       "name": "Category Slider",
       "settings": {

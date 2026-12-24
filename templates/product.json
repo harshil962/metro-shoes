@@ -34,6 +34,19 @@
             "swatch_shape": "circle"
           }
         },
+        "size_guide": {
+          "type": "size_guide",
+          "settings": {
+            "accordion_title": "Size guide",
+            "heading": "Measurements for size",
+            "intro": "Measurements are taken for the garment laid flat. The visual illustrates the category, while the measurements displayed correspond to the product being viewed.",
+            "footer_text": "If the size is not right or you have changed your mind, you can exchange the item online for free within 14 days of receiving your parcel.",
+            "prev_link_label": "Description",
+            "prev_link_target": "Description",
+            "next_link_label": "Composition & care",
+            "next_link_target": "Composition"
+          }
+        },
         "quantity_selector": {
           "type": "quantity_selector",
           "settings": {}
@@ -61,6 +74,7 @@
         "title",
         "price",
         "variant_picker",
+        "size_guide",
         "quantity_selector",
         "buy_buttons",
         "description",
